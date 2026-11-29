@@ -558,7 +558,7 @@ export const rosa = {
         a: {
           prose: ({ woman: w }) => `The market is bright and loud. Rosa drives the cart like a captain. ${w.stage >= 6 ? 'She leans into it, belly against the handle, and the aisle makes room or it doesn’t; she comments either way.' : 'She is already soft at the hip and completely sure about cheese.'} “If I pick it up, it’s coming home,” she says. “If you pick it up, it better be good.”`,
           choices: [
-            { label: 'Carry what she picks. Add something rich.', next: 'b', effects: { weight: 10, affection: 3, dependency: 1, acceptance: 1 } },
+            { label: 'Carry what she picks. Add something rich.', next: 'b', effects: { weight: 10, affection: 3, dependency: 1, acceptance: 1, hunger: -12 } },
             { label: 'Carry, and steal a kiss by the citrus.', next: 'c', effects: { affection: 3, trust: 1, weight: 4 } },
           ],
         },
@@ -577,7 +577,7 @@ export const rosa = {
         a: {
           prose: ({ woman: w }) => `The kitchen is hers even when it’s yours. ${w.stage >= 5 ? 'She stands close, then sits on the stool and pulls the bowl to the new reach of her arms, belly a warm wall against your back if you let her crowd you.' : 'She stands behind you, soft front against your back, hands over yours on the spoon.'} “Stir like you mean to feed someone you want alive,” she says.`,
           choices: [
-            { label: 'Learn. Taste every time she tells you.', next: 'b', effects: { weight: 8, trust: 3, affection: 3, flag: 'recipe' } },
+            { label: 'Learn. Taste every time she tells you.', next: 'b', effects: { weight: 8, trust: 3, affection: 3, flag: 'recipe', hunger: -8 } },
             { label: 'Turn around and kiss the teacher.', next: 'c', effects: { affection: 3, acceptance: 1, weight: 4 } },
           ],
         },
@@ -599,7 +599,7 @@ export const rosa = {
             : 'After close, the dining room is yours. Rosa sets a flight of plates and a larger one for herself without comment, already rounding the table. “Tell the truth,” she says. “I can survive the truth. I cannot survive polite.”',
           choices: [
             { label: 'Tell the truth. Eat until she is proud.', next: 'b', effects: { weight: 16, affection: 3, dependency: 2, acceptance: 2, hunger: -20 } },
-            { label: 'Tell the truth, and feed her the best bite yourself.', next: 'c', effects: { weight: 12, affection: 4, acceptance: 2, trust: 1 } },
+            { label: 'Tell the truth, and feed her the best bite yourself.', next: 'c', effects: { weight: 12, affection: 4, acceptance: 2, trust: 1, hunger: -8 } },
           ],
         },
         b: { end: true, prose: 'She glows when you know what’s missing and when you know what’s perfect. Somewhere in the third plate her foot, or her knee, or the warm press of her leg finds you. “You can come to every close,” she says. “That’s a dangerous offer. Take it.”' },
@@ -617,7 +617,7 @@ export const rosa = {
         a: {
           prose: ({ woman: w }) => `Sunday, no service. ${w.stage >= 9 ? 'The pot is on a low burner she can reach from the chair, and you are the legs and the long stir.' : w.stage >= 5 ? 'She sits more than she used to and still runs the spoon, belly against the counter when she leans in to smell.' : 'She stands hip to hip with you, already tasting, already smiling.'} “This is my mother’s,” Rosa says. “Don’t rush it. Don’t leave.”`,
           choices: [
-            { label: 'Stay and eat until the pot is a memory.', next: 'b', effects: { weight: 14, affection: 3, dependency: 2, flag: 'recipe', trust: 2 } },
+            { label: 'Stay and eat until the pot is a memory.', next: 'b', effects: { weight: 14, affection: 3, dependency: 2, flag: 'recipe', trust: 2, hunger: -16 } },
             { label: 'Stay, and ask for the story more than the seconds.', next: 'c', effects: { trust: 4, affection: 3, weight: 6, flag: 'recipe' } },
           ],
         },
@@ -636,7 +636,7 @@ export const rosa = {
         a: {
           prose: ({ woman: w }) => `The catering kitchen is hot and temporary. {worn} Rosa is in charge and also, between trays, a woman with a fork. ${w.stage >= 5 ? 'She sits on a cooler that complains and eats the end of the meat like a secret she’s done keeping.' : 'She moves fast, stealing a bite and your attention.'} “Don’t look at the client,” she says. “Look at me. I’m the one who needs a partner in crime.”`,
           choices: [
-            { label: 'Be the partner. Eat the evidence.', next: 'b', effects: { weight: 12, affection: 3, dependency: 2, acceptance: 1 } },
+            { label: 'Be the partner. Eat the evidence.', next: 'b', effects: { weight: 12, affection: 3, dependency: 2, acceptance: 1, hunger: -12 } },
             { label: 'Run the trays so she can sit.', next: 'c', effects: { trust: 3, affection: 3, weight: 6 } },
           ],
         },
@@ -657,7 +657,7 @@ export const rosa = {
             ? 'The throne is the bed and she is radiant in it, directing you with a spoon like a scepter. “Prep, then you sit,” Rosa says. “I didn’t reorganize a life so you could hover in the door like a waiter.”'
             : 'Her chair is set where the pass used to be. She is massive or getting there, terracotta, utterly at home. “Bring the bowl,” she says. “Then bring yourself. The chair has a side for you if we believe in physics.”',
           choices: [
-            { label: 'Believe in physics. Feed her.', next: 'b', effects: { weight: 16, affection: 3, dependency: 3, acceptance: 3 } },
+            { label: 'Believe in physics. Feed her.', next: 'b', effects: { weight: 16, affection: 3, dependency: 3, acceptance: 3, hunger: -18 } },
             { label: 'Believe in her. Do the care, then the meal.', next: 'c', effects: { trust: 4, affection: 4, acceptance: 3, dependency: 2, weight: 6 } },
           ],
         },
