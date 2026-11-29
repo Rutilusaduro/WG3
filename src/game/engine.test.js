@@ -413,6 +413,57 @@ test('an ordinary morning note names the clothes she has on', () => {
   assert.match(late.women.mira.texts[0].text, /It will not close/);
 });
 
+test('a shared apartment shows up in the morning text', () => {
+  let state = newGame('Alex');
+  state.women.mira.phase = 'dating';
+  state.women.mira.acceptance = 8;
+  state.women.mira.trust = 20;
+  state.women.mira.hunger = 10;
+  state.women.mira.stage = 4;
+  state.women.mira.residence = 'player';
+  state.women.sable.phase = 'dating';
+  state.women.sable.residence = 'player';
+  state.women.sable.stage = 6;
+  const owned = buyGarment(state, 'mira', 'mira-6', { silent: true });
+  const dressed = equipGarment(owned.state, 'mira', 'mira-6', { silent: true });
+  const next = advanceDay(dressed.state);
+  const mira = next.women.mira.texts[0];
+  const sable = next.women.sable.texts[0];
+  assert.equal(mira.tone, 'note');
+  assert.match(mira.text, /Sable Voss is already up, in Satin that is losing/);
+  assert.match(mira.text, /It will not close/);
+  assert.match(mira.text, /Don’t put us in one text/);
+  assert.match(mira.text, /Knit dress/);
+  assert.match(mira.text, /It still closes/);
+  assert.match(sable.text, /Mira Chen/);
+  assert.match(sable.text, /Knit dress/);
+  assert.match(sable.text, /I want that said/);
+  const proud = advanceDay({
+    ...dressed.state,
+    women: {
+      ...dressed.state.women,
+      mira: { ...dressed.state.women.mira, acceptance: 80, trust: 40 },
+    },
+  });
+  assert.match(proud.women.mira.texts[0].text, /took the wide chair in Satin that is losing/);
+  assert.match(proud.women.mira.texts[0].text, /I like the morning/);
+  assert.doesNotMatch(proud.women.mira.texts[0].text, /Don’t put us in one text/);
+  const alone = advanceDay({
+    ...dressed.state,
+    women: {
+      ...dressed.state.women,
+      sable: { ...dressed.state.women.sable, residence: 'own' },
+    },
+  });
+  assert.doesNotMatch(alone.women.mira.texts[0].text, /Sable Voss/);
+  const closed = advanceDay({
+    ...dressed.state,
+    bonds: { ...dressed.state.bonds, exclusiveId: 'mira' },
+  });
+  assert.doesNotMatch(closed.women.mira.texts[0].text, /Sable Voss/);
+  assert.doesNotMatch(closed.women.sable.texts[0].text, /Mira Chen/);
+});
+
 test('a girlfriend date starts in the voice of the relationship', () => {
   let state = newGame('Alex');
   state.money = 200;

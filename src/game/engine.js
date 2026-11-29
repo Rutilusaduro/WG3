@@ -1,6 +1,6 @@
 import { WOMEN, byId } from '../data/index.js';
 import { copy } from '../data/copy.js';
-import { ANSWER, CLOTHES_NOTE, INVITES, REPLY_BEND } from '../data/authored/letters.js';
+import { ANSWER, CLOTHES_NOTE, HOUSEMATE, INVITES, REPLY_BEND } from '../data/authored/letters.js';
 import { DATE_OPENERS, SUGGESTIONS } from '../data/authored/afterYes.js';
 import { FEELING, CONSENT, COOK } from '../data/authored/homeVoice.js';
 import { INTIMACY, STUCK_ASIDE } from '../data/authored/close.js';
@@ -806,17 +806,49 @@ function withClothes(def, woman, text) {
   return note ? `${text} ${note}` : text;
 }
 
+function housemateLine(state, def, woman, nextDay) {
+  if (woman.residence !== 'player') return '';
+  if (state.bonds?.exclusiveId) return '';
+  const others = residentsOf(state)
+    .filter((id) => {
+      if (id === def.id) return false;
+      const phase = state.women[id].phase;
+      return phase === 'dating' || phase === 'partner';
+    })
+    .sort();
+  if (!others.length) return '';
+  const otherId = others[nextDay % others.length];
+  const other = state.women[otherId];
+  const name = garmentName(other);
+  const worn = wornRecord(other);
+  const fitKind = !worn ? 'fits' : worn.ruined ? 'bursts' : garmentFit(worn, other.stage || 1);
+  const fit = !name ? '' : fitKind === 'bursts' ? 'It will not close.' : fitKind === 'strains' ? 'It is holding, and only just.' : 'It still closes.';
+  const line = HOUSEMATE[def.id]?.[reactionTag(woman, def)];
+  if (!line) return '';
+  return line
+    .replaceAll('{other}', byId[otherId].name)
+    .replaceAll('{garment}', name || 'nothing you bought')
+    .replaceAll('{fit}', fit)
+    .replace(/ +/g, ' ')
+    .trim();
+}
+
+function sealLetter(state, def, woman, nextDay, text) {
+  const house = housemateLine(state, def, woman, nextDay);
+  return withClothes(def, woman, house ? `${text} ${house}` : text);
+}
+
 function textForMorning(def, woman, nextDay, crossed, playerName, state) {
   if (!TEXTING.has(woman.phase)) return null;
   const stageNum = crossed.length ? crossed[crossed.length - 1] : woman.stage;
   const band = bandOf(stageNum);
   if (woman.phase === 'pursuing' && !crossed.length && !firstDateDone(def, woman) && nextDay % 4 === 0) {
-    return { text: withClothes(def, woman, INVITES[def.id]), tone: 'invite', dateId: firstDateId(def) };
+    return { text: sealLetter(state, def, woman, nextDay, INVITES[def.id]), tone: 'invite', dateId: firstDateId(def) };
   }
   if ((woman.phase === 'dating' || woman.phase === 'partner') && !crossed.length && nextDay % 5 === 0) {
     const date = planDate(def, woman, nextDay, state);
     const text = date && SUGGESTIONS[def.id]?.[date.id];
-    if (text) return { text: withClothes(def, woman, text), tone: 'plan', dateId: date.id };
+    if (text) return { text: sealLetter(state, def, woman, nextDay, text), tone: 'plan', dateId: date.id };
   }
   if (woman.phase === 'pursuing' && nextDay % 3 !== 0 && !crossed.length) return null;
   let text = null;
@@ -830,7 +862,7 @@ function textForMorning(def, woman, nextDay, crossed, playerName, state) {
     if (!pool?.length) return null;
     text = pool[nextDay % pool.length];
   }
-  return { text: withClothes(def, woman, String(text).replaceAll('{you}', playerName || '')), tone };
+  return { text: sealLetter(state, def, woman, nextDay, String(text).replaceAll('{you}', playerName || '')), tone };
 }
 
 export function advanceDay(state) {

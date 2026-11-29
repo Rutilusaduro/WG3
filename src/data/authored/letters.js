@@ -139,3 +139,46 @@ export const REPLY_BEND = {
     defiance: '{garment} ends where I say. The reply can be yours.',
   },
 };
+
+export const HOUSEMATE = {
+  mira: {
+    embarrassed: '{other} is already up, in {garment}. {fit} Don’t put us in one text.',
+    denial: '{other} is in the kitchen, in {garment}. {fit} The apartment is the same size.',
+    pride: '{other} took the wide chair in {garment}. {fit} I like the morning. Don’t make me rank it.',
+    hunger: '{other} is between me and the kettle, in {garment}. {fit} Food first. Then we can be a household.',
+    dependency: 'I waited until {other} was in {garment}. {fit} Don’t tease that I waited for both of you.',
+    defiance: '{other} can have the kitchen in {garment}. {fit} You don’t get to arrange us.',
+  },
+  sable: {
+    embarrassed: '{other} saw the kitchen before I did. She’s in {garment}. {fit} Don’t make me the second measurement.',
+    denial: '{other} is up, in {garment}. {fit} The morning is the same morning.',
+    pride: '{other} is in {garment}, and the room had to notice. {fit} I want that said, and I want you here for it.',
+    hunger: '{other} is in {garment} and I am hungry. {fit} Bring a plate big enough for this kitchen.',
+    dependency: 'I watched the clock for you and for {other}, who is in {garment}. {fit} Don’t tease a morning that mattered because the house was full.',
+    defiance: '{other} is in {garment}. {fit} The space I take doesn’t get reorganized around her text.',
+  },
+  june: {
+    embarrassed: '{other} is up, in {garment}. {fit} Don’t line us up.',
+    denial: '{other} made coffee in {garment}. {fit} The doorway is the same doorway.',
+    pride: '{other} is in {garment} and the room made space. {fit} You can look pleased. So can I.',
+    hunger: '{other} is in {garment}. {fit} The bigger plate is still the point. Eat.',
+    dependency: 'Didn’t want the morning without {other}. She’s in {garment}. {fit} Don’t get weird.',
+    defiance: '{other} is in {garment}. {fit} Home is not a second shift. Don’t manage the rest of us.',
+  },
+  liora: {
+    embarrassed: '{other} is in the kitchen in {garment}. {fit} Don’t annotate the comparison.',
+    denial: '{other} is awake, in {garment}. {fit} I am unchanged.',
+    pride: '{other} occupies the bench in {garment}. {fit} I am glad to have both facts.',
+    hunger: '{other} is in {garment}. {fit} We are eating before anyone debriefs the household.',
+    dependency: 'I estimated {other} would be up, and in {garment}. {fit} Don’t tease the estimate.',
+    defiance: '{other} may have the hall in {garment}. {fit} That does not become a protocol for my morning.',
+  },
+  rosa: {
+    embarrassed: '{other} is at the stove in {garment}. {fit} Don’t make the face. I’m not a table joke.',
+    denial: '{other} is up, in {garment}. {fit} The pot is the same pot.',
+    pride: 'I cooked a breakfast that takes the room, and {other} is in {garment}. {fit} Look, then eat.',
+    hunger: 'I’m starving, and {other} is in {garment} between me and the bread. {fit} Honey. Eat.',
+    dependency: 'I saved the crisp edge, and {other} is already in {garment} where she can reach the rest. {fit} I don’t like cooking for a maybe.',
+    defiance: '{other} can share the stove in {garment}. {fit} Ask before you arrange anybody. I feed people. I don’t get plated.',
+  },
+};
