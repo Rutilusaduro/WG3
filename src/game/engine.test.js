@@ -394,6 +394,31 @@ test('a conversation and a night name the clothes she has on', () => {
   assert.doesNotMatch(close, /The dress comes off/);
 });
 
+test('a stage event names the clothes she has on', () => {
+  const def = WOMEN.find((woman) => woman.id === 'mira');
+  const stage = def.stages.findIndex((row) => row.event?.title === 'The low chair') + 1;
+  assert.ok(stage > 0);
+  let state = newGame('Alex');
+  state.women.mira.phase = 'dating';
+  const sized = {
+    ...state,
+    women: { ...state.women, mira: { ...state.women.mira, stage } },
+  };
+  const owned = buyGarment(sized, 'mira', 'mira-6', { silent: true });
+  const dressed = equipGarment(owned.state, 'mira', 'mira-6', { silent: true });
+  dressed.state.ui = {
+    mode: 'queue',
+    womanId: 'mira',
+    scene: null,
+    resume: { mode: 'home', scene: null, womanId: null },
+    queue: [{ type: 'event', womanId: 'mira', stage }],
+  };
+  const view = presentQueue(dressed.state);
+  assert.equal(view.title, 'The low chair');
+  assert.match(view.prose, /Knit dress twisted/);
+  assert.doesNotMatch(view.prose, /, dress twisted/);
+});
+
 test('a date names the clothes she put on', () => {
   let state = newGame('Alex');
   state.money = 200;

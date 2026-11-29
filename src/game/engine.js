@@ -2952,25 +2952,32 @@ export function presentQueue(state) {
   if (!def) return null;
   const stageDef = def.stages[(head.stage || state.women[head.womanId].stage) - 1];
   if (head.type === 'stage') {
+    const woman = state.women[head.womanId];
+    const name = garmentName(woman);
     return {
       type: 'stage',
       title: `${def.name} · ${stageName(head.stage)}`,
       stage: head.stage,
       womanId: head.womanId,
-      prose: `${stageDef.body}\n\n${stageDef.clothing}\n\n${stageDef.mobility}`,
+      prose: [inTheseClothes(stageDef.body, name), outfitClause(woman), firstSentence(stageDef.mobility)].filter(Boolean).join('\n\n'),
       choices: [],
     };
   }
   if (head.type === 'event') {
     const owner = stageDef?.event ? stageDef : stageFieldOwner(def, head.stage);
+    const woman = state.women[head.womanId];
     const ctx = makeCtx(state, head.womanId);
+    const name = garmentName(woman);
     return {
       type: 'event',
       title: owner.event.title,
       stage: head.stage,
       womanId: head.womanId,
-      prose: resolveText(owner.event.prose, ctx),
-      choices: owner.event.choices || [],
+      prose: inTheseClothes(resolveText(owner.event.prose, ctx), name),
+      choices: (owner.event.choices || []).map((choice) => ({
+        ...choice,
+        reply: choice.reply ? inTheseClothes(resolveText(choice.reply, ctx), name) : choice.reply,
+      })),
     };
   }
   if (head.type === 'ambient') {
