@@ -323,6 +323,46 @@ test('a girlfriend date starts in the voice of the relationship', () => {
   assert.notEqual(shyProse.slice(0, 70), proudProse.slice(0, 70));
 });
 
+test('a date names the clothes she put on', () => {
+  let state = newGame('Alex');
+  state.money = 200;
+  state.women.mira.phase = 'dating';
+  state.women.mira.acceptance = 8;
+  state.women.mira.trust = 20;
+  state.women.mira.hunger = 10;
+  const sized = {
+    ...state,
+    women: { ...state.women, mira: { ...state.women.mira, stage: 4 } },
+  };
+  const owned = buyGarment(sized, 'mira', 'mira-6', { silent: true });
+  const dressed = equipGarment(owned.state, 'mira', 'mira-6', { silent: true });
+  const shy = openDate(dressed.state, 'mira', 'shelf');
+  assert.equal(shy.error, undefined);
+  const prose = resolveScene(shy.state).prose;
+  assert.match(prose, /Knit dress/);
+  assert.match(prose, /Don’t narrate what I wore/);
+  assert.match(prose, /What she wore out: Knit dress still closes/);
+  assert.match(prose, /extra second to stand/);
+  assert.match(prose, /girlfriend/i);
+  const early = openDate(state, 'mira', 'shelf');
+  const earlyProse = resolveScene(early.state).prose;
+  assert.match(earlyProse, /Ivory cardigan and high-waisted jeans/);
+  assert.match(earlyProse, /café stairs/);
+  assert.notEqual(prose, earlyProse);
+  const preview = {
+    ...shy.state,
+    women: {
+      ...shy.state.women,
+      mira: { ...shy.state.women.mira, acceptance: 90, trust: 40, stage: 16 },
+    },
+  };
+  const later = resolveScene(preview).prose;
+  assert.match(later, /I dressed for the size I am/);
+  assert.match(later, /does not stand/);
+  assert.match(later, /Knit dress has already failed/);
+  assert.doesNotMatch(later, /extra second to stand/);
+});
+
 test('once you are dating she names the evening', () => {
   let state = newGame('Alex');
   state.money = 400;

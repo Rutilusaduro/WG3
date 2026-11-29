@@ -8,6 +8,7 @@ import { SHIFT, TABLE_SEAT } from '../data/authored/atWork.js';
 import { PROMOTE } from '../data/authored/promote.js';
 import { BETWEEN, ORDINARY, SECOND } from '../data/authored/ordinary.js';
 import { DOOR, FITTING } from '../data/authored/fitting.js';
+import { WORN } from '../data/authored/worn.js';
 import { GESTURE_MAP } from '../data/authored/gestures.js';
 import {
   ADDED_MASS,
@@ -2088,6 +2089,21 @@ function fittingProse(state, scene) {
   ].filter(Boolean).join('\n\n');
 }
 
+function dateClothes(state, womanId) {
+  const woman = state.women[womanId];
+  const def = byId[womanId];
+  const worn = wornRecord(woman);
+  const garment = worn ? GARMENT_MAP[worn.id] : null;
+  const name = garment?.name || 'nothing you bought';
+  const tag = reactionTag(woman, def);
+  const said = (WORN[womanId]?.[tag] || '').replaceAll('{garment}', name);
+  const stage = woman.stage || 1;
+  const row = def.stages[stage - 1] || {};
+  const fact = garment ? clothFact(worn, stage, garment) : 'Nothing you bought her is on her body.';
+  const body = [firstSentence(row.mobility), firstSentence(row.clothing)].filter(Boolean).join(' ');
+  return [said, `What she wore out: ${fact}`, body].filter(Boolean).join('\n\n');
+}
+
 export function equipGarment(state, womanId, garmentId, options = {}) {
   const woman = state.women[womanId];
   const owned = (woman.wardrobe?.owned || []).find((row) => row.id === garmentId);
@@ -2583,10 +2599,11 @@ export function resolveScene(state) {
     const date = def.dates.find((entry) => entry.id === scene.dateId);
     const node = date.nodes[scene.nodeId];
     const choices = node.choices || [];
+    const clothes = scene.nodeId === date.start ? dateClothes(state, scene.womanId) : '';
     const preface = scene.nodeId === date.start && (woman.phase === 'dating' || woman.phase === 'partner')
       ? DATE_OPENERS[def.id]?.[woman.phase]?.[reactionTag(woman, def)]
       : '';
-    const prose = [preface, resolveText(node.prose, ctx)].filter(Boolean).join('\n\n');
+    const prose = [clothes, preface, resolveText(node.prose, ctx)].filter(Boolean).join('\n\n');
     return { title: date.title, prose, choices, end: !!node.end || choices.length === 0, womanId: scene.womanId, kind: 'date' };
   }
   if (scene.kind === 'talk') {

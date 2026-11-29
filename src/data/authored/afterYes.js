@@ -7,33 +7,33 @@ function line(id, phase, tag) {
 const OPEN = {
   mira: {
     dating: {
-      embarrassed: 'She is your girlfriend and she is already regretting the word out loud. The cardigan is buttoned to her throat. “Don’t narrate the date. Just be on it.”',
+      embarrassed: 'She is your girlfriend and she is already regretting the word out loud. “Don’t narrate the date. Just be on it.”',
       denial: 'Girlfriend, she said, and now she is explaining the evening as research. “It’s a café. I’m not different. Sit before I edit the invitation.”',
-      pride: 'She keeps the word girlfriend like a line she finally let stand. The cardigan is off one shoulder on purpose. “Look, then. This is the date. Don’t shrink it.”',
+      pride: 'She keeps the word girlfriend like a line she finally let stand. “Look, then. This is the date. Don’t shrink it.”',
       hunger: 'She kisses you hello and is already hungry, stomach answering before the menu. “Girlfriend includes feeding me. Don’t make me ask like it’s a plot.”',
       dependency: 'She saved the steady stool again and hates how much she needed you to arrive. “You’re late by four minutes. I counted. Don’t be proud of that.”',
       defiance: 'She is your girlfriend and she will not be managed for it. “I picked the hour. You don’t get to improve the plan. Sit.”',
     },
     partner: {
-      embarrassed: 'Home has not made her braver about being seen. She meets you with the cardigan closed and her eyes already apologizing. “Don’t do the fond look. Just come in.”',
+      embarrassed: 'Home has not made her braver about being seen. She meets you already braced, eyes apologizing. “Don’t do the fond look. Just come in.”',
       denial: 'She talks about the evening as an errand you happen to share. The softness at her waist is not, she insists, the subject. “We’re going out. That’s the whole sentence.”',
-      pride: 'She dresses like your partner and lets the knit lose on purpose. “You live with this. Tonight you get to be seen with it. Don’t you dare be shy.”',
+      pride: 'She dresses like your partner and lets the fit be the point. “You live with this. Tonight you get to be seen with it. Don’t you dare be shy.”',
       hunger: 'She has been hungry since the afternoon and waited because you were the plan. A hand on her stomach, unembarrassed. “Partner includes the tart. Start there.”',
       dependency: 'The key is yours and she still watches the door until you use it. “I can do the evening alone. I didn’t want to. Don’t make me say that twice.”',
-      defiance: 'Living together did not give you the schedule. She has her coat on already. “I said seven. My body isn’t a reason to leave earlier. Move.”',
+      defiance: 'Living together did not give you the schedule. She is already dressed. “I said seven. My body isn’t a reason to leave earlier. Move.”',
     },
   },
   sable: {
     dating: {
       embarrassed: 'She let you be her girlfriend’s date and the gold is steadier than her mouth. “Don’t look sorry for the booth. I chose it. Sit where the room can see you choose me back.”',
       denial: 'She calls the night a booking, not a date, while her hip already takes the seat she saved. “The club is busy. I am exactly the same. You’re at my table. That’s all.”',
-      pride: 'Girlfriend, said where the staff could hear, and she is shining. The dress is losing at the waist and she has decided that is the look. “Be proud or go home.”',
+      pride: 'Girlfriend, said where the staff could hear, and she is shining. She has decided the size is the look. “Be proud or go home.”',
       hunger: 'She is hungry in the middle of being adored and will not pretend otherwise. “Order before you flirt. I can do both. The kitchen cannot read your mind.”',
       dependency: 'The booth was held. She will not say she was waiting. The gold ticks when you sit. “You’re here. Good. Don’t make me ask the rope to do that twice.”',
       defiance: 'She will be your girlfriend in public and she will not be handled. “If you shush the room, you can leave with it. I invited them to look.”',
     },
     partner: {
-      embarrassed: 'Even a partner can flush when the dress gives up a button at her own table. She catches it, late. “Fix the gold. Don’t fix your face. I’m still the host.”',
+      embarrassed: 'Even a partner can flush when the room looks too long. She catches it, late. “Fix the gold. Don’t fix your face. I’m still the host.”',
       denial: 'She speaks of the reservation, not of the belly that now is the reservation. “We have a table. I didn’t change. You know where to sit.”',
       pride: 'Your partner, and she introduces you that way before she introduces the wine. The lap is deliberate. “This is the life. Don’t you arrive smaller than it.”',
       hunger: 'She has been tasting all day and is still honestly hungry for you and for dinner. “Partner is not a diet. Feed the table, then be charming.”',
@@ -45,7 +45,7 @@ const OPEN = {
     dating: {
       embarrassed: 'She said yes to being your girlfriend and is now furious at her own ears for going red. “Don’t fuss. The truck’s unlocked. That’s the date.”',
       denial: 'She calls it a patrol you happen to be on. Her stomach is none of your business, she says, buckling in. “We’re driving. Don’t make it a feeling.”',
-      pride: 'Girlfriend, said once, like a trail marker. She leaves the flannel open and doesn’t take it back. “You can look. Then you can be useful. Both.”',
+      pride: 'Girlfriend, said once, like a trail marker. She leaves it open and doesn’t take it back. “You can look. Then you can be useful. Both.”',
       hunger: 'She packed too much food and will pretend it was for the ridge. “Eat. I’m hungry and I’m not saying it prettier than that.”',
       dependency: 'She waited at the gate an extra ten minutes and will deny the count. “You showed up. Good. Don’t need a speech. Get in.”',
       defiance: 'She is your girlfriend and the route is still hers. “I picked the road. You don’t get to shorten it because you like me.”',
@@ -61,15 +61,15 @@ const OPEN = {
   },
   liora: {
     dating: {
-      embarrassed: 'She wrote “girlfriend” in no notebook and is blushing anyway. The coat is buttoned. “This is a date. I consented to the word. Don’t observe me while I use it.”',
+      embarrassed: 'She wrote “girlfriend” in no notebook and is blushing anyway. “This is a date. I consented to the word. Don’t observe me while I use it.”',
       denial: 'She frames the evening as a walk between data, not a change in status. “We are going to dinner. I am not a different system. Please sit.”',
-      pride: 'She says girlfriend cleanly, once, and lets the coat stay open over the truth of her waist. “Accurate. I’d rather be seen correctly than tasteful.”',
+      pride: 'She says girlfriend cleanly, once, and lets you see the truth of her waist. “Accurate. I’d rather be seen correctly than tasteful.”',
       hunger: 'The date has a hypothesis and her stomach has already rejected it. “I’m hungry. That is allowed to be the agenda. Feed me, then we can talk.”',
       dependency: 'She checked the time you would arrive and is angry at the relief. “You are on time. Thank you. Don’t make me say I was watching the door.”',
       defiance: 'Girlfriend is not a permission slip. She has the evening planned and will not be rearranged. “I chose the hour. My body is not a reason to cancel.”',
     },
     partner: {
-      embarrassed: 'She lives with you and still hates being watched while she dresses. The clip is in. The coat does not quite meet. “Don’t annotate it. Just be ready.”',
+      embarrassed: 'She lives with you and still hates being watched while she dresses. The clip is in. “Don’t annotate it. Just be ready.”',
       denial: 'She calls the shared evening a schedule overlap. The belly in her lap is, she says, unchanged. “We have a reservation. That is the fact.”',
       pride: 'Partner, logged and wanted. She lets you see the size before you leave the apartment. “This is the record. You may look. Then take me to dinner.”',
       hunger: 'She waited to eat with you and is now precise about being famished. “The protocol can wait. My stomach cannot. That is not a metaphor.”',
@@ -81,7 +81,7 @@ const OPEN = {
     dating: {
       embarrassed: 'She called you her girlfriend to a cook and is now pink about it. “Don’t repeat it at the pass. Just taste this and stay.”',
       denial: 'She says the extra plate was for the line, not for a date. Her hip finds yours anyway. “Eat. I’m not making a speech. I’m cooking.”',
-      pride: 'Girlfriend, said with a spoon in her hand, and she wants the room to hear it. The apron is losing and she doesn’t retie it. “Look at me, then eat what I made.”',
+      pride: 'Girlfriend, said with a spoon in her hand, and she wants the room to hear it. “Look at me, then eat what I made.”',
       hunger: 'She has been tasting all service and is still honestly empty. “I’m hungry. Date me and feed me. Those are the same kitchen.”',
       dependency: 'She saved the crisp edge and will pretend it was an accident if you don’t arrive. “You’re here. Good. I don’t like holding a plate for a maybe.”',
       defiance: 'She is your girlfriend and the menu is still hers. “You don’t get to order for me. Sit. I’ll point.”',

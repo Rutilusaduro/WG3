@@ -1,0 +1,42 @@
+export const WORN = {
+  mira: {
+    embarrassed: 'She keeps a hand on {garment} like the street might comment. “Don’t narrate what I wore. I’m already out.”',
+    denial: '“{garment} is just what was clean. I’m not a different size because we’re outside. Walk.”',
+    pride: 'She lets {garment} be the first thing the street sees. “Look, then. I dressed for the size I am. Don’t shrink the block.”',
+    hunger: 'Hunger gets there before the table, and {garment} has to make room for it. “Feed me in this. Don’t make the clothes the meal.”',
+    dependency: 'She waited dressed, {garment} already on, and she hates that you can tell. “You’re here. Don’t tease that I dressed before you knocked.”',
+    defiance: '“{garment} was my choice. The evening is not a fitting you get to direct. Walk, or don’t.”',
+  },
+  sable: {
+    embarrassed: 'The gold is steadier than her mouth, and {garment} is doing more work than she wanted witnessed. “Don’t look sorry. I chose it. Sit.”',
+    denial: '“{garment} is the uniform. I didn’t change for the sidewalk. You’re at my side. That’s the booking.”',
+    pride: 'She turns so {garment} catches the door light. “This is what I wore to be seen with you. Be proud or go home.”',
+    hunger: '“Order before you admire {garment}. I’m hungry in it. The kitchen can’t read the silhouette.”',
+    dependency: 'She dressed early. {garment} was on before you were due. “You’re here. Don’t make me admit I dressed for the minute you arrived.”',
+    defiance: '“{garment} is the show. If you shush the room, you can leave with it. I invited them to look.”',
+  },
+  june: {
+    embarrassed: 'She checks {garment} at the truck and then stops checking. “Don’t fuss. It’s what I wore. That’s the report.”',
+    denial: '“{garment} is clothes. The ridge didn’t get bigger because we’re going out. Drive.”',
+    pride: 'She stands so {garment} has to tell the truth. “I wore the size I am. You can look pleased. Then we go.”',
+    hunger: '“Food first, or I get mean in {garment}. I’m hungry. The clothes can survive the stop.”',
+    dependency: 'The passenger door is already unlocked and {garment} is what she chose an hour ago. “Don’t get weird. I dressed before you texted. I still waited.”',
+    defiance: '“{garment} isn’t a costume for your evening. I picked it. The plan starts when I say. Get in.”',
+  },
+  liora: {
+    embarrassed: 'She smooths {garment} and will not annotate the result. “Don’t take notes on what I wore. I am already in the doorway.”',
+    denial: '“{garment} meets a dress code. I am unchanged. The evening is a walk, not a measurement.”',
+    pride: 'She asks you to look at {garment} the way she looks at a result. “I wore the size the body has. Record it, then come with me.”',
+    hunger: '“We eat in {garment}. I’m hungry, and an outing is not a reason to postpone dinner.”',
+    dependency: 'She had {garment} on at the minute she estimated. “Don’t tease the estimate. I like being dressed when you actually arrive.”',
+    defiance: '“{garment} is not a protocol you wrote. I chose the cloth. The route can be yours. The fit is mine.”',
+  },
+  rosa: {
+    embarrassed: 'She laughs into the steam and tugs {garment} straight. “Don’t make me proud out loud. I wore it. Let’s go before I change.”',
+    denial: '“{garment} is a coat. The pot didn’t change. We’re going out. That’s not a speech.”',
+    pride: 'She wants the block to see {garment} and the plate she packed. “I dressed for the size of this date. Look, then walk.”',
+    hunger: '“Honey, {garment} and an empty stomach are a bad pair. I’m starving. We eat on the way.”',
+    dependency: 'Your side of the door was waiting and {garment} was already buttoned as far as it buttons. “I dressed at the hour I guessed. Don’t tease the clock.”',
+    defiance: '“{garment} ends where I say. The date can be yours. The clothes are my kitchen’s business. Move.”',
+  },
+};
