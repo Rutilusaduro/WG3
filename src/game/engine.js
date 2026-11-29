@@ -2,6 +2,7 @@ import { WOMEN, byId } from '../data/index.js';
 import { copy } from '../data/copy.js';
 import { INVITES } from '../data/authored/letters.js';
 import { DATE_OPENERS, SUGGESTIONS } from '../data/authored/afterYes.js';
+import { FEELING, CONSENT, COOK } from '../data/authored/homeVoice.js';
 import { GESTURE_MAP } from '../data/authored/gestures.js';
 import {
   ADDED_MASS,
@@ -1693,8 +1694,8 @@ export function openMoveIn(state, womanId) {
       womanId,
       residentId: residents[0],
       prose: welcome
-        ? `${byId[residents[0]].name} is already home. She says "Bring her in, then."`
-        : `${byId[residents[0]].name} blocks the doorway. She says "Not tonight."`,
+        ? (CONSENT[residents[0]]?.[womanId]?.welcome || `${byId[residents[0]].name} is already home. She says "Bring her in, then."`)
+        : (CONSENT[residents[0]]?.[womanId]?.objection || `${byId[residents[0]].name} blocks the doorway. She says "Not tonight."`),
     });
   }
   return arrivalScene(state, womanId);
@@ -1730,7 +1731,10 @@ function householdProse(beat, key, women, day) {
   if (beat === 'quiet' || beat === 'solo') return copy.QUIET[day % 3];
   if (beat === 'comment') {
     const [a, b] = key.split('-');
-    return women ? byId[a].onHer?.[b]?.[bandOf(women[a].stage)] : '';
+    const speaker = women?.[a];
+    const onHer = speaker ? byId[a].onHer?.[b]?.[bandOf(speaker.stage)] : '';
+    const feeling = speaker ? FEELING[a]?.[reactionTag(speaker, byId[a])] : '';
+    return [onHer, feeling].filter(Boolean).join(' ');
   }
   const pair = copy.PAIRS[key]?.[beat] || copy.PAIRS[key]?.jealousyMild;
   return pair?.prose || '';
@@ -1748,11 +1752,14 @@ function householdChoices(state, scene) {
   }
   if (scene.beat === 'arrival') return [{ label: 'Yes. Live here.', effects: { residence: 'player' }, reply: 'She says "Then this is home."' }];
   if (scene.beat === 'breakfast') {
+    const ids = scene.residents || [];
+    const cook = ids.includes('rosa') ? 'rosa' : ids[0];
+    const line = COOK[cook] || 'Eat.';
     const choices = [
-      { label: 'Share it.', effects: { household: 'share' }, reply: 'The plates go around. She says "Eat."' },
-      { label: 'Let her feed you.', effects: { household: 'feed-you' }, reply: 'She says "Open," and means it.' },
+      { label: 'Share it.', effects: { household: 'share' }, reply: `${byId[cook].name} says "${line}"` },
+      { label: 'Let her feed you.', effects: { household: 'feed-you' }, reply: `${byId[cook].name} holds the spoon out. "${line}"` },
     ];
-    if (hasTech(state, 'kitchen-scale')) choices.push({ label: 'Cook the large pot.', effects: { household: 'pot' }, reply: 'The large pot is a decision. She says "Good."' });
+    if (hasTech(state, 'kitchen-scale')) choices.push({ label: 'Cook the large pot.', effects: { household: 'pot' }, reply: `${byId[cook].name} starts the large pot without asking permission twice.` });
     return choices;
   }
   if (scene.beat === 'introduce') {

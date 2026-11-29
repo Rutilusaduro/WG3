@@ -17,6 +17,7 @@ import {
   computeGain,
   equipGarment,
   gainWeight,
+  householdBeat,
   newGame,
   normalize,
   openDate,
@@ -497,6 +498,34 @@ test('clothes strain, burst, and stay the size you bought', () => {
   const freed = openDate(equipped.state, 'mira', 'shelf');
   assert.equal(freed.error, undefined);
   assert.equal(freed.state.ui.scene.kind, 'date');
+});
+
+test('a shared morning follows how she feels about being seen', () => {
+  let state = newGame('Alex');
+  state.women.mira.residence = 'player';
+  state.women.mira.phase = 'partner';
+  state.women.sable.residence = 'player';
+  state.women.sable.phase = 'partner';
+  state.women.mira.acceptance = 8;
+  state.women.mira.trust = 6;
+  state.women.mira.hunger = 10;
+  state.home = { ...(state.home || {}), recent: ['breakfast', 'help', 'space', 'jealousy'] };
+  const shy = householdBeat(state);
+  assert.equal(shy.beat, 'comment');
+  assert.match(shy.prose, /cardigan/i);
+  state.women.mira.acceptance = 90;
+  state.women.mira.trust = 40;
+  const proud = householdBeat(state);
+  assert.match(proud.prose, /Don’t narrate\. I already did/);
+  assert.notEqual(shy.prose, proud.prose);
+  state.women.mira.affection = 40;
+  state.women.june.phase = 'partner';
+  state.women.june.affection = 90;
+  state.women.june.trust = 90;
+  const asked = openMoveIn({ ...state, tech: { ...state.tech, unlocked: ['second-room', 'third-room'] } }, 'june');
+  assert.equal(asked.state.ui.scene.beat, 'consent');
+  assert.match(asked.state.ui.scene.prose, /June/);
+  assert.match(asked.state.ui.scene.prose, /cardigan|narrate|mat/);
 });
 
 test('move-in ignores stage and keeps a full house honest', () => {
