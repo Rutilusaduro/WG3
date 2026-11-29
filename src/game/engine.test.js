@@ -340,6 +340,9 @@ test('looking names the clothes she has on', () => {
   const prose = resolveScene(look.state).prose;
   assert.match(prose, /^Knit dress still closes on her/);
   assert.match(prose, /extra second to stand/);
+  assert.match(prose, /tugs the Knit dress down/);
+  assert.match(prose, /warm mound/);
+  assert.doesNotMatch(prose, /waistband/);
   assert.doesNotMatch(prose, /cardigan has given up/);
   const said = chooseScene(look.state, 0);
   assert.equal(said.error, undefined);

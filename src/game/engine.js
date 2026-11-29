@@ -1582,22 +1582,29 @@ export function openLook(state, womanId) {
   return { state: { ...next, ui: { ...next.ui, mode: 'scene', womanId, scene: { kind: 'look', womanId } } } };
 }
 
+function inTheseClothes(text, garmentName) {
+  if (!text) return '';
+  const name = garmentName || 'what she has on';
+  return String(text).replace(/\b(waistband|cardigan|jeans|apron|coat|belt|dress|shirt|tee|skirt|robe|flannel|satin|blouse|pants|gown)\b/gi, name);
+}
+
 export function composeLook(state, womanId) {
   const def = byId[womanId];
   const woman = state.women[womanId];
   const stage = def.stages[woman.stage - 1];
+  const worn = wornRecord(woman);
+  const garment = worn ? GARMENT_MAP[worn.id] : null;
+  const name = garment?.name || '';
   const parts = [outfitClause(woman)];
   if (stage?.mobility) parts.push(firstSentence(stage.mobility));
-  if (stage?.body) parts.push(stage.body);
+  if (stage?.body) parts.push(inTheseClothes(stage.body, name));
   parts.push(reactionLine(def, woman));
   const commentary = stage?.commentary || def.commentary?.[bandOf(woman.stage)];
   if (commentary) parts.push(commentary);
-  const worn = wornRecord(woman);
-  if (worn) {
+  if (worn && garment) {
     const fit = garmentFit(worn, woman.stage);
-    const garment = GARMENT_MAP[worn.id];
-    if (fit === 'strains' && garment?.strain) parts.push(garment.strain);
-    if (fit === 'bursts' && garment?.burst) parts.push(garment.burst);
+    if (fit === 'strains' && garment.strain) parts.push(garment.strain);
+    if (fit === 'bursts' && garment.burst) parts.push(garment.burst);
   }
   if (hasTech(state, 'observe-notes')) {
     const sources = computeGain(state, womanId).sources || [];
