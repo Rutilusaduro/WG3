@@ -47,6 +47,7 @@ import { checkWardrobe, emptyWardrobe, garmentFit, grantFittedOutfit, isStuckIn,
 import { garmentName, inTheseClothes } from './clothesText.js';
 import {
   accommodationsFor,
+  broadcastView,
   defaultTown,
   districtLevel,
   RITE_LINES,
@@ -1833,6 +1834,7 @@ export function openFair(state) {
 export function openPlace(state, placeId, nodeId = null) {
   const place = PLACE_MAP[placeId];
   if (!place) return { state, error: 'That place is not on the map.' };
+  if (placeId === 'signal') return openBroadcast(state);
   if (!place.womanId) return { state: go(state, 'home') };
   const woman = state.women[place.womanId];
   if (woman.phase === 'unknown') {
@@ -1850,6 +1852,38 @@ export function openPlace(state, placeId, nodeId = null) {
   const spent = spendSlot(state, place.slot, { kind: 'visit', womanId: place.womanId, placeId });
   if (spent.error) return spent;
   return { state: go(spent.state, 'visit', place.womanId) };
+}
+
+function openBroadcast(state) {
+  if (state.daily?.places?.signal) return { state, error: 'The evening desk already had you today.' };
+  const spent = spendSlot(state, 'evening', { kind: 'visit', placeId: 'signal' });
+  if (spent.error) return spent;
+  const next = {
+    ...spent.state,
+    daily: { ...spent.state.daily, places: { ...(spent.state.daily.places || {}), signal: true } },
+  };
+  const level = districtLevel(next.tech?.unlocked || []);
+  const stage = next.town?.anchor?.stage || 1;
+  const prose = broadcastView(level, stage);
+  return {
+    state: {
+      ...next,
+      ui: {
+        ...next.ui,
+        mode: 'scene',
+        womanId: null,
+        scene: {
+          kind: 'town',
+          title: 'River Signal',
+          prose,
+          choices: [
+            { label: 'Stay for the sign-off.', effects: {}, reply: 'You stay through the sign-off. She does not look for you. The desk is the size she is, and the camera has decided to agree.' },
+            { label: 'Leave before the camera finds you.', effects: {}, reply: 'You step out before the red light finds the doorway. The bulletin keeps going without a guest.' },
+          ],
+        },
+      },
+    },
+  };
 }
 
 export function askOut(state, womanId) {
@@ -2665,7 +2699,8 @@ export function resolveScene(state) {
     return { title: TABLE.title, prose, choices, end: false, womanId: null, kind: 'table' };
   }
   if (scene.kind === 'town' || scene.kind === 'rite') {
-    return { title: scene.title || 'The district', prose: scene.prose || '', choices: [], end: true, womanId: null, kind: scene.kind };
+    const choices = scene.choices || [];
+    return { title: scene.title || 'The district', prose: scene.prose || '', choices, end: choices.length === 0, womanId: null, kind: scene.kind };
   }
   if (scene.kind === 'court') return courtView(state, scene);
   if (scene.kind === 'gesture') {

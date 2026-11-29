@@ -1,8 +1,10 @@
 import { byId } from '../data/index.js';
 import { PLACES } from '../data/places.js';
 import { PHASE_LABEL } from '../game/constants.js';
+import { districtView } from '../game/engine.js';
 
 export function Map({ state, onPlace, onReturn, onFair }) {
+  const district = districtView(state);
   const rosa = state.women.rosa;
   const sable = state.women.sable;
   const introduceSable = (rosa.phase === 'dating' || rosa.phase === 'partner') && sable.phase === 'unknown';
@@ -34,6 +36,7 @@ export function Map({ state, onPlace, onReturn, onFair }) {
                 </em>
               )}
               {!known && place.womanId && <em>Someone keeps this room.</em>}
+              {place.id === 'signal' && <em>Nessa Quill, 34 · stage {district.town.anchor.stage}</em>}
             </button>
           );
         })}

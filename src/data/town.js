@@ -81,6 +81,24 @@ export function crowdLine(stage) {
   return 'Every adult woman on the street is vast. The ordinance is no longer a rumor. The street was rebuilt around them.';
 }
 
+export function broadcastView(level, stage) {
+  const fit = stage >= 14
+    ? 'Nessa Quill is 34 and immobile in the only way a live desk allows. The structural drape shines over a belly that has become the set. The chair is a platform. Breasts rest on the upper swell. She does not stand for the sign-off. An aide holds the copy where her arms can reach it.'
+    : stage >= 10
+      ? 'Nessa Quill is 34 and the commissioned wrap is already losing. Her belly rests on the desk and spills past the arms of a chair that was rebuilt once. Thighs spread until the lower frame disappears. Standing for the toss to weather is a production she has started skipping. She is fat on purpose of the city, and she reads that sentence without flinching.'
+      : stage >= 7
+        ? 'Nessa Quill is 34 and the evening jacket is open because closed is a lie. Her belly meets the desk. The blouse pulls across her breasts and a gap shows when she turns to the graphic. She is fat, and the copy in front of her is about other women becoming so. She does not suck in.'
+        : stage >= 4
+          ? 'Nessa Quill is 34 and the jacket will not quite meet. A soft thumb of stomach shows when she reaches for the graphic. The chair has a new creak. She keeps reading. She does not mention the button.'
+          : 'Nessa Quill is 34 and the evening suit is cut for the woman who got the job. The jacket buttons. The desk hides nothing because there is nothing yet to hide. She reads a tram delay and looks past the camera as if the district were still the size it was printed.';
+  const room = level >= 5
+    ? 'The studio door is the ordinance width. She comes through without a scrape. The camera has already pulled back to the distance that fits her, and the distance that fits the women in the street shot behind her.'
+    : stage >= 8
+      ? 'The old studio door catches her on the way in. One hip is through. The belly is still deciding. A grip looks at the frame, then at her, and does not say the frame is the only problem. The ordinance has not been posted yet.'
+      : 'The studio is still the old width. The door, the chair, and the crop are the city’s old measurements. They have not been asked to change.';
+  return `${fit}\n\n${room}\n\n${anchorLine(stage)} ${crowdLine(stage <= 2 ? 1 : stage - 1)}`;
+}
+
 export function anchorLine(stage) {
   const name = ANCHOR.name;
   const label = stageName(stage).toLowerCase();

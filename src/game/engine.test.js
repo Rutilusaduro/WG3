@@ -30,6 +30,7 @@ import {
   openIntimacy,
   openLook,
   openMoveIn,
+  openPlace,
   openTalk,
   presentQueue,
   reactionLine,
@@ -1365,4 +1366,36 @@ test('a rite can be refused, and a burst is not a charm', () => {
   const held = castRite({ ...bursting, women: { ...bursting.women, mira: { ...bursting.women.mira, stage: 3, acceptance: 80, trust: 40 } } }, 'rite-mend', 'mira');
   assert.equal(held.error, undefined);
   assert.equal(held.state.women.mira.wardrobe.owned.find((row) => row.id === 'mira-2').strainBonus, 1);
+});
+
+test('the evening desk lets you look at the anchor', () => {
+  let state = newGame('Alex');
+  const early = openPlace(state, 'signal');
+  assert.equal(early.error, undefined);
+  assert.equal(early.state.ui.scene.kind, 'town');
+  assert.equal(early.state.daily.slots.evening.placeId, 'signal');
+  const earlyProse = resolveScene(early.state).prose;
+  assert.match(earlyProse, /Nessa Quill is 34/);
+  assert.match(earlyProse, /jacket buttons/);
+  assert.match(earlyProse, /old width/);
+  assert.equal(openPlace(early.state, 'signal').error, 'The evening desk already had you today.');
+  const vast = {
+    ...state,
+    tech: { ...state.tech, unlocked: ['district-ordinance', 'district-field', 'district-seating', 'district-broadcast', 'district-leak'] },
+    town: { anchor: { name: 'Nessa Quill', age: 34, stage: 16 }, crowd: 15 },
+  };
+  const late = openPlace(vast, 'signal');
+  const lateProse = resolveScene(late.state).prose;
+  assert.match(lateProse, /immobile/);
+  assert.match(lateProse, /ordinance width/);
+  assert.match(lateProse, /does not stand/);
+  const stuck = openPlace({
+    ...state,
+    town: { anchor: { name: 'Nessa Quill', age: 34, stage: 10 }, crowd: 9 },
+  }, 'signal');
+  const stuckProse = resolveScene(stuck.state).prose;
+  assert.match(stuckProse, /old studio door catches her/);
+  assert.match(stuckProse, /commissioned wrap/);
+  const stayed = chooseScene(late.state, 0);
+  assert.match(presentQueue(stayed.state).prose, /sign-off/);
 });
