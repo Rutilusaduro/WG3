@@ -25,6 +25,51 @@ export const SHELF_AFTER = {
   },
 };
 
+export const SHELF_END = {
+  b: {
+    friend: 'Jam on her thumb, she says it into the counter light. “The annex had a poet. {worn} This has you. I’m keeping the second one.”',
+    go: '“I sat through the poems alone. {worn} The tray is the part I wanted company for.”',
+    ask: '“The sticker is in the bin. {worn} The tray is not a consolation. It’s the night.”',
+  },
+  c: {
+    friend: 'On the walk she bumps you, soft and deliberate. “You closed a café with me. You also sat in the back. {worn} I can tell those apart.”',
+    go: '“Closing is slower than a reading, and better. {worn} Next time don’t send me to the one without you.”',
+    ask: '“I told him no so the night would stay a night. {worn} The tart is the proof. Don’t narrate it.”',
+  },
+  d: {
+    friend: 'She laughs into the kiss and then gets precise. “Not a date, I said, at the annex. {worn} This one is.”',
+    go: '“I didn’t kiss anyone in the back row. {worn} I’m telling you that so you don’t invent it.”',
+    ask: '“The no was clean. {worn} The kiss is the other sentence. Don’t mix them.”',
+  },
+};
+
+export const HOME_END = {
+  couch: {
+    b: {
+      friend: 'She wipes a thumb on the blanket and does not look at the screen. “The annex had no bowl. You stayed for this one. {worn} That is the better room.”',
+      go: '“I went to that reading hungry and came home. {worn} The bowl is the correction. Stay on this side of it.”',
+      ask: '“I told him no, and the no did not come with food. {worn} This did. Don’t make the bowl a debate.”',
+    },
+    c: {
+      friend: 'Her hand finds your wrist during the quiet scene. “You didn’t watch the seam the way he did. {worn} Keep not watching it that way.”',
+      go: '“I stood through a poet without you. {worn} Don’t make this the same kind of leaving.”',
+      ask: '“The no was so this could be the scene. {worn} Leave the film. Stay.”',
+    },
+  },
+  'platform-night': {
+    b: {
+      friend: '“You sat in a back row once. {worn} The report is sweeter. Stay where the tray can find me.”',
+      go: '“I left that room hungry. {worn} Count this as the meal I didn’t take there.”',
+      ask: '“He does not get a report. {worn} You do. The no was the first page.”',
+    },
+    c: {
+      friend: 'She is quiet while you settle what she cannot reach. “You were there when a chair could hold me. {worn} This is the same care, with less furniture.”',
+      go: '“I went alone, and nobody there knew where it hurts. {worn} You do. That is why the wash is yours.”',
+      ask: '“I told him no while I could still reach a sink. {worn} The wash is the part I kept for you.”',
+    },
+  },
+};
+
 export const HOME_AFTER = {
   couch: {
     friend: {

@@ -1757,6 +1757,10 @@ test('the first date at the shelf knows about Eliot’s reading', () => {
   assert.match(prose, /already saw the seam/);
   assert.match(prose, /Knit dress still closes on her/);
   assert.match(prose, /orange peel/);
+  const tray = chooseScene(withHer.state, 0);
+  assert.match(resolveScene(tray.state).prose, /The annex had a poet/);
+  assert.match(resolveScene(tray.state).prose, /Knit dress still closes on her/);
+  assert.match(resolveScene(tray.state).prose, /keeping the second one/);
   const unread = openDate({
     ...base,
     women: { ...base.women, mira: { ...mira, flags: [] } },
@@ -1802,6 +1806,11 @@ test('once the café stairs retire her, the night at home keeps the reading', ()
   assert.match(prose, /café stairs retired me/);
   assert.match(prose, /already saw the seam/);
   assert.match(prose, /Loom membrane still closes on her/);
+  const bowl = chooseScene(film.state, 0);
+  assert.match(resolveScene(bowl.state).prose, /annex had no bowl/);
+  assert.match(resolveScene(bowl.state).prose, /Loom membrane still closes on her/);
+  const quiet = chooseScene(film.state, 1);
+  assert.match(resolveScene(quiet.state).prose, /didn’t watch the seam the way he did/);
   const burst = openDate({
     ...base,
     women: {
@@ -1827,4 +1836,9 @@ test('once the café stairs retire her, the night at home keeps the reading', ()
   assert.match(resolveScene(platform.state).prose, /said no where he could hear it/);
   assert.match(resolveScene(platform.state).prose, /doorway is gone/);
   assert.match(resolveScene(platform.state).prose, /Loom membrane still closes on her/);
+  const washed = chooseScene(platform.state, 1);
+  assert.match(resolveScene(washed.state).prose, /wash is the part I kept/);
+  assert.match(resolveScene(washed.state).prose, /Loom membrane still closes on her/);
+  const report = chooseScene(platform.state, 0);
+  assert.match(resolveScene(report.state).prose, /no was the first page/);
 });

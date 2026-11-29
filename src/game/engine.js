@@ -10,7 +10,7 @@ import { BETWEEN, ORDINARY, SECOND } from '../data/authored/ordinary.js';
 import { DOOR, FITTING } from '../data/authored/fitting.js';
 import { FIT_SEEN, HEARD, ROOM, WORN } from '../data/authored/worn.js';
 import { GESTURE_MAP } from '../data/authored/gestures.js';
-import { HOME_AFTER, RIVAL_AFTER, SHELF_AFTER } from '../data/authored/rivalAfter.js';
+import { HOME_AFTER, HOME_END, RIVAL_AFTER, SHELF_AFTER, SHELF_END } from '../data/authored/rivalAfter.js';
 import {
   ADDED_MASS,
   FINAL_POINTS_CAP,
@@ -2798,13 +2798,17 @@ function careChoices(def, woman) {
   ];
 }
 
-function readingAside(woman, dateId) {
+function readingAside(woman, dateId, nodeId, startId) {
   if (!(woman?.flags || []).includes('rival-told')) return '';
   const kind = ['friend', 'go', 'ask'].find((key) => woman.flags.includes(`rival-${key}`)) || 'ask';
   const tag = reactionTag(woman, byId.mira);
-  if (dateId === 'shelf') return SHELF_AFTER[kind]?.[tag] || '';
+  if (dateId === 'shelf') {
+    if (nodeId === startId) return SHELF_AFTER[kind]?.[tag] || '';
+    return SHELF_END[nodeId]?.[kind] || '';
+  }
   if ((dateId === 'couch' || dateId === 'platform-night') && (woman.stage || 1) >= 12) {
-    return HOME_AFTER[dateId]?.[kind]?.[tag] || '';
+    if (nodeId === startId) return HOME_AFTER[dateId]?.[kind]?.[tag] || '';
+    return HOME_END[dateId]?.[nodeId]?.[kind] || '';
   }
   return '';
 }
@@ -3116,7 +3120,7 @@ export function resolveScene(state) {
     const preface = scene.nodeId === date.start && (woman.phase === 'dating' || woman.phase === 'partner')
       ? DATE_OPENERS[def.id]?.[woman.phase]?.[reactionTag(woman, def)]
       : '';
-    const reading = scene.nodeId === date.start ? readingAside(woman, date.id) : '';
+    const reading = readingAside(woman, date.id, scene.nodeId, date.start);
     const prose = [clothes, preface ? dressSpeech(preface, woman, ctx) : '', dressSpeech(node.prose, woman, ctx), reading ? dressSpeech(reading, woman, ctx) : '', room].filter(Boolean).join('\n\n');
     const choices = (node.choices || []).map((choice) => ({
       ...choice,
