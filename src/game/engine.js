@@ -10,6 +10,7 @@ import { BETWEEN, ORDINARY, SECOND } from '../data/authored/ordinary.js';
 import { DOOR, FITTING } from '../data/authored/fitting.js';
 import { FIT_SEEN, HEARD, ROOM, WORN } from '../data/authored/worn.js';
 import { GESTURE_MAP } from '../data/authored/gestures.js';
+import { RIVAL_AFTER } from '../data/authored/rivalAfter.js';
 import {
   ADDED_MASS,
   FINAL_POINTS_CAP,
@@ -527,6 +528,11 @@ function applyOne(state, womanId, effects, bag) {
   if (effects.flag && !woman.flags.includes(effects.flag)) {
     woman = { ...woman, flags: [...woman.flags, effects.flag] };
   }
+  if (effects.flags?.length) {
+    const nextFlags = new Set(woman.flags);
+    for (const flag of effects.flags) nextFlags.add(flag);
+    woman = { ...woman, flags: [...nextFlags] };
+  }
   if (effects.rate) {
     woman = {
       ...woman,
@@ -1002,6 +1008,13 @@ export function advanceDay(state) {
       women: { ...queued.women, mira: { ...mira, flags: [...mira.flags, 'rival-seen'] } },
     };
     queue.push({ type: 'court', beat: 'rival', womanId: 'mira' });
+  }
+  const miraNow = queued.women.mira;
+  if ((miraNow.flags || []).includes('rival-pending')) {
+    const flags = (miraNow.flags || []).filter((flag) => flag !== 'rival-pending');
+    if (!flags.includes('rival-told')) flags.push('rival-told');
+    queued = { ...queued, women: { ...queued.women, mira: { ...miraNow, flags } } };
+    queue.push({ type: 'court', beat: 'rival-after', womanId: 'mira' });
   }
   const beat = householdBeat({ ...state, town: towned.town }, queued.women, nextDay);
   if (beat) {
@@ -2785,13 +2798,39 @@ function careChoices(def, woman) {
   ];
 }
 
+function rivalAfterView(state) {
+  const woman = state.women.mira;
+  const kind = ['friend', 'go', 'ask'].find((key) => (woman?.flags || []).includes(`rival-${key}`)) || 'ask';
+  const block = RIVAL_AFTER[kind];
+  const name = garmentName(woman) || 'what she has on';
+  const dress = (text) => String(text || '').replaceAll('{garment}', name);
+  const tag = reactionTag(woman, byId.mira);
+  const clause = outfitClause(woman);
+  return {
+    title: 'After the reading',
+    prose: [dress(block[bandOf(woman?.stage || 1)]), clause, dress(block.feel[tag])].filter(Boolean).join('\n\n'),
+    choices: block.choices.map((choice) => ({
+      ...choice,
+      reply: `${dress(choice.reply)}\n\n${clause}`,
+    })),
+    end: false,
+    womanId: 'mira',
+    kind: 'court',
+  };
+}
+
 function courtView(state, scene) {
+  if (scene.beat === 'rival-after') return rivalAfterView(state);
   if (scene.beat === 'poly') {
     const ids = Object.entries(state.women)
       .filter(([, woman]) => CLOSE.has(woman.phase))
       .map(([id]) => id);
     const worn = ids.length > 1 ? `\n\n${breakfastTable(state.women, ids)}\n\n${quietExchange(state.women, ids)}` : '';
-    const prose = [copy.POLY.prose, ...ids.map((id) => copy.POLY.lines[id]), worn.trim()].filter(Boolean).join('\n\n');
+    const lines = ids.map((id) => {
+      const name = garmentName(state.women[id]) || 'what she has on';
+      return String(copy.POLY.lines[id] || '').replaceAll('{garment}', name);
+    });
+    const prose = [copy.POLY.prose, ...lines, worn.trim()].filter(Boolean).join('\n\n');
     const choices = copy.POLY.choices.map((choice) => ({ ...choice, reply: `${choice.reply || ''}${worn}` }));
     return { title: 'An open question', prose, choices, end: false, womanId: null, kind: 'court' };
   }
@@ -2802,12 +2841,13 @@ function courtView(state, scene) {
   const woman = state.women[scene.womanId];
   const name = garmentName(woman);
   const dress = (text) => inTheseClothes(resolveText(text, ctx), name);
+  const clause = scene.beat === 'rival' ? `\n\n${outfitClause(woman)}` : '';
   return {
     title: def ? def.name : 'Court',
-    prose: dress(node?.prose || ''),
+    prose: `${dress(node?.prose || '')}${clause}`,
     choices: (node?.choices || []).map((choice) => ({
       ...choice,
-      reply: choice.reply ? dress(choice.reply) : choice.reply,
+      reply: choice.reply ? `${dress(choice.reply)}${clause}` : choice.reply,
     })),
     end: !!node?.end || (node?.choices || []).length === 0,
     womanId: scene.womanId,
@@ -3170,6 +3210,7 @@ function expandMarkers(state, womanId, effects = {}) {
       else out.affection = (out.affection || 0) - 1;
     }
     if (kind === 'friend') out.affection = (out.affection || 0) + 2;
+    out.flags = [`rival-${kind}`, 'rival-pending'];
   }
   if (out.exclusiveAsk) {
     delete out.exclusiveAsk;

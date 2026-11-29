@@ -1660,3 +1660,78 @@ test('the tram stop can catch a woman who is not yours', () => {
   assert.match(presentQueue(car.state).prose, /aisle did not grow/);
   assert.match(presentQueue(car.state).prose, /seat lost/);
 });
+
+test('Eliot’s reading comes back the next morning and names what she wore', () => {
+  const base = newGame();
+  const mira = {
+    ...base.women.mira,
+    phase: 'pursuing',
+    stage: 7,
+    affection: 20,
+    trust: 20,
+    acceptance: 10,
+    hunger: 20,
+    wardrobe: { owned: [{ id: 'mira-6', ruined: false }], wearing: 'mira-6', borrowed: null, strainSeen: {}, outBurst: {} },
+  };
+  const morning = advanceDay({ ...base, day: 9, women: { ...base.women, mira } });
+  const rival = morning.ui.queue.find((item) => item.beat === 'rival');
+  assert.ok(rival);
+  const asking = { ...morning, ui: { ...morning.ui, queue: [rival, ...morning.ui.queue.filter((item) => item !== rival)] } };
+  const asked = presentQueue(asking);
+  assert.match(asked.prose, /Eliot asked me/);
+  assert.match(asked.prose, /Knit dress is holding, and only just/);
+  const withHer = resolveQueueChoice(asking, 2);
+  assert.ok(withHer.state.women.mira.flags.includes('rival-friend'));
+  assert.ok(withHer.state.women.mira.flags.includes('rival-pending'));
+  assert.match(presentQueue(withHer.state).prose, /sit in the back/);
+  assert.match(presentQueue(withHer.state).prose, /Knit dress is holding, and only just/);
+  const told = advanceDay({ ...withHer.state, ui: { mode: 'home', queue: [], scene: null, womanId: null } });
+  const after = told.ui.queue.find((item) => item.beat === 'rival-after');
+  assert.ok(after);
+  assert.ok(told.women.mira.flags.includes('rival-told'));
+  assert.equal(told.women.mira.flags.includes('rival-pending'), false);
+  const report = presentQueue({ ...told, ui: { ...told.ui, queue: [after] } });
+  assert.match(report.prose, /looking at the seam of Knit dress/);
+  assert.match(report.prose, /Knit dress is holding, and only just/);
+  assert.match(report.prose, /smaller part of the story/);
+  const liked = resolveQueueChoice({ ...told, ui: { ...told.ui, queue: [after] } }, 0);
+  assert.match(presentQueue(liked.state).prose, /Stay a friend/);
+  assert.ok(liked.state.women.mira.affection > told.women.mira.affection);
+  const again = advanceDay({ ...liked.state, ui: { mode: 'home', queue: [], scene: null, womanId: null } });
+  assert.equal(again.ui.queue.some((item) => item.beat === 'rival-after'), false);
+
+  const alone = {
+    ...base.women.mira,
+    phase: 'pursuing',
+    stage: 12,
+    affection: 30,
+    trust: 40,
+    acceptance: 80,
+    hunger: 10,
+    flags: ['rival-seen', 'rival-go', 'rival-pending'],
+    wardrobe: { owned: [{ id: 'mira-6', ruined: false }], wearing: 'mira-6', borrowed: null, strainSeen: {}, outBurst: {} },
+  };
+  const later = advanceDay({ ...base, day: 12, women: { ...base.women, mira: alone } });
+  const gone = later.ui.queue.find((item) => item.beat === 'rival-after');
+  const goneView = presentQueue({ ...later, ui: { ...later.ui, queue: [gone] } });
+  assert.match(goneView.prose, /does not have a chair for this body/);
+  assert.match(goneView.prose, /Knit dress has already failed/);
+  assert.match(goneView.prose, /not there to be edited/);
+
+  const openLife = {
+    ...base,
+    women: {
+      ...base.women,
+      mira: { ...mira, phase: 'partner' },
+      sable: {
+        ...base.women.sable,
+        phase: 'partner',
+        stage: 6,
+        wardrobe: { owned: [{ id: 'sable-6', ruined: false }], wearing: 'sable-6', borrowed: null, strainSeen: {}, outBurst: {} },
+      },
+    },
+    ui: { ...base.ui, mode: 'scene', scene: { kind: 'court', beat: 'poly' } },
+  };
+  assert.match(resolveScene(openLife).prose, /and Knit dress isn’t one either/);
+  assert.match(resolveScene(openLife).prose, /Reinforced black hears it too/);
+});

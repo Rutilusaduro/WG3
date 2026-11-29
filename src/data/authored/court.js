@@ -12,11 +12,11 @@ export const POLY = {
   prose:
     'Two of them have said yes to dating you, and the river district is too small for that to stay in separate rooms. You asked each woman, on her own night, to make this something. The something now has a second chair. No one has been handed a lie yet. That luck will not survive a weekend. Whoever already holds a key to your days is in this talk, and she will answer in her own mouth.',
   lines: {
-    mira: '“I can share a life. I can’t be a secret chapter you footnote.”',
-    sable: '“I don’t do closets. If there’s a second name, the room hears it from me.”',
-    june: '“Say it plain. If I’m sharing you, I hear it here, not on the ridge.”',
-    liora: '“This needs a term we both sign. I won’t be an undisclosed variable.”',
-    rosa: '“I can set another plate. I won’t set it on a lie.”',
+    mira: '“I can share a life. I can’t be a secret, and {garment} isn’t one either.”',
+    sable: '“I don’t do closets. If there’s a second name, {garment} hears it too.”',
+    june: '“Say it plain, in {garment}. If I’m sharing you, I hear it here.”',
+    liora: '“This needs a term we both sign. {garment} is not an undisclosed variable.”',
+    rosa: '“I can set another plate. I won’t set {garment} on a lie.”',
   },
   choices: [
     {

@@ -17,12 +17,19 @@ function betweenYou(def, woman, day) {
   const first = def.dates.find((date) => date.tier === 'first');
   const beenOut = first && (woman.datesDone || []).includes(first.id);
   const gift = woman.gifted ? ` She kept the ${COURT_GATES[def.id].giftName.toLowerCase()}.` : '';
-  if (woman.phase === 'met') return `You have met. You have not asked to court her.${gift}`;
-  if (woman.phase === 'pursuing' && !beenOut) return `She is letting you court her. The first evening is still ahead.${gift}`;
-  if (woman.phase === 'pursuing') return `You have been out. You could ask her to make this something.${gift}`;
-  if (woman.phase === 'dating') return woman.residence === 'player' ? 'She is dating you, and she already lives here.' : `You are dating. She has not said she will live with you.${gift}`;
-  if (woman.phase === 'partner') return woman.residence === 'player' ? 'She is your partner, and this is her home too.' : `She is your partner. Home is still a question.${gift}`;
-  return '';
+  const eliot = (woman.flags || []).includes('rival-told')
+    ? (woman.flags.includes('rival-friend')
+      ? ' You went to Eliot’s reading with her.'
+      : woman.flags.includes('rival-go')
+        ? ' She went to Eliot’s reading alone.'
+        : ' She told Eliot no.')
+    : '';
+  if (woman.phase === 'met') return `You have met. You have not asked to court her.${gift}${eliot}`;
+  if (woman.phase === 'pursuing' && !beenOut) return `She is letting you court her. The first evening is still ahead.${gift}${eliot}`;
+  if (woman.phase === 'pursuing') return `You have been out. You could ask her to make this something.${gift}${eliot}`;
+  if (woman.phase === 'dating') return woman.residence === 'player' ? `She is dating you, and she already lives here.${eliot}` : `You are dating. She has not said she will live with you.${gift}${eliot}`;
+  if (woman.phase === 'partner') return woman.residence === 'player' ? `She is your partner, and this is her home too.${eliot}` : `She is your partner. Home is still a question.${gift}${eliot}`;
+  return eliot.trim();
 }
 
 export function Visit({ state, onBack, onTalk, onCare, onIntimacy, onEvent, onDate, onFeed, onAsk, onDating, onPartner, onBreak, onGift, onLook, onMoveIn, onWardrobe, onGesture }) {
