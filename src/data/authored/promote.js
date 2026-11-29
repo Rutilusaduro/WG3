@@ -1,0 +1,92 @@
+export const PROMOTE = {
+  mira: {
+    beside: {
+      embarrassed: 'Mira hears the new title while she is still in the cardigan and will not look up from the machine. “Good. Don’t narrate it over the cups. I’m glad. That’s the whole speech.”',
+      denial: 'She treats the promotion like a schedule change. “You got a rank. The café is the same. I’m the same. Wipe the wand.”',
+      pride: 'She lets the cardigan slip and smiles at the title like it belongs to both of you. “Look at you. I worked the close beside that. Don’t shrink it.”',
+      hunger: 'The news lands between tickets and her stomach. “Celebrate after the tart. I’m hungry, and I’m proud, and I’m not picking.”',
+      dependency: 'She counted your shifts and hates that she did. “I knew this one would do it. Don’t make me say I was waiting on your rank.”',
+      defiance: '“Your job. My café.” She points at the new title and then at the machine. “Don’t manage me because a desk gave you a word.”',
+    },
+    after: {
+      embarrassed: 'You tell her at home and she buttons the cardigan out of habit. “That’s good. Don’t make a scene. I can be proud without an audience.”',
+      denial: '“A rank is a rank.” She keeps her eyes on the kettle. “It doesn’t change the evening. I’m glad. That’s enough.”',
+      pride: 'She repeats the title once, like a line worth keeping. “You did that. I want to be seen with it. Don’t you dare be modest at me.”',
+      hunger: 'She puts food down before she lets you finish the sentence. “Eat, then tell me the money. Pride works better fed.”',
+      dependency: 'She had been listening for the door. “I wanted this for you. Don’t make it a speech. Just come sit where I saved the chair.”',
+      defiance: '“Congratulations.” It is sincere and edged. “The title is yours. It doesn’t get a vote in this kitchen.”',
+    },
+  },
+  sable: {
+    beside: {
+      embarrassed: 'The rope hears before she is ready. She recovers late. “A promotion. Don’t look sorry for me while they clap. I stood next to it.”',
+      denial: '“The club didn’t change.” Her hip is still in the booth you worked. “You got a word. I am exactly as booked. Pour.”',
+      pride: 'She announces it to the nearest server like a reservation. “He ranked up in my room. Be proud, darling. I am.”',
+      hunger: 'She orders the staff meal in your new title’s honor and is honestly hungry. “Eat. A promotion that skips dinner is vulgar.”',
+      dependency: 'Your name was already on her list. “I knew the count. Don’t be late to your own good news. I held the booth.”',
+      defiance: '“Your rank.” She taps the gold. “My room. Don’t confuse them when the guests are watching.”',
+    },
+    after: {
+      embarrassed: 'She hears it at home, gold off, and the smile is late. “Good. Don’t throw a party in the hallway. I’m pleased. That’s private.”',
+      denial: '“A title.” She hangs your coat. “The evening is the same. I’m glad. Don’t turn it into a gala.”',
+      pride: 'She makes you say the rank again, closer. “Again. I want the word in this room. You did the work. I intend to be seen with it.”',
+      hunger: 'Dinner is already arrogant. “We are eating to your new name. Don’t be shy. I’m hungry and I’m showing off.”',
+      dependency: 'She asked what shift would do it and remembered. “I was right about the count. Come here. Don’t make me pretend I didn’t wait.”',
+      defiance: '“Congratulations.” Warm, then precise. “The city gave you a word. It still doesn’t outrank me in this apartment.”',
+    },
+  },
+  june: {
+    beside: {
+      embarrassed: 'She hears it at the gate and looks at the river. “Good. Don’t fuss. I’m glad you’re not stuck on odd jobs. Write the log.”',
+      denial: '“Rank.” She shrugs like weather. “The ridge is the same. You showed up. That’s the part I cared about.”',
+      pride: 'She nods once, which is June for a toast. “You earned it. I worked the gate beside that. You can be proud. I am.”',
+      hunger: '“Eat.” She shoves the tin over before the title has cooled. “Then tell me the pay. I’m hungry and I’m not doing a ceremony.”',
+      dependency: 'She had the passenger seat cleared on the shift that did it. “Knew you’d get it if you kept showing. Don’t need a speech. Get in.”',
+      defiance: '“Your desk.” She points at the gravel. “My ridge. The promotion can ride along. It doesn’t drive.”',
+    },
+    after: {
+      embarrassed: 'You say it in the kitchen and her ears go red. “That’s good. Don’t make it a thing. I’ll be proud where nobody’s counting.”',
+      denial: '“Huh.” She keeps washing the mug. “Pay went up. The evening didn’t. I’m glad. Pass the towel.”',
+      pride: 'She repeats the number of shifts like a trail marker. “You did every one. I want that on the record. Sit. You can look pleased.”',
+      hunger: 'The pan is already on. “Food first. A promotion on an empty stomach is how people get stupid. I’m not watching that.”',
+      dependency: 'She waited up without calling it waiting. “You’re back. It’s done. Good. I wanted the news from you, not from a guess.”',
+      defiance: '“Nice.” A real nice. “Don’t come home and reorganize my morning because a office gave you a chair.”',
+    },
+  },
+  liora: {
+    beside: {
+      embarrassed: 'She hears the rank in the atrium and buttons her coat. “Recorded. I’m glad. Don’t observe me being glad where the glass can see.”',
+      denial: '“The clearance updated.” She will not call it personal. “The work is the same. I am glad you stayed through it.”',
+      pride: 'She says the new title cleanly and leaves the coat open. “Accurate. You earned it beside the bench. I want that in the log and in the room.”',
+      hunger: '“We are eating before I let you be noble about it.” She is hungry and pleased. “A promotion is not a reason to skip lunch.”',
+      dependency: 'Your name was on her list a shift early. “I anticipated the count. Don’t make me say I hoped. I did. Come read it with me.”',
+      defiance: '“Your rank.” She taps the page, not her body. “It doesn’t become authority over me because we share a lab.”',
+    },
+    after: {
+      embarrassed: 'At home she folds the news into a smaller voice. “That’s a good result. Don’t annotate my face. I am proud. I would like to be proud quietly.”',
+      denial: '“The institution recognized the hours.” She sets out two cups. “I’m unchanged. I’m also glad. Sit.”',
+      pride: 'She asks you to say the title once more, for accuracy. “Good. I live with that. I want to.”',
+      hunger: 'Dinner is already measured and then, defiantly, too much. “Eat. Pride is more reliable after food. I checked.”',
+      dependency: 'She had the evening free because she thought this shift would do it. “I was right. Don’t tease the planning. I wanted the door to open on good news.”',
+      defiance: '“Congratulations.” Precise. “The rank is yours. Consent to dinner is separate, and I’m giving it.”',
+    },
+  },
+  rosa: {
+    beside: {
+      embarrassed: 'She hears it over the pass and goes pink, then feeds you a bite so she doesn’t have to make a speech. “Good. Don’t let the line joke. I’m proud. Dice.”',
+      denial: '“A better paycheck.” She salts the pot. “The kitchen didn’t change. I might have smiled. Don’t write that down.”',
+      pride: 'She tells the nearest cook your new title and grins. “He earned it at my board. Look at him, then look at the plate. Both are mine.”',
+      hunger: '“Family meal is now a promotion dinner.” She is hungry and will not pretend otherwise. “Honey. Eat the crisp one. You did the shifts.”',
+      dependency: 'Your apron was set out on the shift she thought would finish it. “I can count. Get over here. I wanted this with the stove on.”',
+      defiance: '“Your rank.” She moves your hand off a tie. “My kitchen. Be proud over there. Ask before you touch the cook.”',
+    },
+    after: {
+      embarrassed: 'You tell her at the stove and she laughs into the steam. “That’s good. Don’t make me cry into a sauce. I’m glad. Taste this so I can look at the spoon.”',
+      denial: '“More money.” She shrugs, pleased and pretending. “Dinner is the same size. I’m glad. Stir.”',
+      pride: 'She makes the plate too beautiful and calls it nothing. “You did that. I want the neighborhood to know I feed a person who earned a title.”',
+      hunger: 'The pot was already for two. “Eat before you tell the story again. I’m proud and I’m starving. They fit.”',
+      dependency: 'She had asked which morning would do it. “I kept the evening open. Don’t tease. I like being right about you.”',
+      defiance: '“Congratulations.” A kiss, then the spoon. “The city can give you names. The seasoning is still mine.”',
+    },
+  },
+};

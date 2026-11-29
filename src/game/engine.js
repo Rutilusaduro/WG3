@@ -5,6 +5,7 @@ import { DATE_OPENERS, SUGGESTIONS } from '../data/authored/afterYes.js';
 import { FEELING, CONSENT, COOK } from '../data/authored/homeVoice.js';
 import { INTIMACY, STUCK_ASIDE } from '../data/authored/close.js';
 import { SHIFT, TABLE_SEAT } from '../data/authored/atWork.js';
+import { PROMOTE } from '../data/authored/promote.js';
 import { GESTURE_MAP } from '../data/authored/gestures.js';
 import {
   ADDED_MASS,
@@ -1274,6 +1275,12 @@ function ensureVisitSlot(state, womanId) {
   return spendSlot(state, open, { kind: 'visit', womanId });
 }
 
+function closestPartner(state) {
+  const ids = Object.keys(state.women).filter((id) => state.women[id].phase === 'dating' || state.women[id].phase === 'partner');
+  if (!ids.length) return null;
+  return ids.sort((a, b) => (state.women[b].affection || 0) - (state.women[a].affection || 0) || a.localeCompare(b))[0];
+}
+
 export function promoteIfReady(state, track) {
   const career = state.career?.[track];
   if (!career) return { state, promoted: false };
@@ -1336,7 +1343,7 @@ export function takeShift(state, track = 'civilian', slot = 'morning', variantId
     return {
       state: {
         ...next,
-        ui: { ...next.ui, mode: 'scene', womanId: null, scene: { kind: 'career', key: promoted.key, returnTo: 'home' } },
+        ui: { ...next.ui, mode: 'scene', womanId: variant?.womanId || null, scene: { kind: 'career', key: promoted.key, beside: variant?.womanId || null, returnTo: 'home' } },
       },
     };
   }
@@ -2373,9 +2380,15 @@ export function resolveScene(state) {
       };
     }
     const promo = copy.PROMOTIONS[scene.key];
-    const prose = typeof promo === 'string' ? promo : promo?.prose || '';
+    const base = typeof promo === 'string' ? promo : promo?.prose || '';
     const choices = typeof promo === 'object' && promo ? promo.choices || [] : [];
-    return { title: promo?.title || 'Promotion', prose, choices, end: choices.length === 0, womanId: null, kind: 'career' };
+    const hear = scene.beside || closestPartner(state);
+    const woman = hear ? state.women[hear] : null;
+    const bucket = scene.beside ? 'beside' : 'after';
+    const aside = woman && (woman.phase === 'dating' || woman.phase === 'partner')
+      ? PROMOTE[hear]?.[bucket]?.[reactionTag(woman, byId[hear])]
+      : '';
+    return { title: promo?.title || 'Promotion', prose: [base, aside].filter(Boolean).join('\n\n'), choices, end: choices.length === 0, womanId: hear, kind: 'career' };
   }
   const def = byId[scene.womanId];
   const woman = state.women[scene.womanId];

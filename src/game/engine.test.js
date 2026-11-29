@@ -651,6 +651,33 @@ test('the fair says whether she wanted the crowd to look', () => {
   assert.notEqual(shy.prose, proud.prose);
 });
 
+test('a promotion knows the woman the work was for', () => {
+  let state = newGame('Alex');
+  state.women.mira.phase = 'dating';
+  state.women.mira.acceptance = 8;
+  state.women.mira.trust = 6;
+  state.women.mira.hunger = 10;
+  let working = takeShift(state, 'civilian', 'morning').state;
+  working = advanceDay(working);
+  working = takeShift(working, 'civilian', 'morning').state;
+  working = advanceDay(working);
+  const heard = takeShift(working, 'civilian', 'morning');
+  assert.equal(heard.state.ui.scene.key, 'civilian-1');
+  assert.match(resolveScene(heard.state).prose, /buttons the cardigan/);
+  working = newGame('Alex');
+  working.women.mira.phase = 'dating';
+  working.women.mira.acceptance = 90;
+  working.women.mira.trust = 40;
+  working.women.mira.hunger = 10;
+  working = takeShift(working, 'civilian', 'morning').state;
+  working = advanceDay(working);
+  working = takeShift(working, 'civilian', 'morning').state;
+  working = advanceDay(working);
+  const beside = takeShift(working, 'civilian', 'evening', 'shelf-shift');
+  assert.equal(beside.error, undefined);
+  assert.match(resolveScene(beside.state).prose, /cardigan slip/);
+});
+
 test('feeding the table touches everyone', () => {
   let state = newGame('Alex');
   const before = WOMEN.map((def) => state.women[def.id].totalGained);
