@@ -1862,6 +1862,23 @@ test('once the café stairs retire her, the night at home keeps the reading', ()
   assert.match(hungryFilmMorning.women.mira.texts[0].text, /film was an excuse/);
   assert.match(hungryFilmMorning.women.mira.texts[0].text, /The reading is not the meal/);
   assert.doesNotMatch(hungryFilmMorning.women.mira.texts[0].text, /Don’t recap the reading harder/);
+  const readingMorning = (stats) => advanceDay({
+    ...bowl.state,
+    ui: { mode: 'home', queue: [], scene: null, womanId: null },
+    women: { ...bowl.state.women, mira: { ...bowl.state.women.mira, ...stats } },
+  }).women.mira.texts[0].text;
+  const proudReading = readingMorning({ acceptance: 80, trust: 40, hunger: 10, dependency: 0 });
+  assert.match(proudReading, /film was an excuse/);
+  assert.match(proudReading, /seen the way I told it/);
+  assert.doesNotMatch(proudReading, /not the meal/);
+  const deniedReadingText = readingMorning({ acceptance: 36, trust: 40, hunger: 10, dependency: 0 });
+  assert.match(deniedReadingText, /did not change my size/);
+  assert.doesNotMatch(deniedReadingText, /seen the way I told it/);
+  const waitedReadingText = readingMorning({ acceptance: 80, trust: 40, hunger: 10, dependency: 80 });
+  assert.match(waitedReadingText, /waited to hear you on this/);
+  const defiantReadingText = readingMorning({ acceptance: 40, trust: 20, hunger: 10, dependency: 0 });
+  assert.match(defiantReadingText, /Don’t manage the reading/);
+  assert.doesNotMatch(defiantReadingText, /did not change my size/);
   const hungryFilm = {
     ...afterFilm,
     women: {
