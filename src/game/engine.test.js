@@ -1328,6 +1328,23 @@ test('breakfast names the clothes they actually put on', () => {
   assert.match(quiet.prose, /It still closes/);
   assert.match(quiet.prose, /Sable Voss is in Satin that is losing/);
   assert.match(quiet.prose, /It will not close/);
+  const quietScene = {
+    ...dressed.state,
+    home: { ...dressed.state.home, recent: ['breakfast', 'comment', 'help', 'space', 'jealousy'] },
+    ui: { ...dressed.state.ui, mode: 'scene', scene: { kind: 'household', ...quiet } },
+  };
+  const miraBefore = quietScene.women.mira.affection;
+  const sableBefore = quietScene.women.sable.affection;
+  assert.equal(resolveScene(quietScene).choices.length, 2);
+  const satQuiet = chooseScene(quietScene, 0);
+  assert.equal(satQuiet.state.women.mira.affection, miraBefore + 1);
+  assert.equal(satQuiet.state.women.sable.affection, sableBefore + 1);
+  assert.match(presentQueue(satQuiet.state).prose, /all of them can see you/);
+  assert.match(presentQueue(satQuiet.state).prose, /Knit dress/);
+  assert.match(presentQueue(satQuiet.state).prose, /Satin that is losing/);
+  const hushedQuiet = chooseScene(quietScene, 1);
+  assert.equal(hushedQuiet.state.women.mira.affection, miraBefore);
+  assert.match(presentQueue(hushedQuiet.state).prose, /stay quiet/);
   const alone = householdBeat({
     ...dressed.state,
     day: 3,

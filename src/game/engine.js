@@ -2174,7 +2174,14 @@ function householdProse(beat, key, women, day) {
 }
 
 function householdChoices(state, scene) {
-  if (scene.beat === 'quiet') return [];
+  if (scene.beat === 'quiet') {
+    const ids = scene.residents || [];
+    const table = breakfastTable(state.women, ids);
+    return [
+      { label: 'Sit with them.', effects: { household: 'quiet-sit' }, reply: `You sit where all of them can see you.\n\n${table}` },
+      { label: 'Let the morning stay quiet.', effects: { household: 'quiet-hush' }, reply: `You let the morning stay quiet.\n\n${table}` },
+    ];
+  }
   if (scene.beat === 'solo') {
     const id = scene.womanId;
     const woman = state.women[id];
@@ -2252,6 +2259,8 @@ function applyHouseholdEffects(state, scene, effects = {}) {
       next.women[scene.residentId] = { ...cleared, flags: cleared.flags.filter((flagName) => flagName !== 'jealous' && flagName !== 'flagsJealous') };
     }
   }
+  if (effects.household === 'quiet-sit') ids.forEach((id) => touch(id, { affection: 1, trust: 1 }));
+  if (effects.household === 'quiet-hush') ids.forEach((id) => touch(id, { trust: 1 }));
   if (effects.household === 'share') ids.forEach((id) => touch(id, { weight: 6, hunger: -12 }));
   if (effects.household === 'pot') ids.forEach((id) => touch(id, { weight: 10 }));
   if (effects.household === 'feed-you') {
