@@ -1469,6 +1469,19 @@ test('the tram stop can catch a woman who is not yours', () => {
   assert.match(presentQueue(walked.state).prose, /bell never rings/);
   const helped = chooseScene(caught.state, 1);
   assert.match(presentQueue(helped.state).prose, /Don’t lift me/);
+  assert.equal(helped.state.town.faces.petra, 1);
+  const barAgain = openPlace({
+    ...helped.state,
+    day: 2,
+    daily: {
+      ...helped.state.daily,
+      places: {},
+      slots: { morning: null, afternoon: null, evening: null },
+    },
+  }, 'tram');
+  assert.match(resolveScene(barAgain.state).prose, /taken your hand at this bar/);
+  const secondHand = chooseScene(barAgain.state, 1);
+  assert.match(presentQueue(secondHand.state).prose, /does not need the offer explained/);
   const wide = openPlace({
     ...state,
     tech: { ...state.tech, unlocked: ['district-ordinance'] },

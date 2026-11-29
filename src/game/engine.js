@@ -1878,6 +1878,7 @@ function openTram(state) {
     const again = faces[choice.who] == null
       ? ''
       : {
+          petra: 'Petra Lang does not need the offer explained. ',
           helen: 'Helen Cho does not ask who you are. ',
           marisol: 'Marisol Peck does not offer a new refusal. The old one stands. ',
           ruth: 'Ruth Adeyemi does not remeasure the distance. ',
@@ -1900,7 +1901,11 @@ function openTram(state) {
           choices: stuck
             ? [
                 { label: 'Wait until she asks.', effects: {}, reply: 'You wait. Petra gets a hand from the woman behind her, who is the same width, and the bar finally gives. She does not thank the machine.' },
-                { label: 'Offer a hand.', effects: {}, reply: 'You offer. She looks at the hand, then at your face. “Ask’s enough. Don’t lift me. The bar’s the problem.” She takes the steadying, not the rescue, and goes through.' },
+                {
+                  label: 'Offer a hand.',
+                  effects: { townFace: 'petra' },
+                  reply: `${faces.petra == null ? '' : 'Petra Lang does not need the offer explained. '}You offer. She looks at the hand, then at your face. “Ask’s enough. Don’t lift me. The bar’s the problem.” She takes the steadying, not the rescue, and goes through.`,
+                },
                 { label: 'Let the queue go around.', effects: {}, reply: 'The queue parts around her. She stays with the bar until it learns. You catch the next tram.' },
                 follow,
                 ...companions,

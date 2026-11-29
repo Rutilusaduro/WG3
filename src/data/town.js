@@ -84,6 +84,7 @@ export function crowdLine(stage) {
 export function tramMemory(faces) {
   if (!faces) return '';
   const lines = [];
+  if (faces.petra != null) lines.push('Petra Lang has taken your hand at this bar before. She does not relearn the offer.');
   if (faces.helen != null) lines.push('Helen Cho has seen you past the platform. She does not restart the introduction.');
   if (faces.marisol != null) lines.push('Marisol Peck clocks you and looks away, the way she did last time.');
   if (faces.ruth != null) lines.push('Ruth Adeyemi knows the distance you keep. She does not teach it again.');
