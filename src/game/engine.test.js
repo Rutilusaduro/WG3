@@ -1316,6 +1316,15 @@ test('breakfast names the clothes they actually put on', () => {
   assert.match(presentQueue(pot.state).prose, /large pot/);
   assert.match(presentQueue(pot.state).prose, /Mira Chen is in Knit dress/);
   assert.match(presentQueue(pot.state).prose, /It will not close/);
+  const quiet = householdBeat({
+    ...dressed.state,
+    home: { ...dressed.state.home, recent: ['breakfast', 'comment', 'help', 'space', 'jealousy'] },
+  });
+  assert.equal(quiet.beat, 'quiet');
+  assert.match(quiet.prose, /Mira Chen is in Knit dress/);
+  assert.match(quiet.prose, /It still closes/);
+  assert.match(quiet.prose, /Sable Voss is in Satin that is losing/);
+  assert.match(quiet.prose, /It will not close/);
 });
 
 test('feeding the table touches everyone', () => {

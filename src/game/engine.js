@@ -2116,7 +2116,7 @@ export function householdBeat(state, women = state.women, day = state.day) {
   const recent = state.home?.recent || [];
   const beat = candidates.find((id) => !recent.includes(id)) || 'quiet';
   let prose = householdProse(beat, key, women, day);
-  if (beat === 'breakfast') prose = `${prose}\n\n${breakfastTable(women, ids)}`;
+  if (ids.length > 1) prose = `${prose}\n\n${breakfastTable(women, ids)}`;
   return { type: 'household', beat, key, residents: ids, prose };
 }
 
