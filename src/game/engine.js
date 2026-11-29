@@ -1600,7 +1600,9 @@ export function openLook(state, womanId) {
 }
 
 function dressSpeech(text, woman, ctx) {
-  return inTheseClothes(resolveText(text, ctx), garmentName(woman));
+  const token = '\u0001WORN\u0001';
+  const resolved = resolveText(text, { ...ctx, worn: token });
+  return inTheseClothes(resolved, garmentName(woman)).replaceAll(token, ctx?.worn || '');
 }
 
 export function composeLook(state, womanId) {
@@ -2704,13 +2706,18 @@ export function resolveScene(state) {
   if (scene.kind === 'date') {
     const date = def.dates.find((entry) => entry.id === scene.dateId);
     const node = date.nodes[scene.nodeId];
-    const choices = node.choices || [];
     const clothes = scene.nodeId === date.start ? dateClothes(state, scene.womanId) : '';
     const room = scene.nodeId === date.start ? roomAside(state, scene.womanId, date) : '';
     const preface = scene.nodeId === date.start && (woman.phase === 'dating' || woman.phase === 'partner')
       ? DATE_OPENERS[def.id]?.[woman.phase]?.[reactionTag(woman, def)]
       : '';
-    const prose = [clothes, preface, resolveText(node.prose, ctx), room].filter(Boolean).join('\n\n');
+    const prose = [clothes, preface ? dressSpeech(preface, woman, ctx) : '', dressSpeech(node.prose, woman, ctx), room].filter(Boolean).join('\n\n');
+    const choices = (node.choices || []).map((choice) => ({
+      ...choice,
+      reply: choice.reply ? dressSpeech(choice.reply, woman, ctx) : choice.reply,
+      result: choice.result ? dressSpeech(choice.result, woman, ctx) : choice.result,
+      deny: choice.deny ? dressSpeech(choice.deny, woman, ctx) : choice.deny,
+    }));
     return { title: date.title, prose, choices, end: !!node.end || choices.length === 0, womanId: scene.womanId, kind: 'date' };
   }
   if (scene.kind === 'talk') {

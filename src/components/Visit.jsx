@@ -1,6 +1,7 @@
 import { byId } from '../data/index.js';
 import { PHASE_LABEL, COURT_GATES } from '../game/constants.js';
 import { GESTURES } from '../data/authored/gestures.js';
+import { garmentName, inTheseClothes } from '../game/clothesText.js';
 import { dateBlock, eventOwner, hasTech, intimacyBlock, seenStage, talkBlock } from '../game/engine.js';
 import { fitOf, rateNames } from '../game/selectors.js';
 import { Portrait } from './Portrait.jsx';
@@ -30,6 +31,9 @@ export function Visit({ state, onBack, onTalk, onCare, onIntimacy, onEvent, onDa
   const woman = state.women[womanId];
   if (!def || !woman) return <main className="panel-page"><p>Choose someone from the district.</p></main>;
   const stage = def.stages[woman.stage - 1];
+  const wornName = garmentName(woman);
+  const mobility = inTheseClothes(stage.mobility, wornName);
+  const body = inTheseClothes(stage.body, wornName);
   const phase = woman.phase;
   const talkReason = talkBlock(state, womanId);
   const careReason = phase === 'unknown'
@@ -68,7 +72,7 @@ export function Visit({ state, onBack, onTalk, onCare, onIntimacy, onEvent, onDa
           <MassLine def={def} woman={woman} />
           <StageTrack stage={woman.stage} />
           <p className="fit">{fitOf(woman)}</p>
-          <p className="fit">{stage.mobilityTag}. {stage.mobility}</p>
+          <p className="fit">{stage.mobilityTag}. {mobility}</p>
           {rates.length > 0 && <p className="drift">{rates.join(' · ')}</p>}
           {woman.program && !hasTech(state, 'persistence-1') && <p className="drift">She is on the list. The regimen is not hot yet.</p>}
           {woman.program && hasTech(state, 'persistence-1') && <p className="drift">Helix ambulatory program is writing her nights larger.</p>}
@@ -84,12 +88,12 @@ export function Visit({ state, onBack, onTalk, onCare, onIntimacy, onEvent, onDa
       {phase === 'dating' || phase === 'partner' ? (
         <article className="paper">
           <p className="kicker">Body</p>
-          <Prose text={stage.body} />
+          <Prose text={body} />
         </article>
       ) : (
         <article className="paper">
           <p className="kicker">From the doorway</p>
-          <p>{stage.mobility}</p>
+          <p>{mobility}</p>
           <p className="reason">The rest is a look, if she lets you take one.</p>
         </article>
       )}

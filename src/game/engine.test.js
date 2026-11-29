@@ -578,6 +578,27 @@ test('a date names the clothes she put on', () => {
   assert.match(homeProse, /They can see that it still closes/);
 });
 
+test('a later beat of a date names the clothes she has on', () => {
+  let state = newGame('Alex');
+  state.money = 200;
+  state.women.mira.phase = 'dating';
+  state.women.mira.acceptance = 8;
+  state.women.mira.trust = 20;
+  state.women.mira.hunger = 10;
+  state.women.mira.stage = 4;
+  const owned = buyGarment(state, 'mira', 'mira-6', { silent: true });
+  const dressed = equipGarment(owned.state, 'mira', 'mira-6', { silent: true });
+  const opened = openDate(dressed.state, 'mira', 'couch');
+  assert.equal(opened.error, undefined);
+  const start = resolveScene(opened.state).prose;
+  assert.match(start, /Knit dress still closes on her/);
+  assert.doesNotMatch(start, /Knit Knit dress/);
+  const watched = chooseScene(opened.state, 1);
+  const prose = resolveScene(watched.state).prose;
+  assert.match(prose, /above her Knit dress/);
+  assert.doesNotMatch(prose, /waistband/);
+});
+
 test('once you are dating she names the evening', () => {
   let state = newGame('Alex');
   state.money = 400;
