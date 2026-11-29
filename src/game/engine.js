@@ -2242,7 +2242,15 @@ function householdChoices(state, scene) {
   }
   const source = scene.beat === 'jealousy' && state.bonds?.open ? 'jealousyMild' : scene.beat;
   const pair = copy.PAIRS[scene.key]?.[source];
-  if (!pair) return [];
+  const heard = scene.residents || [];
+  const tail = heard.length > 1 ? `\n\n${breakfastTable(state.women, heard)}\n\n${quietExchange(state.women, heard)}` : '';
+  if (!pair) {
+    if (scene.beat !== 'comment') return [];
+    return [
+      { label: 'Agree.', effects: { household: 'comment', which: 'first' }, reply: tail.trim() },
+      { label: 'Change the subject.', effects: { household: 'comment', which: 'second' }, reply: `You change the subject.${tail}` },
+    ];
+  }
   const labels = {
     help: ['Let them.', 'Step in yourself.'],
     space: ['Rearrange.', 'Promise a room.'],
@@ -2250,8 +2258,8 @@ function householdChoices(state, scene) {
     comment: ['Agree.', 'Change the subject.'],
   }[scene.beat] || ['Yes.', 'No.'];
   return [
-    { label: labels[0], effects: { household: scene.beat, which: 'first' }, reply: dressKnownClothes(pair.replies.first, state.women) },
-    { label: labels[1], effects: { household: scene.beat, which: 'second' }, reply: dressKnownClothes(pair.replies.second, state.women) },
+    { label: labels[0], effects: { household: scene.beat, which: 'first' }, reply: `${dressKnownClothes(pair.replies.first, state.women)}${tail}` },
+    { label: labels[1], effects: { household: scene.beat, which: 'second' }, reply: `${dressKnownClothes(pair.replies.second, state.women)}${tail}` },
   ];
 }
 

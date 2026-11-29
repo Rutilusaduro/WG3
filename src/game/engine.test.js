@@ -1317,6 +1317,25 @@ test('breakfast names the clothes they actually put on', () => {
   assert.match(presentQueue(shared.state).prose, /Mira Chen turns toward Sable Voss/);
   assert.match(presentQueue(shared.state).prose, /Don’t put Sable Voss and Satin that is losing/);
   assert.match(presentQueue(shared.state).prose, /Sable Voss turns toward Mira Chen/);
+  const comment = householdBeat({
+    ...dressed.state,
+    home: { ...dressed.state.home, recent: ['breakfast', 'help', 'space', 'jealousy'] },
+  });
+  assert.equal(comment.beat, 'comment');
+  const commentScene = { ...dressed.state, ui: { ...dressed.state.ui, mode: 'scene', scene: { kind: 'household', ...comment } } };
+  const agreed = chooseScene(commentScene, 0);
+  assert.equal(agreed.error, undefined);
+  assert.match(presentQueue(agreed.state).prose, /Mira Chen turns toward Sable Voss/);
+  assert.match(presentQueue(agreed.state).prose, /Satin that is losing/);
+  const help = householdBeat({
+    ...dressed.state,
+    home: { ...dressed.state.home, recent: ['breakfast', 'comment', 'space', 'jealousy'] },
+  });
+  assert.equal(help.beat, 'help');
+  const helpScene = { ...dressed.state, ui: { ...dressed.state.ui, mode: 'scene', scene: { kind: 'household', ...help } } };
+  const letThem = chooseScene(helpScene, 0);
+  assert.match(presentQueue(letThem.state).prose, /Mira asks, barely|Don’t narrate|turns toward/);
+  assert.match(presentQueue(letThem.state).prose, /Knit dress/);
   const scaled = { ...scene, tech: { ...scene.tech, unlocked: [...(scene.tech?.unlocked || []), 'kitchen-scale'] } };
   const pot = chooseScene(scaled, 2);
   assert.match(presentQueue(pot.state).prose, /large pot/);
