@@ -608,6 +608,33 @@ test('being close and being stuck know whether she can bear it', () => {
   assert.match(stuckProud.prose, /Don’t you dare be embarrassed for me/);
 });
 
+test('a shift and the long table know if she can stand to be seen', () => {
+  let state = newGame('Alex');
+  state.women.mira.phase = 'dating';
+  state.women.mira.acceptance = 8;
+  state.women.mira.trust = 6;
+  state.women.mira.hunger = 10;
+  state.ui = { mode: 'scene', womanId: 'mira', scene: { kind: 'career', variant: 'shelf-shift', womanId: 'mira' }, queue: [], resume: null };
+  const shyShift = resolveScene(state);
+  assert.match(shyShift.prose, /Don’t narrate the close/);
+  state.women.mira.acceptance = 90;
+  state.women.mira.trust = 40;
+  const proudShift = resolveScene(state);
+  assert.match(proudShift.prose, /Look while you pour/);
+  assert.notEqual(shyShift.prose.slice(0, 40), proudShift.prose.slice(0, 40));
+  state.women.rosa.phase = 'dating';
+  state.women.rosa.acceptance = 8;
+  state.women.rosa.trust = 10;
+  state.women.rosa.hunger = 10;
+  state.women.mira.acceptance = 8;
+  state.women.mira.trust = 6;
+  state.women.mira.hunger = 10;
+  state.ui.scene = { kind: 'table' };
+  const table = resolveScene(state);
+  assert.match(table.prose, /cardigan is a failed plan/);
+  assert.match(table.prose, /Don’t joke/);
+});
+
 test('feeding the table touches everyone', () => {
   let state = newGame('Alex');
   const before = WOMEN.map((def) => state.women[def.id].totalGained);

@@ -4,6 +4,7 @@ import { INVITES } from '../data/authored/letters.js';
 import { DATE_OPENERS, SUGGESTIONS } from '../data/authored/afterYes.js';
 import { FEELING, CONSENT, COOK } from '../data/authored/homeVoice.js';
 import { INTIMACY, STUCK_ASIDE } from '../data/authored/close.js';
+import { SHIFT, TABLE_SEAT } from '../data/authored/atWork.js';
 import { GESTURE_MAP } from '../data/authored/gestures.js';
 import {
   ADDED_MASS,
@@ -2211,6 +2212,10 @@ export function resolveScene(state) {
       const line = byId[pair[0]]?.onHer?.[pair[1]]?.[bandOf(state.women[pair[0]].stage)];
       if (line) prose = `${prose}\n\n${line}`;
     }
+    const seats = guests
+      .map((id) => TABLE_SEAT[id]?.[reactionTag(state.women[id], byId[id])])
+      .filter(Boolean);
+    if (seats.length) prose = `${prose}\n\n${seats.join('\n\n')}`;
     return { title: TABLE.title, prose, choices: TABLE.choices, end: false, womanId: null, kind: 'table' };
   }
   if (scene.kind === 'court') return courtView(state, scene);
@@ -2350,7 +2355,17 @@ export function resolveScene(state) {
   if (scene.kind === 'career') {
     if (scene.variant && copy.WORKPLACES[scene.variant]) {
       const block = copy.WORKPLACES[scene.variant];
-      return { title: 'Shift', prose: block.prose, choices: block.choices, end: false, womanId: scene.womanId, kind: 'career' };
+      const womanId = WORKPLACES.find((entry) => entry.id === scene.variant)?.womanId;
+      const woman = womanId ? state.women[womanId] : null;
+      const aside = woman ? SHIFT[womanId]?.[reactionTag(woman, byId[womanId])] : '';
+      return {
+        title: block.title || 'Shift',
+        prose: [aside, block.prose].filter(Boolean).join('\n\n'),
+        choices: block.choices,
+        end: false,
+        womanId: scene.womanId,
+        kind: 'career',
+      };
     }
     const promo = copy.PROMOTIONS[scene.key];
     const prose = typeof promo === 'string' ? promo : promo?.prose || '';
