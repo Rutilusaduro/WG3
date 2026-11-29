@@ -309,6 +309,82 @@ export const CHOICE_REPLY = {
   },
 };
 
+export const CHOICE_BIT = {
+  mira: {
+    shelf: { b: 'the tray', c: 'the closing', d: 'the kiss before the tray' },
+    library: { b: 'the chapter', c: 'the sweets in the stacks' },
+    bakery: { b: 'the racks', c: 'the walk by the river' },
+    fitting: { b: 'the fit', c: 'the almost' },
+    couch: { b: 'the feeding', c: 'the place that hurt' },
+    'platform-night': { b: 'the report', c: 'the wash' },
+  },
+  sable: {
+    vip: { b: 'the hungry booth', c: 'the truth in the booth' },
+    dance: { b: 'the song you kept', c: 'pulling me off the floor' },
+    penthouse: { b: 'the ruin of that order', c: 'the quiet upstairs' },
+    shoot: { b: 'the rush you paid for', c: 'the frame with you in it' },
+    immersion: { b: 'the long set', c: 'the slow pace' },
+    court: { b: 'the long feeding', c: 'the quiet care' },
+  },
+  june: {
+    ridge: { b: 'the food at the top', c: 'turning around' },
+    lake: { b: 'the cooler', c: 'the uncounted water' },
+    cabin: { b: 'the large meal', c: 'the rub after cooking' },
+    supply: { b: 'the list', c: 'the treats and the lecture' },
+    porch: { b: 'the heavy snack', c: 'the quiet' },
+    transfer: { b: 'the food', c: 'the care' },
+  },
+  liora: {
+    'lab-tour': { b: 'the question that meant me', c: 'the fridge' },
+    'trial-dinner': { b: 'ordering more', c: 'the closed notebook' },
+    'overnight-obs': { b: 'the reckless breakfast', c: 'the quiet night' },
+    apartment: { b: 'too much food', c: 'reading after cooking' },
+    protocol: { b: 'the page you witnessed', c: 'the bed' },
+    dictation: { b: 'feeding the author', c: 'the hair wash' },
+  },
+  rosa: {
+    market: { b: 'the rich thing you carried', c: 'the citrus kiss' },
+    lesson: { b: 'tasting when I said taste', c: 'kissing the teacher' },
+    tasting: { b: 'eating until I was proud', c: 'the best bite' },
+    sunday: { b: 'the pot', c: 'the story' },
+    catering: { b: 'the evidence you ate', c: 'the trays' },
+    throne: { b: 'the feeding', c: 'the care before the meal' },
+  },
+};
+
+export const CHOICE_SHAPE = {
+  mira: {
+    encourage: 'Eat. I want {choice} again, and I want it with food.',
+    gentle: 'All right. {Choice} can stay a night. You don’t have to recap it.',
+    slow: 'Slow is fine. Don’t unmake {choice}.',
+    listen: 'The rest is {choice}.',
+  },
+  sable: {
+    encourage: 'Eat. {Choice} already happened, and hunger is the new room.',
+    gentle: 'All right. {Choice} can stay a night. Don’t recap it for the room.',
+    slow: 'Slow is fine. Don’t unmake {choice} to prove you can.',
+    listen: 'The rest is {choice}. I already said the public part.',
+  },
+  june: {
+    encourage: 'Eat. {Choice} is done, and food isn’t a speech.',
+    gentle: 'Okay. {Choice} can stay what it was.',
+    slow: 'Slow is fine. Don’t undo {choice}.',
+    listen: 'The rest is {choice}. I won’t say it twice if you show up.',
+  },
+  liora: {
+    encourage: 'Then eat. {Choice} is not a result. Hunger can be ordinary.',
+    gentle: 'Noted. {Choice} can remain what it was. Thank you for not filing it.',
+    slow: 'A slower morning is acceptable. Do not rename {choice} a mistake.',
+    listen: 'The rest is {choice}. Come hear the unmeasured part.',
+  },
+  rosa: {
+    encourage: 'Good. {Choice} happened, and I liked it. Sit down and mean the next plate.',
+    gentle: 'Soft is fine. {Choice} doesn’t need a smaller retelling.',
+    slow: 'We can go slower. {Choice} already counted. Don’t take it back.',
+    listen: 'The rest is {choice}. Come taste what I didn’t put in the text.',
+  },
+};
+
 export const NIGHT_NAME = {
   mira: {
     shelf: 'the café',

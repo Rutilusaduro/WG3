@@ -11,7 +11,7 @@ import { DOOR, FITTING } from '../data/authored/fitting.js';
 import { FIT_SEEN, HEARD, ROOM, WORN } from '../data/authored/worn.js';
 import { GESTURE_MAP } from '../data/authored/gestures.js';
 import { HOME_AFTER, HOME_END, MORNING_AFTER, MORNING_REPLY, RIVAL_AFTER, SHELF_AFTER, SHELF_END } from '../data/authored/rivalAfter.js';
-import { CHOICE_AFTER, CHOICE_REPLY, NIGHT_AFTER, NIGHT_NAME, NIGHT_REPLY } from '../data/authored/nights.js';
+import { CHOICE_AFTER, CHOICE_BIT, CHOICE_REPLY, CHOICE_SHAPE, NIGHT_AFTER, NIGHT_NAME, NIGHT_REPLY } from '../data/authored/nights.js';
 import {
   ADDED_MASS,
   FINAL_POINTS_CAP,
@@ -3613,6 +3613,20 @@ export function replyChoices(def, woman, message) {
   ];
 }
 
+function fillChoice(shape, bit) {
+  const titled = bit.charAt(0).toUpperCase() + bit.slice(1);
+  return shape.replaceAll('{Choice}', titled).replaceAll('{choice}', bit);
+}
+
+function choiceReplyLine(def, about, node, kind) {
+  const plain = about && node ? CHOICE_REPLY[def.id]?.[about]?.[node] || '' : '';
+  if (!about || !node || kind === 'visit' || kind === 'accept-date') return plain;
+  const bit = CHOICE_BIT[def.id]?.[about]?.[node];
+  const shape = CHOICE_SHAPE[def.id]?.[kind];
+  if (!bit || !shape) return plain;
+  return fillChoice(shape, bit);
+}
+
 function markReply(state, womanId, kind) {
   const def = byId[womanId];
   const woman = state.women[womanId];
@@ -3627,9 +3641,7 @@ function markReply(state, womanId, kind) {
   const nightReply = !readingReply && nightName
     ? (NIGHT_REPLY[def.id]?.[kind] || '').replaceAll('{night}', nightName)
     : '';
-  const choiceReply = message?.about && message?.node
-    ? CHOICE_REPLY[def.id]?.[message.about]?.[message.node] || ''
-    : '';
+  const choiceReply = choiceReplyLine(def, message?.about, message?.node, kind);
   const answer = [ANSWER[def.id]?.[kind] || '', bend, readingReply || nightReply, choiceReply].filter(Boolean).join(' ');
   const texts = [{ ...message, reply: kind, yours, answer }, ...woman.texts.slice(1)];
   return { ...state, women: { ...state.women, [womanId]: { ...woman, texts } } };
