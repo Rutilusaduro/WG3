@@ -1343,6 +1343,17 @@ test('breakfast names the clothes they actually put on', () => {
   assert.match(alone.prose, /It still closes/);
   assert.match(alone.prose, /Don’t put the eggs and Knit dress/);
   assert.doesNotMatch(alone.prose, /Sable Voss/);
+  const soloScene = { ...dressed.state, day: 3, women: { ...dressed.state.women, sable: { ...dressed.state.women.sable, residence: 'own' } }, ui: { ...dressed.state.ui, mode: 'scene', scene: { kind: 'household', ...alone } } };
+  const before = soloScene.women.mira.affection;
+  assert.equal(resolveScene(soloScene).choices.length, 2);
+  const sat = chooseScene(soloScene, 0);
+  assert.equal(sat.state.women.mira.affection, before + 1);
+  assert.match(presentQueue(sat.state).prose, /You sit/);
+  assert.match(presentQueue(sat.state).prose, /Knit dress/);
+  assert.match(presentQueue(sat.state).prose, /Don’t put the eggs and Knit dress/);
+  const hushed = chooseScene(soloScene, 1);
+  assert.equal(hushed.state.women.mira.affection, before);
+  assert.match(presentQueue(hushed.state).prose, /let it be quiet/i);
 });
 
 test('feeding the table touches everyone', () => {

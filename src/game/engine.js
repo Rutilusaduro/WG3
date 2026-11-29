@@ -2174,7 +2174,18 @@ function householdProse(beat, key, women, day) {
 }
 
 function householdChoices(state, scene) {
-  if (scene.beat === 'solo' || scene.beat === 'quiet') return [];
+  if (scene.beat === 'quiet') return [];
+  if (scene.beat === 'solo') {
+    const id = scene.womanId;
+    const woman = state.women[id];
+    const def = byId[id];
+    const name = garmentName(woman) || 'what she has on';
+    const line = (BREAKFAST_SEEN[id]?.[reactionTag(woman, def)] || '').replaceAll('{garment}', name);
+    return [
+      { label: 'Sit with her.', effects: { affection: 1, trust: 1 }, reply: `You sit. ${def.name} is in ${name}. ${line}` },
+      { label: 'Let the morning stay quiet.', effects: { trust: 1 }, reply: `You let it be quiet. ${def.name} stays in ${name}. ${line}` },
+    ];
+  }
   if (scene.beat === 'need-room') return [{ label: 'All right.', effects: {}, reply: 'You leave the doorway for another night.' }];
   if (scene.beat === 'consent' && scene.tone === 'welcome') return [{ label: 'Come in.', effects: { household: 'welcome' }, reply: 'She steps aside.' }];
   if (scene.beat === 'consent') {
