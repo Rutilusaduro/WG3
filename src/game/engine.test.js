@@ -1325,6 +1325,19 @@ test('breakfast names the clothes they actually put on', () => {
   assert.match(quiet.prose, /It still closes/);
   assert.match(quiet.prose, /Sable Voss is in Satin that is losing/);
   assert.match(quiet.prose, /It will not close/);
+  const alone = householdBeat({
+    ...dressed.state,
+    day: 3,
+    women: {
+      ...dressed.state.women,
+      sable: { ...dressed.state.women.sable, residence: 'own' },
+    },
+  });
+  assert.equal(alone.beat, 'solo');
+  assert.match(alone.prose, /Mira Chen is in Knit dress/);
+  assert.match(alone.prose, /It still closes/);
+  assert.match(alone.prose, /Don’t put the eggs and Knit dress/);
+  assert.doesNotMatch(alone.prose, /Sable Voss/);
 });
 
 test('feeding the table touches everyone', () => {

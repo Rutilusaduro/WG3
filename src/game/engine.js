@@ -2099,7 +2099,9 @@ export function householdBeat(state, women = state.women, day = state.day) {
   if (residents.length === 1) {
     if (day % 3 !== 0) return null;
     const def = residents[0];
-    return { type: 'household', beat: 'solo', womanId: def.id, prose: inTheseClothes(def.household.solo[bandOf(women[def.id].stage)], garmentName(women[def.id])) };
+    const worn = breakfastTable(women, [def.id]);
+    const prose = `${inTheseClothes(def.household.solo[bandOf(women[def.id].stage)], garmentName(women[def.id]))}\n\n${worn}`;
+    return { type: 'household', beat: 'solo', womanId: def.id, prose };
   }
   const ids = residents.map((def) => def.id);
   const key = pairKey(ids[0], ids[1]);
