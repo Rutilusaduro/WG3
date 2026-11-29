@@ -646,7 +646,7 @@ export const mira = {
           },
           choices: [
             { label: 'Be humanitarians together.', next: 'b', effects: { weight: 16, affection: 3, dependency: 2, hunger: -24, acceptance: 1 } },
-            { label: 'Steal one each and walk by the river.', next: 'c', effects: { weight: 6, affection: 3, trust: 2 } },
+            { label: 'Steal one each and walk by the river.', next: 'c', effects: { weight: 6, affection: 3, trust: 2, hunger: -8 } },
           ],
         },
         b: {
