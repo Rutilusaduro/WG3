@@ -1805,7 +1805,20 @@ test('once the café stairs retire her, the night at home keeps the reading', ()
   const prose = resolveScene(film.state).prose;
   assert.match(prose, /café stairs retired me/);
   assert.match(prose, /already saw the seam/);
+  assert.match(prose, /Don’t recap the reading harder than I did/);
   assert.match(prose, /Loom membrane still closes on her/);
+  const proudFilm = openDate({
+    ...state,
+    women: {
+      ...state.women,
+      mira: { ...mira, acceptance: 80, trust: 40, hunger: 10, dependency: 0 },
+    },
+  }, 'mira', 'couch');
+  const proudProse = resolveScene(proudFilm.state).prose;
+  assert.match(proudProse, /seen the way I told it/);
+  assert.match(proudProse, /same honesty|back row/);
+  assert.doesNotMatch(proudProse, /not the meal/);
+  assert.doesNotMatch(proudProse, /recap the reading harder/);
   const bowl = chooseScene(film.state, 0);
   assert.match(resolveScene(bowl.state).prose, /annex had no bowl/);
   assert.match(resolveScene(bowl.state).prose, /Loom membrane still closes on her/);

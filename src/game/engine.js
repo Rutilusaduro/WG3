@@ -2847,6 +2847,13 @@ function careChoices(def, woman) {
   ];
 }
 
+function readingFeelInScene(woman, dateId) {
+  if (!(woman?.flags || []).includes('rival-told')) return '';
+  const home = (dateId === 'couch' || dateId === 'platform-night') && (woman.stage || 1) >= 12;
+  if (dateId !== 'shelf' && !home) return '';
+  return READING_FEELING[reactionTag(woman, byId.mira)] || '';
+}
+
 function readingAside(woman, dateId, nodeId, startId) {
   if (!(woman?.flags || []).includes('rival-told')) return '';
   const kind = ['friend', 'go', 'ask'].find((key) => woman.flags.includes(`rival-${key}`)) || 'ask';
@@ -3170,7 +3177,8 @@ export function resolveScene(state) {
       ? DATE_OPENERS[def.id]?.[woman.phase]?.[reactionTag(woman, def)]
       : '';
     const reading = readingAside(woman, date.id, scene.nodeId, date.start);
-    const prose = [clothes, preface ? dressSpeech(preface, woman, ctx) : '', dressSpeech(node.prose, woman, ctx), reading ? dressSpeech(reading, woman, ctx) : '', room].filter(Boolean).join('\n\n');
+    const readingFeel = readingFeelInScene(woman, date.id);
+    const prose = [clothes, preface ? dressSpeech(preface, woman, ctx) : '', dressSpeech(node.prose, woman, ctx), reading ? dressSpeech(reading, woman, ctx) : '', readingFeel, room].filter(Boolean).join('\n\n');
     const choices = (node.choices || []).map((choice) => ({
       ...choice,
       reply: choice.reply ? dressSpeech(choice.reply, woman, ctx) : choice.reply,
