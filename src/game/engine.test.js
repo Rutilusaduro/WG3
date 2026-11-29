@@ -2363,6 +2363,17 @@ test('the morning after a date names the night', () => {
   assert.match(kissReply.state.women.mira.texts[0].answer, /the café is still with me/);
   assert.match(kissReply.state.women.mira.texts[0].answer, /Food first/);
   assert.doesNotMatch(kissReply.state.women.mira.texts[0].answer, /can stay what it was/);
+  const kissEat = replyToText({ ...afterKiss, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'mira', 'encourage');
+  assert.match(kissEat.state.women.mira.texts[0].answer, /The kiss before the tray is not the meal/);
+  assert.match(kissEat.state.women.mira.texts[0].answer, /Bring the meal/);
+  assert.match(kissEat.state.women.mira.texts[0].answer, /The café is still with me/);
+  assert.match(kissEat.state.women.mira.texts[0].answer, /The plate is not optional/);
+  assert.doesNotMatch(kissEat.state.women.mira.texts[0].answer, /can stay what it was/);
+  const kissSlow = replyToText({ ...afterKiss, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'mira', 'slow');
+  assert.match(kissSlow.state.women.mira.texts[0].answer, /The kiss before the tray is still with me/);
+  assert.match(kissSlow.state.women.mira.texts[0].answer, /Don’t skip the plate/);
+  assert.match(kissSlow.state.women.mira.texts[0].answer, /I’m still hungry, and the café is still with me/);
+  assert.doesNotMatch(kissSlow.state.women.mira.texts[0].answer, /can stay what it was/);
   const june = { ...base.women.june, phase: 'dating', acceptance: 20, trust: 20, hunger: 10 };
   const ridge = openDate({ ...base, women: { ...base.women, june } }, 'june', 'ridge');
   assert.equal(ridge.error, undefined);
