@@ -6,7 +6,7 @@ Everyone in the story is an adult.
 
 ## Play
 
-You start knowing nobody. **Places** are how a name becomes a person. Courtship runs from met, to pursuing, to dating, to partner. She can refuse, and a third refusal asks for space. While you are courting, the phone is a conversation, not a feeding order. Every fourth day she may ask for the first date herself, and yes spends the evening.
+You start knowing nobody. **Places** are how a name becomes a person. Courtship runs from met, to pursuing, to dating, to partner. Each woman has three ways to be courted — a walk, a favor, a small attention that is not a meal. Two of them, on different days, are enough to ask her out. She can still refuse, and a third refusal asks for space. While you are courting, the phone is a conversation, not a feeding order. Every fourth day she may ask for the first date herself, and yes spends the evening.
 
 A day has three slots. **Work** pays the bills: odd jobs up through district lead, and Helix once the badge is live. Ending the day does not add weight by itself. Hunger still moves. Overnight gain is a tech-tree unlock (the persistence nodes) or something you left running, like Spike.
 

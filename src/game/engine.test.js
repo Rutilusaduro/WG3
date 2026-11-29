@@ -20,6 +20,7 @@ import {
   newGame,
   normalize,
   openDate,
+  openGesture,
   openLook,
   openMoveIn,
   presentQueue,
@@ -187,6 +188,31 @@ test('dates wait until she has agreed', () => {
   assert.equal(view.title, 'Sunday pot');
   assert.ok(view.choices.length >= 2);
   assert.ok(view.prose.length > 40);
+});
+
+test('two courtship gestures are enough to ask her out', () => {
+  let state = newGame('Alex');
+  state.women.mira.phase = 'met';
+  state.women.mira.affection = 4;
+  state.women.mira.trust = 6;
+  const early = askOut(state, 'mira');
+  assert.equal(early.state.ui.scene.beat, 'reject');
+  const first = openGesture(state, 'mira', 'tram');
+  assert.equal(first.state.ui.scene.kind, 'gesture');
+  const chosen = chooseScene(first.state, 0);
+  assert.equal(chosen.state.women.mira.gestures.includes('tram'), true);
+  assert.equal(chosen.state.women.mira.totalGained, state.women.mira.totalGained);
+  state = chosen.state;
+  state.ui = { ...state.ui, mode: 'visit', scene: null };
+  state.daily.woo = {};
+  const second = openGesture(state, 'mira', 'chapter');
+  state = chooseScene(second.state, 0).state;
+  state.women.mira.affection = 4;
+  state.women.mira.trust = 6;
+  const asked = askOut(state, 'mira');
+  assert.equal(asked.state.ui.scene.beat, 'accept');
+  const repeat = openGesture({ ...state, daily: { ...state.daily, woo: {} }, ui: { ...state.ui, mode: 'visit', scene: null } }, 'mira', 'tram');
+  assert.equal(repeat.error, 'You already did that for her.');
 });
 
 test('asking too early is a scene and the phase stays met', () => {

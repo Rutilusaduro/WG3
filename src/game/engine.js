@@ -1,6 +1,7 @@
 import { WOMEN, byId } from '../data/index.js';
 import { copy } from '../data/copy.js';
 import { INVITES } from '../data/authored/letters.js';
+import { GESTURE_MAP } from '../data/authored/gestures.js';
 import {
   ADDED_MASS,
   FINAL_POINTS_CAP,
@@ -56,6 +57,7 @@ function emptyDaily() {
     slots: { morning: null, afternoon: null, evening: null },
     worked: { civilian: false, helix: false },
     looks: {},
+    woo: {},
   };
 }
 
@@ -105,6 +107,7 @@ function blankWoman(def, day = 1) {
     courtStrikes: 0,
     estrangedUntil: 0,
     datesDone: [],
+    gestures: [],
     gifted: false,
     pendingEvents: [],
     pendingVisit: false,
@@ -201,6 +204,7 @@ export function migrateV1toV2(raw) {
       courtStrikes: 0,
       estrangedUntil: 0,
       datesDone: [],
+      gestures: [],
       gifted: false,
       pendingVisit: false,
       grievances: [],
@@ -314,6 +318,7 @@ export function normalize(raw) {
     merged.texts = Array.isArray(merged.texts) ? merged.texts.slice(0, 6) : [];
     merged.totalGained = Number(merged.totalGained) || 0;
     merged.datesDone = Array.isArray(merged.datesDone) ? merged.datesDone : [];
+    merged.gestures = Array.isArray(merged.gestures) ? merged.gestures : [];
     merged.pendingEvents = Array.isArray(merged.pendingEvents) ? merged.pendingEvents : [];
     merged.grievances = Array.isArray(merged.grievances) ? merged.grievances : [];
     merged.stuckSeen = merged.stuckSeen && typeof merged.stuckSeen === 'object' ? merged.stuckSeen : {};
@@ -333,6 +338,7 @@ export function normalize(raw) {
   daily.slots = { morning: null, afternoon: null, evening: null, ...(daily.slots || {}) };
   daily.worked = { civilian: false, helix: false, ...(daily.worked || {}) };
   daily.looks = daily.looks || {};
+  daily.woo = daily.woo || {};
   const mode = UI_MODES.has(raw.ui?.mode) ? raw.ui.mode : 'home';
   const clinicTier = clamp(Number(raw.clinicTier) || 0, 0, 3);
   let state = {
@@ -509,6 +515,11 @@ function applyOne(state, womanId, effects, bag) {
   if (effects.estrangedUntil != null) woman = { ...woman, estrangedUntil: effects.estrangedUntil };
   if (effects.residence) woman = { ...woman, residence: effects.residence };
   if (effects.gifted != null) woman = { ...woman, gifted: effects.gifted };
+  if (effects.gesture) {
+    const done = new Set(woman.gestures || []);
+    done.add(effects.gesture);
+    woman = { ...woman, gestures: [...done] };
+  }
   if (effects.seen !== false) woman = { ...woman, lastSeen: state.day };
   let next = { ...state, women: { ...state.women, [womanId]: woman } };
   if (effects.phase) {
@@ -531,6 +542,7 @@ function applyDaily(daily, patch = {}) {
     slots: { ...(daily.slots || {}) },
     worked: { ...(daily.worked || {}) },
     looks: { ...(daily.looks || {}) },
+    woo: { ...(daily.woo || {}) },
   };
   if (patch.feed) next.feeds[patch.feed] = (next.feeds[patch.feed] || 0) + 1;
   if (patch.date) next.dates[patch.date] = true;
@@ -1340,9 +1352,12 @@ export function intimacyBlock(def, woman) {
 
 export function courtCheck(def, woman, state, beat) {
   const row = COURT_GATES[def.id];
+  const gestures = (woman.gestures || []).length;
+  if (beat === 'pursuing' && gestures >= 2) return { ok: true };
   if (beat === 'dating') {
     const first = def.dates.find((date) => date.tier === 'first');
     if (first && !(woman.datesDone || []).includes(first.id)) return { ok: false };
+    if (gestures >= 3) return { ok: true };
   }
   const pair = row?.[beat];
   if (pair && ((woman.affection || 0) < pair[0] || (woman.trust || 0) < pair[1])) return { ok: false };
@@ -1353,6 +1368,31 @@ function exclusiveError(state, womanId) {
   const id = state.bonds?.exclusiveId;
   if (id && id !== womanId) return `You told ${byId[id].name} this was only her.`;
   return null;
+}
+
+export function openGesture(state, womanId, gestureId) {
+  const woman = state.women[womanId];
+  const blocked = phaseBlock(woman, 'talk');
+  if (blocked) return { state, error: blocked };
+  if (!['met', 'pursuing'].includes(woman.phase)) return { state, error: 'That kind of attention is for before she is already yours.' };
+  if ((woman.gestures || []).includes(gestureId)) return { state, error: 'You already did that for her.' };
+  if (state.daily.woo?.[womanId]) return { state, error: 'She has had enough courting for one day.' };
+  const gesture = GESTURE_MAP[`${womanId}:${gestureId}`];
+  if (!gesture) return { state, error: 'That is not a way she wants to be courted.' };
+  const spent = ensureVisitSlot(state, womanId);
+  if (spent.error) return spent;
+  return {
+    state: {
+      ...spent.state,
+      daily: { ...spent.state.daily, woo: { ...(spent.state.daily.woo || {}), [womanId]: true } },
+      ui: {
+        ...spent.state.ui,
+        mode: 'scene',
+        womanId,
+        scene: { kind: 'gesture', womanId, gestureId },
+      },
+    },
+  };
 }
 
 export function openCourt(state, womanId, beat, nodeId = null) {
@@ -2143,6 +2183,21 @@ export function resolveScene(state) {
     return { title: TABLE.title, prose, choices: TABLE.choices, end: false, womanId: null, kind: 'table' };
   }
   if (scene.kind === 'court') return courtView(state, scene);
+  if (scene.kind === 'gesture') {
+    const gesture = GESTURE_MAP[`${scene.womanId}:${scene.gestureId}`];
+    if (!gesture) return { title: 'Courting', prose: '', choices: [], end: true, womanId: scene.womanId, kind: 'gesture' };
+    return {
+      title: gesture.title,
+      prose: gesture.prose,
+      choices: gesture.choices.map((choice) => ({
+        ...choice,
+        effects: { ...(choice.effects || {}), gesture: gesture.id, weight: 0 },
+      })),
+      end: false,
+      womanId: scene.womanId,
+      kind: 'gesture',
+    };
+  }
   if (scene.kind === 'household') {
     const choices = householdChoices(state, scene);
     return { title: scene.beat || 'Home', prose: scene.prose || householdProse(scene.beat, scene.key, state.women, state.day), choices, end: choices.length === 0, womanId: scene.womanId || null, kind: 'household' };

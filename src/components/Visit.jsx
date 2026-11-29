@@ -1,5 +1,6 @@
 import { byId } from '../data/index.js';
 import { PHASE_LABEL, COURT_GATES } from '../game/constants.js';
+import { GESTURES } from '../data/authored/gestures.js';
 import { dateBlock, eventOwner, hasTech, intimacyBlock, seenStage, talkBlock } from '../game/engine.js';
 import { fitOf, rateNames } from '../game/selectors.js';
 import { Portrait } from './Portrait.jsx';
@@ -23,7 +24,7 @@ function betweenYou(def, woman, day) {
   return '';
 }
 
-export function Visit({ state, onBack, onTalk, onCare, onIntimacy, onEvent, onDate, onFeed, onAsk, onDating, onPartner, onBreak, onGift, onLook, onMoveIn, onWardrobe }) {
+export function Visit({ state, onBack, onTalk, onCare, onIntimacy, onEvent, onDate, onFeed, onAsk, onDating, onPartner, onBreak, onGift, onLook, onMoveIn, onWardrobe, onGesture }) {
   const womanId = state.ui.womanId;
   const def = byId[womanId];
   const woman = state.women[womanId];
@@ -117,6 +118,28 @@ export function Visit({ state, onBack, onTalk, onCare, onIntimacy, onEvent, onDa
       {reasons.map((reason) => (
         <p className="reason" key={reason}>{reason}</p>
       ))}
+      {(phase === 'met' || phase === 'pursuing') && (
+        <section>
+          <p className="kicker">Courting</p>
+          <p className="reason">
+            {phase === 'met'
+              ? 'Two of these, done on different days, are enough to ask her out. Trust can do it too.'
+              : 'A third, or enough trust after the first date, is how this becomes something.'}
+          </p>
+          <div className="date-list">
+            {(GESTURES[def.id] || []).map((gesture) => {
+              const done = (woman.gestures || []).includes(gesture.id);
+              const blocked = done || !!state.daily.woo?.[womanId];
+              return (
+                <button type="button" key={gesture.id} disabled={blocked} onClick={() => onGesture(womanId, gesture.id)}>
+                  <strong>{gesture.title}</strong>
+                  <span>{done ? 'Already done.' : state.daily.woo?.[womanId] ? 'Not again today.' : gesture.blurb}</span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
       <section>
         <p className="kicker">Evenings</p>
         <div className="date-list">

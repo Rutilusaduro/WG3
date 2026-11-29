@@ -36,6 +36,7 @@ import {
   openDate,
   openEvent,
   openFair,
+  openGesture,
   openIntimacy,
   openLook,
   openPlace,
@@ -175,6 +176,7 @@ export default function App() {
           onDate={(id, dateId) => commit(openDate(state, id, dateId))}
           onFeed={(id) => commit(go(state, 'supplies', id))}
           onAsk={(id) => commit(askOut(state, id))}
+          onGesture={(id, gestureId) => commit(openGesture(state, id, gestureId))}
           onDating={(id) => commit(proposeDating(state, id))}
           onPartner={(id) => commit(proposePartner(state, id))}
           onBreak={(id) => commit(breakUp(state, id))}
