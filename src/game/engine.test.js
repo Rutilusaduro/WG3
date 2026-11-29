@@ -341,6 +341,10 @@ test('looking names the clothes she has on', () => {
   assert.match(prose, /^Knit dress still closes on her/);
   assert.match(prose, /extra second to stand/);
   assert.match(prose, /tugs the Knit dress down/);
+  assert.match(prose, /hem of the Knit dress/);
+  assert.match(prose, /It’s the Knit dress/);
+  assert.doesNotMatch(prose, /Knit dress hem/);
+  assert.doesNotMatch(prose, /It’s the dress\./);
   assert.match(prose, /warm mound/);
   assert.doesNotMatch(prose, /waistband/);
   assert.doesNotMatch(prose, /cardigan has given up/);
@@ -541,7 +545,8 @@ test('look, reaction tags, and a stuck truck', () => {
   const look = openLook(state, 'mira');
   assert.equal(look.error, undefined);
   const looked = resolveScene(look.state).prose;
-  assert.ok(looked.includes(def.mira.stages[0].commentary || def.mira.commentary.early));
+  assert.match(looked, /Don’t narrate a wrist/);
+  assert.match(looked, /Ivory cardigan and high-waisted jeans/);
   const atFive = reactionLine(def.mira, { ...state.women.mira, stage: 5, hunger: 0, dependency: 0, acceptance: 10, trust: 40 });
   const atSix = reactionLine(def.mira, { ...state.women.mira, stage: 6, hunger: 0, dependency: 0, acceptance: 10, trust: 40 });
   assert.notEqual(atFive, atSix);

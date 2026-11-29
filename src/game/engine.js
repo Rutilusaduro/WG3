@@ -1585,7 +1585,11 @@ export function openLook(state, womanId) {
 function inTheseClothes(text, garmentName) {
   if (!text) return '';
   const name = garmentName || 'what she has on';
-  return String(text).replace(/\b(waistband|cardigan|jeans|apron|coat|belt|dress|shirt|tee|skirt|robe|flannel|satin|blouse|pants|gown)\b/gi, name);
+  const token = '\u0000GARMENT\u0000';
+  return String(text)
+    .replace(/\bdress hem\b/gi, `hem of the ${token}`)
+    .replace(/\b(waistband|cardigan|jeans|apron|coat|belt|dress|shirt|tee|skirt|robe|flannel|satin|blouse|pants|gown)\b/gi, token)
+    .replaceAll(token, name);
 }
 
 export function composeLook(state, womanId) {
@@ -1598,9 +1602,9 @@ export function composeLook(state, womanId) {
   const parts = [outfitClause(woman)];
   if (stage?.mobility) parts.push(firstSentence(stage.mobility));
   if (stage?.body) parts.push(inTheseClothes(stage.body, name));
-  parts.push(reactionLine(def, woman));
+  parts.push(inTheseClothes(reactionLine(def, woman), name));
   const commentary = stage?.commentary || def.commentary?.[bandOf(woman.stage)];
-  if (commentary) parts.push(commentary);
+  if (commentary) parts.push(inTheseClothes(commentary, name));
   if (worn && garment) {
     const fit = garmentFit(worn, woman.stage);
     if (fit === 'strains' && garment.strain) parts.push(garment.strain);
