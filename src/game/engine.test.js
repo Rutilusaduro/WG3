@@ -419,6 +419,25 @@ test('a stage event names the clothes she has on', () => {
   assert.doesNotMatch(view.prose, /, dress twisted/);
 });
 
+test('an ambient moment names the clothes she has on', () => {
+  let state = newGame('Alex');
+  state.women.mira.phase = 'dating';
+  state.women.mira.stage = 4;
+  const owned = buyGarment(state, 'mira', 'mira-6', { silent: true });
+  const dressed = equipGarment(owned.state, 'mira', 'mira-6', { silent: true });
+  dressed.state.ui = {
+    mode: 'queue',
+    womanId: 'mira',
+    scene: null,
+    resume: { mode: 'home', scene: null, womanId: null },
+    queue: [{ type: 'ambient', womanId: 'mira', band: 'early', index: 1 }],
+  };
+  const view = presentQueue(dressed.state);
+  assert.equal(view.title, 'Closing shift');
+  assert.match(view.prose, /Knit dress sleeves/);
+  assert.doesNotMatch(view.prose, /cardigan sleeves/);
+});
+
 test('a date names the clothes she put on', () => {
   let state = newGame('Alex');
   state.money = 200;

@@ -2982,8 +2982,19 @@ export function presentQueue(state) {
   }
   if (head.type === 'ambient') {
     const amb = def.ambients[head.band][head.index];
+    const woman = state.women[head.womanId];
     const ctx = makeCtx(state, head.womanId);
-    return { type: 'ambient', title: amb.title, womanId: head.womanId, prose: resolveText(amb.prose, ctx), choices: amb.choices || [] };
+    const name = garmentName(woman);
+    return {
+      type: 'ambient',
+      title: amb.title,
+      womanId: head.womanId,
+      prose: inTheseClothes(resolveText(amb.prose, ctx), name),
+      choices: (amb.choices || []).map((choice) => ({
+        ...choice,
+        reply: choice.reply ? inTheseClothes(resolveText(choice.reply, ctx), name) : choice.reply,
+      })),
+    };
   }
   return null;
 }
