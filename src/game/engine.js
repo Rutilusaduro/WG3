@@ -11,7 +11,7 @@ import { DOOR, FITTING } from '../data/authored/fitting.js';
 import { FIT_SEEN, HEARD, ROOM, WORN } from '../data/authored/worn.js';
 import { GESTURE_MAP } from '../data/authored/gestures.js';
 import { HOME_AFTER, HOME_END, MORNING_AFTER, MORNING_REPLY, RIVAL_AFTER, SHELF_AFTER, SHELF_END } from '../data/authored/rivalAfter.js';
-import { NIGHT_AFTER, NIGHT_NAME, NIGHT_REPLY } from '../data/authored/nights.js';
+import { CHOICE_AFTER, NIGHT_AFTER, NIGHT_NAME, NIGHT_REPLY } from '../data/authored/nights.js';
 import {
   ADDED_MASS,
   FINAL_POINTS_CAP,
@@ -884,12 +884,19 @@ function nightAfter(def, woman, nextDay) {
   return NIGHT_AFTER[def.id]?.[last.id] || '';
 }
 
+function choiceAfter(def, woman, nextDay) {
+  const last = woman.lastDate;
+  if (!last || last.day + 1 !== nextDay || !last.node) return '';
+  return CHOICE_AFTER[def.id]?.[last.id]?.[last.node] || '';
+}
+
 function finishLetter(state, def, woman, nextDay, text, tone, extra = {}) {
   const aside = readingMorning(def, woman, nextDay);
   const night = aside ? '' : nightAfter(def, woman, nextDay);
-  const body = [text, aside || night].filter(Boolean).join(' ');
+  const choice = choiceAfter(def, woman, nextDay);
+  const body = [text, aside || night, choice].filter(Boolean).join(' ');
   if (!body) return null;
-  const about = aside || night ? woman.lastDate?.id : null;
+  const about = aside || night || choice ? woman.lastDate?.id : null;
   return { text: sealLetter(state, def, woman, nextDay, body), tone, ...(about ? { about } : {}), ...extra };
 }
 
@@ -3354,7 +3361,11 @@ function applyChoice(state, view, choice, scene) {
         ...next,
         women: {
           ...next.women,
-          [scene.womanId]: { ...woman, datesDone: [...done], lastDate: { id: scene.dateId, day: state.day } },
+          [scene.womanId]: {
+            ...woman,
+            datesDone: [...done],
+            lastDate: { id: scene.dateId, day: state.day, node: choice.next || null },
+          },
         },
       };
     }

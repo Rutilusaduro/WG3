@@ -1881,6 +1881,11 @@ test('the morning after a date names the night', () => {
   const morning = advanceDay({ ...ended.state, ui: { mode: 'home', queue: [], scene: null, womanId: null } });
   const text = morning.women.sable.texts[0].text;
   assert.match(text, /booth was a night, not an interview/);
+  assert.match(text, /You were hungry with me/);
+  const truth = chooseScene(booth.state, 1);
+  const truthMorning = advanceDay({ ...truth.state, ui: { mode: 'home', queue: [], scene: null, womanId: null } });
+  assert.match(truthMorning.women.sable.texts[0].text, /told the truth about me in the booth/);
+  assert.doesNotMatch(truthMorning.women.sable.texts[0].text, /You were hungry with me/);
   assert.match(text, /Black dress, gold at the throat|Satin that is losing|Reinforced black/);
   const replied = replyToText({ ...morning, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'sable', 'visit');
   assert.match(replied.state.women.sable.texts[0].answer, /Last night was the booth/);
@@ -1896,5 +1901,6 @@ test('the morning after a date names the night', () => {
   const read = chooseScene(library.state, 0);
   const stacks = advanceDay({ ...read.state, ui: { mode: 'home', queue: [], scene: null, womanId: null } });
   assert.match(stacks.women.mira.texts[0].text, /carrel was the night/);
+  assert.match(stacks.women.mira.texts[0].text, /helped with the chapter/);
   assert.doesNotMatch(stacks.women.mira.texts[0].text, /annex/);
 });

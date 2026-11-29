@@ -41,6 +41,140 @@ export const NIGHT_AFTER = {
   },
 };
 
+export const CHOICE_AFTER = {
+  mira: {
+    shelf: {
+      b: 'You ate the abandoned tray with me. I’m still not sorry.',
+      c: 'You helped me close, food second. The café liked that version of you.',
+      d: 'You kissed me before the tray. I’m counting the order.',
+    },
+    library: {
+      b: 'You actually helped with the chapter. Don’t quote the ankle.',
+      c: 'You brought sweets into the stacks. The chapter survived. Barely.',
+    },
+    bakery: {
+      b: 'We stayed and ate like humanitarians. I refuse the waste and I refuse the apology.',
+      c: 'We stole one each and walked. The river was the better portion.',
+    },
+    fitting: {
+      b: 'You chose the thing that fits. I looked like I meant to arrive.',
+      c: 'You chose the thing that almost fits. I am still deciding whether to thank you.',
+    },
+    couch: {
+      b: 'You ignored the film and fed me. Correct priorities.',
+      c: 'You watched, and you rubbed the place that hurt. The film lost honestly.',
+    },
+    'platform-night': {
+      b: 'You fed the whole report. I felt it land.',
+      c: 'You washed me and stayed. That was the care, not a smaller night.',
+    },
+  },
+  sable: {
+    vip: {
+      b: 'You were hungry with me. That’s the sport. Don’t get dull about the trophy.',
+      c: 'You told the truth about me in the booth. I almost got sincere. Don’t repeat that where the room can charge for it.',
+    },
+    dance: {
+      b: 'You kept up. I’m surprised and I’m texting you anyway.',
+      c: 'You pulled me off the floor and fed me. Bossy. I liked the employment.',
+    },
+    penthouse: {
+      b: 'You ordered like you meant to ruin me. Consider the morning a receipt.',
+      c: 'You ordered modestly and took the clothes off first. The quiet was the point.',
+    },
+    shoot: {
+      b: 'You paid for the rush. Spend like that again and I’ll allow the sentiment.',
+      c: 'You got in the frame. I wanted you there. Don’t pretend it was an accident.',
+    },
+    immersion: {
+      b: 'You started the line and made it a date. The dark still has you in it.',
+      c: 'You sat with me and went slowly. I don’t lend that pace to guests.',
+    },
+    court: {
+      b: 'You fed me after you came to me. The long part was the point.',
+      c: 'You were quiet with the care. I liked the night without a performance.',
+    },
+  },
+  june: {
+    ridge: {
+      b: 'You kept up and shared the food. That’s the date. I said it once.',
+      c: 'You asked to turn around when my breath went. That was the right ask. Don’t narrate it.',
+    },
+    lake: {
+      b: 'You opened a cooler that could offend a goose. I ate. No fuss.',
+      c: 'You didn’t count anything. The water was enough.',
+    },
+    cabin: {
+      b: 'You made a lot of food. The fire is out and I’m not mad about the amount.',
+      c: 'You cooked and then rubbed what the day hurt. That’s the longer sentence I said I wouldn’t write.',
+    },
+    supply: {
+      b: 'You followed the list and didn’t comment. The crew doesn’t get this text.',
+      c: 'You added treats and took the lecture. I’m still right. Come anyway.',
+    },
+    porch: {
+      b: 'You sat and shared the heavy snack. The other chair remembers the weight.',
+      c: 'You let the quiet be the date. Coffee’s gone. That was enough.',
+    },
+    transfer: {
+      b: 'Food was the heavy part. I slept. That’s the report.',
+      c: 'Care was the heavy part. I didn’t have to be portable. Thank you, once.',
+    },
+  },
+  liora: {
+    'lab-tour': {
+      b: 'You asked about the work and meant me. Please do not file the distinction.',
+      c: 'You skipped to the person and the fridge. I allowed the uncontrolled variable.',
+    },
+    'trial-dinner': {
+      b: 'You ruined the study and ordered more. I am not reducing that to a result.',
+      c: 'You closed the notebook. Dinner was the method. You were correct to stop the page.',
+    },
+    'overnight-obs': {
+      b: 'You stayed and cooked a reckless breakfast. The consent stands.',
+      c: 'You made the night mostly quiet. I am not taking that back.',
+    },
+    apartment: {
+      b: 'You cooked too much and pinned nothing but my attention. The badge stayed off the table.',
+      c: 'You cooked and then read to me. The order was kind. I would like it repeated.',
+    },
+    protocol: {
+      b: 'You stayed the witness and administered what I asked. That was the page.',
+      c: 'You skipped the cradle and were only in the bed. I prefer that record.',
+    },
+    dictation: {
+      b: 'You typed and then fed the author. The record is accurate and I am content.',
+      c: 'You closed the machine and washed my hair. That was not a protocol. I am keeping it.',
+    },
+  },
+  rosa: {
+    market: {
+      b: 'You carried what I picked and added something rich. Come eat what I wouldn’t sell.',
+      c: 'You kissed me by the citrus. The aisle can live with it.',
+    },
+    lesson: {
+      b: 'You tasted every time I told you. The spoon remembers.',
+      c: 'You turned around and kissed the teacher. The mole is better and so is the nerve.',
+    },
+    tasting: {
+      b: 'You told the truth and ate until I was proud. Don’t separate those this morning.',
+      c: 'You fed me the best bite yourself. That’s the pass I wanted.',
+    },
+    sunday: {
+      b: 'You stayed until the pot was a memory. The cooks know why I’m happy.',
+      c: 'You asked for the story more than the seconds. I’m texting you about a Sunday. Sit with that.',
+    },
+    catering: {
+      b: 'You were the partner and you ate the evidence. The van was the date.',
+      c: 'You ran the trays so I could sit. I liked my own rule.',
+    },
+    throne: {
+      b: 'You believed the physics and you fed me. I’m not apologizing for the size of the night.',
+      c: 'You did the care and then the meal. I didn’t move. You stayed for both.',
+    },
+  },
+};
+
 export const NIGHT_NAME = {
   mira: {
     shelf: 'the café',
