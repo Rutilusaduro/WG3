@@ -2,7 +2,7 @@ import { WOMEN, byId } from '../data/index.js';
 import { copy } from '../data/copy.js';
 import { ANSWER, CLOTHES_NOTE, HOUSEMATE, INVITES, REPLY_BEND } from '../data/authored/letters.js';
 import { DATE_OPENERS, SUGGESTIONS } from '../data/authored/afterYes.js';
-import { FEELING, CONSENT, COOK } from '../data/authored/homeVoice.js';
+import { BREAKFAST_SEEN, FEELING, CONSENT, COOK } from '../data/authored/homeVoice.js';
 import { INTIMACY, STUCK_ASIDE } from '../data/authored/close.js';
 import { SHIFT, TABLE_SEAT } from '../data/authored/atWork.js';
 import { PROMOTE } from '../data/authored/promote.js';
@@ -2115,7 +2115,28 @@ export function householdBeat(state, women = state.women, day = state.day) {
   if (!candidates.length) candidates = ['quiet'];
   const recent = state.home?.recent || [];
   const beat = candidates.find((id) => !recent.includes(id)) || 'quiet';
-  return { type: 'household', beat, key, residents: ids, prose: householdProse(beat, key, women, day) };
+  let prose = householdProse(beat, key, women, day);
+  if (beat === 'breakfast') prose = `${prose}\n\n${breakfastTable(women, ids)}`;
+  return { type: 'household', beat, key, residents: ids, prose };
+}
+
+function breakfastTable(women, ids) {
+  return ids.map((id) => {
+    const woman = women[id];
+    const def = byId[id];
+    const name = garmentName(woman);
+    const worn = wornRecord(woman);
+    const fitKind = !worn || !name ? 'none' : worn.ruined ? 'bursts' : garmentFit(worn, woman.stage || 1);
+    const fit = fitKind === 'bursts'
+      ? 'It will not close.'
+      : fitKind === 'strains'
+        ? 'It is holding, and only just.'
+        : fitKind === 'none'
+          ? 'Nothing you bought is on her.'
+          : 'It still closes.';
+    const line = (BREAKFAST_SEEN[id]?.[reactionTag(woman, def)] || '').replaceAll('{garment}', name || 'what she has on');
+    return `${def.name} is in ${name || 'nothing you bought'}. ${fit} ${line}`.replace(/ +/g, ' ').trim();
+  }).join('\n\n');
 }
 
 function dressKnownClothes(text, women) {
@@ -2166,9 +2187,10 @@ function householdChoices(state, scene) {
     const ids = scene.residents || [];
     const cook = ids.includes('rosa') ? 'rosa' : ids[0];
     const line = COOK[cook] || 'Eat.';
+    const table = breakfastTable(state.women, ids);
     const choices = [
-      { label: 'Share it.', effects: { household: 'share' }, reply: `${byId[cook].name} says "${line}"` },
-      { label: 'Let her feed you.', effects: { household: 'feed-you' }, reply: `${byId[cook].name} holds the spoon out. "${line}"` },
+      { label: 'Share it.', effects: { household: 'share' }, reply: `${byId[cook].name} says "${line}"\n\n${table}` },
+      { label: 'Let her feed you.', effects: { household: 'feed-you' }, reply: `${byId[cook].name} holds the spoon out. "${line}"\n\n${table}` },
     ];
     if (hasTech(state, 'kitchen-scale')) choices.push({ label: 'Cook the large pot.', effects: { household: 'pot' }, reply: `${byId[cook].name} starts the large pot without asking permission twice.` });
     return choices;

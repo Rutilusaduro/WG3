@@ -1275,6 +1275,44 @@ test('two residents answer each other after an ordinary day', () => {
   assert.match(presentQueue(heard.state).prose, /one table/);
 });
 
+test('breakfast names the clothes they actually put on', () => {
+  let state = newGame('Alex');
+  state.home = { ...(state.home || {}), recent: ['comment', 'help', 'space', 'jealousy'] };
+  state.women.mira.phase = 'partner';
+  state.women.mira.residence = 'player';
+  state.women.mira.acceptance = 8;
+  state.women.mira.trust = 20;
+  state.women.mira.hunger = 10;
+  state.women.mira.stage = 4;
+  state.women.sable.phase = 'partner';
+  state.women.sable.residence = 'player';
+  state.women.sable.stage = 6;
+  const owned = buyGarment(state, 'mira', 'mira-6', { silent: true });
+  const dressed = equipGarment(owned.state, 'mira', 'mira-6', { silent: true });
+  const beat = householdBeat(dressed.state);
+  assert.equal(beat.beat, 'breakfast');
+  assert.match(beat.prose, /Mira Chen is in Knit dress/);
+  assert.match(beat.prose, /It still closes/);
+  assert.match(beat.prose, /Don’t put the eggs and Knit dress/);
+  assert.match(beat.prose, /Sable Voss is in Satin that is losing/);
+  assert.match(beat.prose, /It will not close/);
+  assert.match(beat.prose, /Satin that is losing is the look/);
+  const proud = householdBeat({
+    ...dressed.state,
+    women: {
+      ...dressed.state.women,
+      mira: { ...dressed.state.women.mira, acceptance: 80, trust: 40 },
+    },
+  });
+  assert.match(proud.prose, /Knit dress can stand the morning/);
+  assert.doesNotMatch(proud.prose, /Don’t put the eggs/);
+  const scene = { ...dressed.state, ui: { ...dressed.state.ui, mode: 'scene', scene: { kind: 'household', ...beat } } };
+  const shared = chooseScene(scene, 0);
+  assert.match(presentQueue(shared.state).prose, /Don’t narrate the eggs/);
+  assert.match(presentQueue(shared.state).prose, /Mira Chen is in Knit dress/);
+  assert.match(presentQueue(shared.state).prose, /Sable Voss is in Satin that is losing/);
+});
+
 test('feeding the table touches everyone', () => {
   let state = newGame('Alex');
   const before = WOMEN.map((def) => state.women[def.id].totalGained);

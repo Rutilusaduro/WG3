@@ -134,6 +134,49 @@ export const CONSENT = {
   },
 };
 
+export const BREAKFAST_SEEN = {
+  mira: {
+    embarrassed: '“Don’t put the eggs and {garment} in the same sentence.”',
+    denial: '“{garment} is what was clean. The eggs are the subject.”',
+    pride: '“Look, then eat. {garment} can stand the morning.”',
+    hunger: '“Food first. {garment} can file a complaint later.”',
+    dependency: '“I waited to start until you were in the room. Don’t tease {garment}.”',
+    defiance: '“You don’t arrange the table around {garment}. Sit and eat.”',
+  },
+  sable: {
+    embarrassed: '“Don’t make {garment} the second measurement. Sit.”',
+    denial: '“{garment} is the morning. I didn’t change for eggs.”',
+    pride: '“{garment} is the look. The eggs are just on time.”',
+    hunger: '“Bring a plate big enough for {garment} and for me.”',
+    dependency: '“I watched the clock for you and for {garment}. Don’t tease it.”',
+    defiance: '“{garment} doesn’t get reorganized around a breakfast.”',
+  },
+  june: {
+    embarrassed: '“{garment}. Don’t fuss. Eat.”',
+    denial: '“{garment} is clothes. Pass the coffee.”',
+    pride: '“{garment} is honest. You can look, then be useful.”',
+    hunger: '“{garment} isn’t breakfast. The plate is. Eat.”',
+    dependency: '“Didn’t want the morning without you. {garment} was already on. Don’t get weird.”',
+    defiance: '“{garment} was my pick. Breakfast isn’t a second shift.”',
+  },
+  liora: {
+    embarrassed: '“I am in {garment}. Please do not annotate breakfast.”',
+    denial: '“{garment} meets the morning. I am unchanged.”',
+    pride: '“{garment} is the accurate version. The eggs are also accurate.”',
+    hunger: '“{garment} is not the agenda. Hunger is. Please eat.”',
+    dependency: '“I estimated you would be here before I finished with {garment}. Don’t tease the estimate.”',
+    defiance: '“{garment} is not a protocol you wrote. Eat.”',
+  },
+  rosa: {
+    embarrassed: '“I’m in {garment}. Don’t make the face. Taste it.”',
+    denial: '“{garment} is what I put on, honey. The pot is the same pot.”',
+    pride: '“{garment} and the pot both take the room. Look, then eat.”',
+    hunger: '“I’m starving in {garment}. Honey. Eat.”',
+    dependency: '“I saved the crisp edge, and {garment} was on before you were up.”',
+    defiance: '“{garment} ends where I say. Ask before you arrange anybody.”',
+  },
+};
+
 export const COOK = {
   mira: 'Don’t narrate the eggs. They’re eggs. Eat.',
   sable: 'Sit down. Domestic is still a performance, and you are late to it.',
