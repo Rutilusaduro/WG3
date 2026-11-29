@@ -647,6 +647,9 @@ test('look, reaction tags, and a stuck truck', () => {
   const trust = opened.state.women.june.trust;
   assert.equal(resolveQueueChoice(opened.state, 0).state.women.june.trust, trust + 3);
   assert.equal(resolveQueueChoice(opened.state, 1).state.women.june.trust, trust - 3);
+  const stuckView = presentQueue(opened.state);
+  assert.match(stuckView.prose, /Fleece that does not button/);
+  assert.doesNotMatch(stuckView.prose, /The greens strain/);
 });
 
 test('clothes strain, burst, and stay the size you bought', () => {

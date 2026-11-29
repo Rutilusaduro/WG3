@@ -2529,18 +2529,20 @@ export function resolveScene(state) {
     const leave = {};
     if (tag === 'embarrassed' || tag === 'defiance') leave.trust = 1;
     if (tag === 'pride') leave.affection = -1;
+    const name = garmentName(woman);
+    const dress = (text) => inTheseClothes(text, name);
     const choices = [
-      { label: 'Help.', effects: { ...help, stuck: 'help' }, reply: pack?.help || '' },
-      { label: 'Watch.', effects: { ...watch, stuck: 'watch' }, reply: pack?.watch || '' },
-      { label: 'Turn back.', effects: { ...leave, stuck: 'leave' }, reply: pack?.leave || '' },
+      { label: 'Help.', effects: { ...help, stuck: 'help' }, reply: dress(pack?.help || '') },
+      { label: 'Watch.', effects: { ...watch, stuck: 'watch' }, reply: dress(pack?.watch || '') },
+      { label: 'Turn back.', effects: { ...leave, stuck: 'leave' }, reply: dress(pack?.leave || '') },
     ];
     if (hasTech(state, 'cover-press') && state.money >= 30) {
-      choices.push({ label: 'Handle the room.', effects: { ...help, stuck: 'press', money: -30 }, reply: pack?.help || '' });
+      choices.push({ label: 'Handle the room.', effects: { ...help, stuck: 'press', money: -30 }, reply: dress(pack?.help || '') });
     }
     const aside = STUCK_ASIDE[scene.womanId]?.[tag] || '';
     return {
       title: 'Stuck',
-      prose: [npcParagraph(state, scene.placeId, scene.womanId), aside, pack?.setup].filter(Boolean).join('\n\n'),
+      prose: [dress(npcParagraph(state, scene.placeId, scene.womanId)), dress(aside), dress(pack?.setup)].filter(Boolean).join('\n\n'),
       choices,
       end: false,
       womanId: scene.womanId,
