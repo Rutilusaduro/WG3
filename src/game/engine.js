@@ -2181,7 +2181,12 @@ function householdProse(beat, key, women, day) {
     return [onHer, feeling].filter(Boolean).join(' ');
   }
   const pair = copy.PAIRS[key]?.[beat] || copy.PAIRS[key]?.jealousyMild;
-  return dressKnownClothes(pair?.prose || '', women);
+  let prose = dressKnownClothes(pair?.prose || '', women);
+  if (beat === 'introduce' && key) {
+    const ids = key.split('-').filter((id) => women?.[id]);
+    if (ids.length > 1) prose = `${prose}\n\n${breakfastTable(women, ids)}`;
+  }
+  return prose;
 }
 
 function householdChoices(state, scene) {

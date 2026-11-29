@@ -1344,6 +1344,11 @@ test('breakfast names the clothes they actually put on', () => {
       scene: { kind: 'household', beat: 'introduce', key: 'mira-sable', womanId: 'mira', otherId: 'sable' },
     },
   };
+  const introView = resolveScene(introduced);
+  assert.match(introView.prose, /Knit dress/);
+  assert.match(introView.prose, /It still closes/);
+  assert.match(introView.prose, /Satin that is losing/);
+  assert.match(introView.prose, /It will not close/);
   const dinner = chooseScene(introduced, 0);
   assert.match(presentQueue(dinner.state).prose, /sharper than comfort|Dinner, then/);
   assert.match(presentQueue(dinner.state).prose, /Mira Chen turns toward Sable Voss/);
