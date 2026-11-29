@@ -10,7 +10,7 @@ import { BETWEEN, ORDINARY, SECOND } from '../data/authored/ordinary.js';
 import { DOOR, FITTING } from '../data/authored/fitting.js';
 import { FIT_SEEN, HEARD, ROOM, WORN } from '../data/authored/worn.js';
 import { GESTURE_MAP } from '../data/authored/gestures.js';
-import { RIVAL_AFTER } from '../data/authored/rivalAfter.js';
+import { RIVAL_AFTER, SHELF_AFTER } from '../data/authored/rivalAfter.js';
 import {
   ADDED_MASS,
   FINAL_POINTS_CAP,
@@ -2798,6 +2798,12 @@ function careChoices(def, woman) {
   ];
 }
 
+function shelfReading(woman, dateId) {
+  if (dateId !== 'shelf' || !(woman?.flags || []).includes('rival-told')) return '';
+  const kind = ['friend', 'go', 'ask'].find((key) => woman.flags.includes(`rival-${key}`)) || 'ask';
+  return SHELF_AFTER[kind]?.[reactionTag(woman, byId.mira)] || '';
+}
+
 function rivalAfterView(state) {
   const woman = state.women.mira;
   const kind = ['friend', 'go', 'ask'].find((key) => (woman?.flags || []).includes(`rival-${key}`)) || 'ask';
@@ -3105,7 +3111,8 @@ export function resolveScene(state) {
     const preface = scene.nodeId === date.start && (woman.phase === 'dating' || woman.phase === 'partner')
       ? DATE_OPENERS[def.id]?.[woman.phase]?.[reactionTag(woman, def)]
       : '';
-    const prose = [clothes, preface ? dressSpeech(preface, woman, ctx) : '', dressSpeech(node.prose, woman, ctx), room].filter(Boolean).join('\n\n');
+    const reading = scene.nodeId === date.start ? shelfReading(woman, date.id) : '';
+    const prose = [clothes, preface ? dressSpeech(preface, woman, ctx) : '', dressSpeech(node.prose, woman, ctx), reading ? dressSpeech(reading, woman, ctx) : '', room].filter(Boolean).join('\n\n');
     const choices = (node.choices || []).map((choice) => ({
       ...choice,
       reply: choice.reply ? dressSpeech(choice.reply, woman, ctx) : choice.reply,

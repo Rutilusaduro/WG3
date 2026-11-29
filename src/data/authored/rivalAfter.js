@@ -1,3 +1,30 @@
+export const SHELF_AFTER = {
+  friend: {
+    embarrassed: '“The annex was a smaller room than this. You already saw the seam. {worn} Don’t make me introduce it a second time.”',
+    denial: '“We heard a poet. This is a café. {worn} I am not building a thesis out of both.”',
+    pride: '“You sat in the back with me. {worn} This counter can have the same honesty.”',
+    defiance: '“Eliot kept the program. This counter is not his. {worn} Sit.”',
+    dependency: '“I wanted you in that room. I want you in this one more. {worn}”',
+    hunger: '“The reading had no tray. This one does. {worn} I’m glad the food is ours.”',
+  },
+  go: {
+    embarrassed: '“I went to the annex without you. {worn} The café is easier if you don’t ask me to rank the rooms.”',
+    denial: '“The reading was a reading. This is the tray. {worn} Don’t connect them for me.”',
+    pride: '“I stood in the back, and then I came here. {worn} I pick the room that knows my name.”',
+    defiance: '“He offered a chair. I left. {worn} You don’t get to offer me the same mistake.”',
+    dependency: '“I told you about the annex before the group chat. {worn} Stay for the tray.”',
+    hunger: '“I was hungry at the reading and I didn’t eat. {worn} That was the mistake. This tray isn’t.”',
+  },
+  ask: {
+    embarrassed: '“I told him no. {worn} I would like this night to be about the tray.”',
+    denial: '“There is no reading to discuss. {worn} There is a tray. Sit.”',
+    pride: '“I said no where he could hear it. {worn} This is the night I kept.”',
+    defiance: '“Don’t hand the reading back. I already put it in the bin. {worn}”',
+    dependency: '“The no was for you as much as for me. {worn} So sit where I can see it land.”',
+    hunger: '“I was hungry when I refused him. {worn} Feed the night we actually have.”',
+  },
+};
+
 export const RIVAL_AFTER = {
   go: {
     early:

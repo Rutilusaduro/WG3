@@ -1735,3 +1735,47 @@ test('Eliot’s reading comes back the next morning and names what she wore', ()
   assert.match(resolveScene(openLife).prose, /and Knit dress isn’t one either/);
   assert.match(resolveScene(openLife).prose, /Reinforced black hears it too/);
 });
+
+test('the first date at the shelf knows about Eliot’s reading', () => {
+  const base = newGame();
+  base.money = 200;
+  const mira = {
+    ...base.women.mira,
+    phase: 'pursuing',
+    stage: 6,
+    affection: 20,
+    trust: 20,
+    acceptance: 10,
+    hunger: 10,
+    flags: ['rival-seen', 'rival-friend', 'rival-told'],
+    wardrobe: { owned: [{ id: 'mira-6', ruined: false }], wearing: 'mira-6', borrowed: null, strainSeen: {}, outBurst: {} },
+  };
+  const withHer = openDate({ ...base, women: { ...base.women, mira } }, 'mira', 'shelf');
+  assert.equal(withHer.error, undefined);
+  const prose = resolveScene(withHer.state).prose;
+  assert.match(prose, /annex was a smaller room/);
+  assert.match(prose, /already saw the seam/);
+  assert.match(prose, /Knit dress still closes on her/);
+  assert.match(prose, /orange peel/);
+  const unread = openDate({
+    ...base,
+    women: { ...base.women, mira: { ...mira, flags: [] } },
+  }, 'mira', 'shelf');
+  assert.doesNotMatch(resolveScene(unread.state).prose, /annex/);
+  const refused = openDate({
+    ...base,
+    women: { ...base.women, mira: { ...mira, flags: ['rival-told', 'rival-ask'], acceptance: 80, trust: 40 } },
+  }, 'mira', 'shelf');
+  assert.match(resolveScene(refused.state).prose, /said no where he could hear it/);
+  const alone = openDate({
+    ...base,
+    women: { ...base.women, mira: { ...mira, flags: ['rival-told', 'rival-go'], acceptance: 80, trust: 40 } },
+  }, 'mira', 'shelf');
+  assert.match(resolveScene(alone.state).prose, /stood in the back, and then I came here/);
+  const library = openDate({
+    ...base,
+    women: { ...base.women, mira: { ...mira, phase: 'dating' } },
+  }, 'mira', 'library');
+  assert.equal(library.error, undefined);
+  assert.doesNotMatch(resolveScene(library.state).prose, /annex/);
+});
