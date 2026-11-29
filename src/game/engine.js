@@ -2611,8 +2611,9 @@ export function resolveScene(state) {
   if (scene.kind === 'career') {
     if (scene.ordinary) {
       const woman = state.women[scene.ordinary];
-      const line = woman ? ORDINARY[scene.ordinary]?.[reactionTag(woman, byId[scene.ordinary])] : '';
-      const second = scene.afterAnother ? SECOND[scene.ordinary] : '';
+      const name = woman ? garmentName(woman) : '';
+      const line = woman ? inTheseClothes(ORDINARY[scene.ordinary]?.[reactionTag(woman, byId[scene.ordinary])], name) : '';
+      const second = scene.afterAnother ? inTheseClothes(SECOND[scene.ordinary], name) : '';
       return {
         title: 'After the shift',
         prose: [second, line].filter(Boolean).join('\n\n') || 'The shift is over.',
@@ -2626,7 +2627,7 @@ export function resolveScene(state) {
       const block = copy.WORKPLACES[scene.variant];
       const womanId = WORKPLACES.find((entry) => entry.id === scene.variant)?.womanId;
       const woman = womanId ? state.women[womanId] : null;
-      const aside = woman ? SHIFT[womanId]?.[reactionTag(woman, byId[womanId])] : '';
+      const aside = woman ? inTheseClothes(SHIFT[womanId]?.[reactionTag(woman, byId[womanId])], garmentName(woman)) : '';
       return {
         title: block.title || 'Shift',
         prose: [aside, block.prose].filter(Boolean).join('\n\n'),
@@ -2643,7 +2644,7 @@ export function resolveScene(state) {
     const woman = hear ? state.women[hear] : null;
     const bucket = scene.beside ? 'beside' : 'after';
     const aside = woman && (woman.phase === 'dating' || woman.phase === 'partner')
-      ? PROMOTE[hear]?.[bucket]?.[reactionTag(woman, byId[hear])]
+      ? inTheseClothes(PROMOTE[hear]?.[bucket]?.[reactionTag(woman, byId[hear])], garmentName(woman))
       : '';
     return { title: promo?.title || 'Promotion', prose: [base, aside].filter(Boolean).join('\n\n'), choices, end: choices.length === 0, womanId: hear, kind: 'career' };
   }

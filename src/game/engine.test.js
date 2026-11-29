@@ -917,6 +917,14 @@ test('a shift and the long table know if she can stand to be seen', () => {
   const proudShift = resolveScene(state);
   assert.match(proudShift.prose, /Look while you pour/);
   assert.notEqual(shyShift.prose.slice(0, 40), proudShift.prose.slice(0, 40));
+  const wornShift = equipGarment(buyGarment(state, 'mira', 'mira-6', { silent: true }).state, 'mira', 'mira-6', { silent: true });
+  wornShift.state.women.mira.acceptance = 8;
+  wornShift.state.women.mira.trust = 6;
+  wornShift.state.women.mira.hunger = 10;
+  wornShift.state.ui = { mode: 'scene', womanId: 'mira', scene: { kind: 'career', variant: 'shelf-shift', womanId: 'mira' }, queue: [], resume: null };
+  const knitShift = resolveScene(wornShift.state);
+  assert.match(knitShift.prose, /Knit dress gaps/);
+  assert.doesNotMatch(knitShift.prose, /cardigan gaps/);
   state.women.rosa.phase = 'dating';
   state.women.rosa.acceptance = 8;
   state.women.rosa.trust = 10;
@@ -970,7 +978,7 @@ test('a promotion knows the woman the work was for', () => {
   working = advanceDay(working);
   const heard = takeShift(working, 'civilian', 'morning');
   assert.equal(heard.state.ui.scene.key, 'civilian-1');
-  assert.match(resolveScene(heard.state).prose, /buttons the cardigan/);
+  assert.match(resolveScene(heard.state).prose, /buttons the Ivory cardigan and high-waisted jeans/);
   working = newGame('Alex');
   working.women.mira.phase = 'dating';
   working.women.mira.acceptance = 90;
@@ -982,7 +990,7 @@ test('a promotion knows the woman the work was for', () => {
   working = advanceDay(working);
   const beside = takeShift(working, 'civilian', 'evening', 'shelf-shift');
   assert.equal(beside.error, undefined);
-  assert.match(resolveScene(beside.state).prose, /cardigan slip/);
+  assert.match(resolveScene(beside.state).prose, /Ivory cardigan and high-waisted jeans slip/);
 });
 
 test('an ordinary shift still comes home to her', () => {
@@ -996,7 +1004,7 @@ test('an ordinary shift still comes home to her', () => {
   assert.equal(shy.state.ui.scene.ordinary, 'mira');
   assert.equal(shy.state.career.civilian.rank, 0);
   const shyProse = resolveScene(shy.state).prose;
-  assert.match(shyProse, /cardigan is buttoned/);
+  assert.match(shyProse, /high-waisted jeans is buttoned/);
   state.women.mira.acceptance = 90;
   state.women.mira.trust = 40;
   const proud = takeShift(state, 'civilian', 'afternoon');
@@ -1013,7 +1021,7 @@ test('an ordinary shift still comes home to her', () => {
   assert.equal(both.state.ui.queue[0].womanId, 'mira');
   assert.equal(both.state.ui.queue[1].womanId, 'sable');
   assert.equal(both.state.ui.queue[1].afterAnother, true);
-  assert.match(presentQueue(both.state).prose, /cardigan is buttoned|Don’t shrink a Tuesday/);
+  assert.match(presentQueue(both.state).prose, /high-waisted jeans is buttoned|Don’t shrink a Tuesday/);
   const second = advanceQueue(both.state);
   assert.match(presentQueue(second).prose, /not the first|Say it again/);
   assert.equal(both.state.ui.queue.length, 2);
