@@ -1398,6 +1398,21 @@ test('the evening desk lets you look at the anchor', () => {
   assert.match(stuckProse, /commissioned wrap/);
   const stayed = chooseScene(late.state, 0);
   assert.match(presentQueue(stayed.state).prose, /sign-off/);
+  assert.equal(stayed.state.town.faces.nessa, 1);
+  const left = chooseScene(early.state, 1);
+  assert.equal(left.state.town.faces?.nessa, undefined);
+  const again = openPlace({
+    ...stayed.state,
+    day: 2,
+    daily: {
+      ...stayed.state.daily,
+      places: {},
+      slots: { morning: null, afternoon: null, evening: null },
+    },
+  }, 'signal');
+  assert.match(resolveScene(again.state).prose, /seen you stay for a sign-off/);
+  const second = chooseScene(again.state, 0);
+  assert.match(presentQueue(second.state).prose, /does not search the doorway/);
 });
 
 test('the tram stop can catch a woman who is not yours', () => {

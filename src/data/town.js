@@ -202,7 +202,7 @@ export function tramCompanions(level, stage) {
   return [helen, marisol].filter(Boolean);
 }
 
-export function broadcastView(level, stage) {
+export function broadcastView(level, stage, faces) {
   const fit = stage >= 14
     ? 'Nessa Quill is 34 and immobile in the only way a live desk allows. The structural drape shines over a belly that has become the set. The chair is a platform. Breasts rest on the upper swell. She does not stand for the sign-off. An aide holds the copy where her arms can reach it.'
     : stage >= 10
@@ -217,7 +217,10 @@ export function broadcastView(level, stage) {
     : stage >= 8
       ? 'The old studio door catches her on the way in. One hip is through. The belly is still deciding. A grip looks at the frame, then at her, and does not say the frame is the only problem. The ordinance has not been posted yet.'
       : 'The studio is still the old width. The door, the chair, and the crop are the city’s old measurements. They have not been asked to change.';
-  return `${fit}\n\n${room}\n\n${anchorLine(stage)} ${crowdLine(stage <= 2 ? 1 : stage - 1)}`;
+  const known = faces?.nessa != null
+    ? 'She has seen you stay for a sign-off. The camera does not get an introduction.'
+    : '';
+  return [fit, room, `${anchorLine(stage)} ${crowdLine(stage <= 2 ? 1 : stage - 1)}`, known].filter(Boolean).join('\n\n');
 }
 
 export function anchorLine(stage) {

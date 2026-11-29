@@ -1927,7 +1927,11 @@ function openBroadcast(state) {
   };
   const level = districtLevel(next.tech?.unlocked || []);
   const stage = next.town?.anchor?.stage || 1;
-  const prose = broadcastView(level, stage);
+  const known = next.town?.faces?.nessa != null;
+  const prose = broadcastView(level, stage, next.town?.faces);
+  const stay = known
+    ? 'Nessa Quill does not search the doorway for a stranger. You stay through the sign-off. The desk is the size she is, and the camera has decided to agree.'
+    : 'You stay through the sign-off. She does not look for you. The desk is the size she is, and the camera has decided to agree.';
   return {
     state: {
       ...next,
@@ -1940,7 +1944,7 @@ function openBroadcast(state) {
           title: 'River Signal',
           prose,
           choices: [
-            { label: 'Stay for the sign-off.', effects: {}, reply: 'You stay through the sign-off. She does not look for you. The desk is the size she is, and the camera has decided to agree.' },
+            { label: 'Stay for the sign-off.', effects: { townFace: 'nessa' }, reply: stay },
             { label: 'Leave before the camera finds you.', effects: {}, reply: 'You step out before the red light finds the doorway. The bulletin keeps going without a guest.' },
           ],
         },
