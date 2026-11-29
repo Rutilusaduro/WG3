@@ -1765,7 +1765,8 @@ function arrivalScene(state, womanId) {
   const def = byId[womanId];
   const woman = state.women[womanId];
   const band = bandOf(woman.stage);
-  const prose = `${def.household.arrival[band]}\n\n${def.stages[woman.stage - 1].mobility}`;
+  const name = garmentName(woman);
+  const prose = `${inTheseClothes(def.household.arrival[band], name)}\n\n${inTheseClothes(def.stages[woman.stage - 1].mobility, name)}`;
   const stuck = maybeStuck(state, womanId, 'apartment');
   const scene = { kind: 'household', beat: 'arrival', womanId, prose };
   if (!stuck) return openHouseholdScene(state, scene);
@@ -1816,7 +1817,7 @@ export function householdBeat(state, women = state.women, day = state.day) {
   if (residents.length === 1) {
     if (day % 3 !== 0) return null;
     const def = residents[0];
-    return { type: 'household', beat: 'solo', womanId: def.id, prose: def.household.solo[bandOf(women[def.id].stage)] };
+    return { type: 'household', beat: 'solo', womanId: def.id, prose: inTheseClothes(def.household.solo[bandOf(women[def.id].stage)], garmentName(women[def.id])) };
   }
   const ids = residents.map((def) => def.id);
   const key = pairKey(ids[0], ids[1]);
@@ -1835,18 +1836,37 @@ export function householdBeat(state, women = state.women, day = state.day) {
   return { type: 'household', beat, key, residents: ids, prose: householdProse(beat, key, women, day) };
 }
 
+function dressKnownClothes(text, women) {
+  if (!text || !women) return text || '';
+  let out = String(text);
+  const swap = (id, words) => {
+    const name = garmentName(women[id]);
+    if (!name) return;
+    const token = `\u0000${id}\u0000`;
+    for (const word of words) out = out.replace(new RegExp(`\\b${word}\\b`, 'gi'), token);
+    out = out.replaceAll(token, name);
+  };
+  if (women.mira) swap('mira', ['cardigan']);
+  if (women.june) swap('june', ['greens', 'flannel']);
+  if (women.rosa) swap('rosa', ['apron']);
+  if (women.sable) swap('sable', ['silk']);
+  if (women.liora && !women.rosa) swap('liora', ['coat']);
+  else if (women.rosa && !women.liora) swap('rosa', ['coat']);
+  return out;
+}
+
 function householdProse(beat, key, women, day) {
   if (beat === 'breakfast') return copy.BREAKFAST[day % 4];
   if (beat === 'quiet' || beat === 'solo') return copy.QUIET[day % 3];
   if (beat === 'comment') {
     const [a, b] = key.split('-');
     const speaker = women?.[a];
-    const onHer = speaker ? byId[a].onHer?.[b]?.[bandOf(speaker.stage)] : '';
-    const feeling = speaker ? FEELING[a]?.[reactionTag(speaker, byId[a])] : '';
+    const onHer = speaker ? dressKnownClothes(byId[a].onHer?.[b]?.[bandOf(speaker.stage)], women) : '';
+    const feeling = speaker ? inTheseClothes(FEELING[a]?.[reactionTag(speaker, byId[a])], garmentName(speaker)) : '';
     return [onHer, feeling].filter(Boolean).join(' ');
   }
   const pair = copy.PAIRS[key]?.[beat] || copy.PAIRS[key]?.jealousyMild;
-  return pair?.prose || '';
+  return dressKnownClothes(pair?.prose || '', women);
 }
 
 function householdChoices(state, scene) {
@@ -1888,8 +1908,8 @@ function householdChoices(state, scene) {
     comment: ['Agree.', 'Change the subject.'],
   }[scene.beat] || ['Yes.', 'No.'];
   return [
-    { label: labels[0], effects: { household: scene.beat, which: 'first' }, reply: pair.replies.first },
-    { label: labels[1], effects: { household: scene.beat, which: 'second' }, reply: pair.replies.second },
+    { label: labels[0], effects: { household: scene.beat, which: 'first' }, reply: dressKnownClothes(pair.replies.first, state.women) },
+    { label: labels[1], effects: { household: scene.beat, which: 'second' }, reply: dressKnownClothes(pair.replies.second, state.women) },
   ];
 }
 
