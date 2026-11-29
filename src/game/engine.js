@@ -3635,16 +3635,20 @@ function fillChoice(shape, bit) {
 }
 
 function feelingKey(kind, tag) {
-  if (tag !== 'defiance') return kind;
-  if (kind === 'gentle') return 'defiance';
-  if (kind === 'visit' || kind === 'slow' || kind === 'listen' || kind === 'encourage') return `${kind}Defiance`;
+  if (tag === 'defiance') {
+    if (kind === 'gentle') return 'defiance';
+    if (kind === 'visit' || kind === 'slow' || kind === 'listen' || kind === 'encourage') return `${kind}Defiance`;
+  }
+  if (tag === 'pride' && (kind === 'visit' || kind === 'slow' || kind === 'listen' || kind === 'encourage')) {
+    return `${kind}Pride`;
+  }
   return kind;
 }
 
 function choiceReplyLine(def, about, node, kind, tag) {
   const plain = about && node ? CHOICE_REPLY[def.id]?.[about]?.[node] || '' : '';
   if (!about || !node || kind === 'accept-date') return plain;
-  if (kind === 'visit' && tag !== 'defiance') return plain;
+  if (kind === 'visit' && tag !== 'defiance' && tag !== 'pride') return plain;
   const bit = CHOICE_BIT[def.id]?.[about]?.[node];
   const shapeKey = feelingKey(kind, tag);
   const shape = CHOICE_SHAPE[def.id]?.[shapeKey] || CHOICE_SHAPE[def.id]?.[kind];

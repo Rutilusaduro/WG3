@@ -1918,14 +1918,16 @@ test('the morning after a date names the night', () => {
   assert.match(dependentMorning.women.sable.texts[0].text, /The hungry booth was the part/);
   assert.match(text, /Black dress, gold at the throat|Satin that is losing|Reinforced black/);
   const replied = replyToText({ ...morning, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'sable', 'visit');
-  assert.match(replied.state.women.sable.texts[0].answer, /Last night was the booth/);
-  assert.match(replied.state.women.sable.texts[0].answer, /Come hungry again/);
+  assert.match(replied.state.women.sable.texts[0].answer, /I want the booth seen/);
+  assert.match(replied.state.women.sable.texts[0].answer, /I want the hungry booth seen/);
+  assert.doesNotMatch(replied.state.women.sable.texts[0].answer, /Last night was the booth/);
+  assert.doesNotMatch(replied.state.women.sable.texts[0].answer, /Come hungry again/);
   const fedBooth = replyToText({ ...morning, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'sable', 'encourage');
-  assert.match(fedBooth.state.women.sable.texts[0].answer, /The hungry booth already happened/);
-  assert.doesNotMatch(fedBooth.state.women.sable.texts[0].answer, /Come hungry again/);
+  assert.match(fedBooth.state.women.sable.texts[0].answer, /I want the hungry booth seen with the plate/);
+  assert.doesNotMatch(fedBooth.state.women.sable.texts[0].answer, /already happened/);
   const slowed = replyToText({ ...morning, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'sable', 'slow');
-  assert.match(slowed.state.women.sable.texts[0].answer, /Don’t unmake the hungry booth/);
-  assert.doesNotMatch(slowed.state.women.sable.texts[0].answer, /The hungry booth already happened/);
+  assert.match(slowed.state.women.sable.texts[0].answer, /I still want the hungry booth seen/);
+  assert.doesNotMatch(slowed.state.women.sable.texts[0].answer, /Don’t unmake the hungry booth/);
   const shyMorning = {
     ...morning,
     women: {
@@ -1939,7 +1941,8 @@ test('the morning after a date names the night', () => {
   assert.doesNotMatch(shyReply.state.women.sable.texts[0].answer, /already happened/);
   assert.doesNotMatch(shyReply.state.women.sable.texts[0].answer, /Come hungry again/);
   const truthReply = replyToText({ ...truthMorning, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'sable', 'visit');
-  assert.match(truthReply.state.women.sable.texts[0].answer, /truth can stay in the booth/);
+  assert.match(truthReply.state.women.sable.texts[0].answer, /I want the truth in the booth seen/);
+  assert.doesNotMatch(truthReply.state.women.sable.texts[0].answer, /truth can stay in the booth/);
   assert.doesNotMatch(truthReply.state.women.sable.texts[0].answer, /Come hungry again/);
   const rosa = { ...base.women.rosa, phase: 'dating', acceptance: 40, trust: 20, hunger: 10 };
   const market = openDate({ ...base, women: { ...base.women, rosa } }, 'rosa', 'market');
