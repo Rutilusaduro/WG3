@@ -2300,6 +2300,15 @@ test('the morning after a date names the night', () => {
   assert.match(listReply.state.women.june.texts[0].answer, /Bring food, not a speech/);
   assert.match(listReply.state.women.june.texts[0].answer, /the run is still in me/);
   assert.doesNotMatch(listReply.state.women.june.texts[0].answer, /The run was mine/);
+  const listEat = replyToText({ ...afterList, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'june', 'encourage');
+  assert.match(listEat.state.women.june.texts[0].answer, /The list is not a speech/);
+  assert.match(listEat.state.women.june.texts[0].answer, /Bring the food/);
+  assert.match(listEat.state.women.june.texts[0].answer, /The run is still in me/);
+  assert.doesNotMatch(listEat.state.women.june.texts[0].answer, /The run was mine/);
+  const listSlow = replyToText({ ...afterList, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'june', 'slow');
+  assert.match(listSlow.state.women.june.texts[0].answer, /I’m still hungry, and the list is still in me/);
+  assert.match(listSlow.state.women.june.texts[0].answer, /I’m still hungry, and the run is still in me/);
+  assert.doesNotMatch(listSlow.state.women.june.texts[0].answer, /The run was mine/);
   const turned = chooseScene(hungryRidge.state, 1);
   assert.equal(turned.state.women.june.lastDate.fed, undefined);
   assert.ok(turned.state.women.june.hunger >= 75);
