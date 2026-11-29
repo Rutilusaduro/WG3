@@ -25,6 +25,24 @@ export const SHELF_AFTER = {
   },
 };
 
+export const MORNING_AFTER = {
+  shelf: {
+    friend: 'Last night was the café, not the annex. I’m glad you were the one in the room.',
+    go: 'I keep thinking about the reading I did alone, and then the tray I didn’t. The tray was better.',
+    ask: 'I told him no, and then I spent the night at the café with you. The order still feels right.',
+  },
+  couch: {
+    friend: 'The film was an excuse. You stayed. The annex can stay a smaller room.',
+    go: 'I went to that reading without you. I did not go to sleep without you. That is the morning report.',
+    ask: 'The no is still the no. The blanket was the part I wanted you for.',
+  },
+  'platform-night': {
+    friend: 'You were in the back row when a chair could hold me. Last night you were here. I slept.',
+    go: 'I left a reading hungry once. Last night I didn’t. Stay in the habit.',
+    ask: 'I told him no before the doorway quit. Waking up still agrees with that.',
+  },
+};
+
 export const SHELF_END = {
   b: {
     friend: 'Jam on her thumb, she says it into the counter light. “The annex had a poet. {worn} This has you. I’m keeping the second one.”',

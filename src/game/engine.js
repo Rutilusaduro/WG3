@@ -10,7 +10,7 @@ import { BETWEEN, ORDINARY, SECOND } from '../data/authored/ordinary.js';
 import { DOOR, FITTING } from '../data/authored/fitting.js';
 import { FIT_SEEN, HEARD, ROOM, WORN } from '../data/authored/worn.js';
 import { GESTURE_MAP } from '../data/authored/gestures.js';
-import { HOME_AFTER, HOME_END, RIVAL_AFTER, SHELF_AFTER, SHELF_END } from '../data/authored/rivalAfter.js';
+import { HOME_AFTER, HOME_END, MORNING_AFTER, RIVAL_AFTER, SHELF_AFTER, SHELF_END } from '../data/authored/rivalAfter.js';
 import {
   ADDED_MASS,
   FINAL_POINTS_CAP,
@@ -867,19 +867,38 @@ function sealLetter(state, def, woman, nextDay, text) {
   return withClothes(def, woman, house ? `${text} ${house}` : text);
 }
 
+function readingMorning(def, woman, nextDay) {
+  if (def.id !== 'mira') return '';
+  const last = woman.lastDate;
+  if (!last || last.day + 1 !== nextDay) return '';
+  if (!(woman.flags || []).includes('rival-told')) return '';
+  if ((last.id === 'couch' || last.id === 'platform-night') && (woman.stage || 1) < 12) return '';
+  const kind = ['friend', 'go', 'ask'].find((key) => woman.flags.includes(`rival-${key}`)) || 'ask';
+  return MORNING_AFTER[last.id]?.[kind] || '';
+}
+
+function finishLetter(state, def, woman, nextDay, text, tone, extra = {}) {
+  const aside = readingMorning(def, woman, nextDay);
+  const body = [text, aside].filter(Boolean).join(' ');
+  if (!body) return null;
+  return { text: sealLetter(state, def, woman, nextDay, body), tone, ...extra };
+}
+
 function textForMorning(def, woman, nextDay, crossed, playerName, state) {
   if (!TEXTING.has(woman.phase)) return null;
   const stageNum = crossed.length ? crossed[crossed.length - 1] : woman.stage;
   const band = bandOf(stageNum);
   if (woman.phase === 'pursuing' && !crossed.length && !firstDateDone(def, woman) && nextDay % 4 === 0) {
-    return { text: sealLetter(state, def, woman, nextDay, INVITES[def.id]), tone: 'invite', dateId: firstDateId(def) };
+    return finishLetter(state, def, woman, nextDay, INVITES[def.id], 'invite', { dateId: firstDateId(def) });
   }
   if ((woman.phase === 'dating' || woman.phase === 'partner') && !crossed.length && nextDay % 5 === 0) {
     const date = planDate(def, woman, nextDay, state);
     const text = date && SUGGESTIONS[def.id]?.[date.id];
-    if (text) return { text: sealLetter(state, def, woman, nextDay, text), tone: 'plan', dateId: date.id };
+    if (text) return finishLetter(state, def, woman, nextDay, text, 'plan', { dateId: date.id });
   }
-  if (woman.phase === 'pursuing' && nextDay % 3 !== 0 && !crossed.length) return null;
+  if (woman.phase === 'pursuing' && nextDay % 3 !== 0 && !crossed.length) {
+    return finishLetter(state, def, woman, nextDay, '', 'note');
+  }
   let text = null;
   let tone = 'note';
   if (crossed.length) {
@@ -888,10 +907,10 @@ function textForMorning(def, woman, nextDay, crossed, playerName, state) {
   }
   if (!text) {
     const pool = def.texts[band];
-    if (!pool?.length) return null;
+    if (!pool?.length) return finishLetter(state, def, woman, nextDay, '', 'note');
     text = pool[nextDay % pool.length];
   }
-  return { text: sealLetter(state, def, woman, nextDay, String(text).replaceAll('{you}', playerName || '')), tone };
+  return finishLetter(state, def, woman, nextDay, String(text).replaceAll('{you}', playerName || ''), tone);
 }
 
 export function advanceDay(state) {
@@ -3322,7 +3341,13 @@ function applyChoice(state, view, choice, scene) {
       const woman = next.women[scene.womanId];
       const done = new Set(woman.datesDone || []);
       done.add(scene.dateId);
-      next = { ...next, women: { ...next.women, [scene.womanId]: { ...woman, datesDone: [...done] } } };
+      next = {
+        ...next,
+        women: {
+          ...next.women,
+          [scene.womanId]: { ...woman, datesDone: [...done], lastDate: { id: scene.dateId, day: state.day } },
+        },
+      };
     }
   }
   if (choice.next && scene && (scene.kind === 'date' || scene.kind === 'court')) {
