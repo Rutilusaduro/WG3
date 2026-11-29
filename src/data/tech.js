@@ -18,6 +18,19 @@ export const TECH_NODES = [
   { id: 'third-room', name: 'Third room', branch: 'housing', cost: 320, requires: ['second-room'], blurb: 'A third partner can live here.' },
   { id: 'kitchen-scale', name: 'Kitchen scale', branch: 'housing', cost: 100, requires: ['apartment-widen'], blurb: 'Breakfast can be the large pot.' },
   { id: 'career-overtime', name: 'Overtime chit', branch: 'career', cost: 40, requires: [], requiresRank: { track: 'civilian', rank: 1 }, blurb: 'A second civilian shift can fit in another part of the day.' },
+  { id: 'district-leak', name: 'Cafeteria persistence', branch: 'district', cost: 320, requires: ['persistence-3'], blurb: 'The overnight program leaks into district kitchens. The evening news starts counting portions.' },
+  { id: 'district-seating', name: 'Public seating', branch: 'district', cost: 280, requires: ['cover-ordinance'], blurb: 'Benches, booths, and the tram are cut wider. The town admits the bodies it has.' },
+  { id: 'district-broadcast', name: 'Open broadcast', branch: 'district', cost: 360, requires: ['district-leak'], blurb: 'River Signal stops cropping the anchor. Nessa Quill reads the news at the size she is.' },
+  { id: 'district-field', name: 'Soft field', branch: 'district', cost: 480, requires: ['district-broadcast'], blurb: 'A low Helix field makes weight want to stay. It is not aimed. The district is inside it.' },
+  { id: 'district-ordinance', name: 'Civic ordinance', branch: 'district', cost: 560, requires: ['district-field', 'district-seating'], blurb: 'Doors, turnstiles, and counters are rebuilt. Every adult woman in the background is part of the new measure.' },
+  { id: 'rite-spark', name: 'Hearth spark', branch: 'magic', cost: 40, requires: [], blurb: 'A cup stays hot. She decides whether that becomes a meal.' },
+  { id: 'rite-portion', name: 'Second portion', branch: 'magic', cost: 90, requires: ['rite-spark'], blurb: 'The plate finishes and then refuses to be finished. She can say no.' },
+  { id: 'rite-mend', name: 'Kind seam', branch: 'magic', cost: 80, requires: ['rite-spark'], blurb: 'A straining seam holds one stage longer. A burst is still something you buy.' },
+  { id: 'rite-threshold', name: 'Kind threshold', branch: 'magic', cost: 130, requires: ['rite-mend'], blurb: 'Tonight the apartment door lets her through. Tomorrow it remembers her size.' },
+  { id: 'rite-mirror', name: 'True mirror', branch: 'magic', cost: 150, requires: ['rite-portion'], blurb: 'She sees the size she is. The rite does not feed her.' },
+  { id: 'rite-table', name: 'Table blessing', branch: 'magic', cost: 170, requires: ['rite-portion'], blurb: 'The long table, if you sit it tonight, comes back heavier.' },
+  { id: 'rite-hum', name: 'District hum', branch: 'magic', cost: 240, requires: ['rite-mirror', 'rite-threshold'], blurb: 'The rite leaves the apartment. Bread, the news, and strangers keep the warmth.' },
+  { id: 'rite-plenty', name: 'Ordinance of plenty', branch: 'magic', cost: 360, requires: ['rite-hum', 'district-leak'], blurb: 'Low magic and the civic field agree. Plenty stops being a private habit.' },
 ];
 
 export const TECH_MAP = Object.fromEntries(TECH_NODES.map((node) => [node.id, node]));

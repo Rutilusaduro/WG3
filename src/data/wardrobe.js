@@ -58,6 +58,59 @@ const NAMES = {
   },
 };
 
+const ALTS = {
+  mira: {
+    2: ['Library blouse and a long skirt', 'Cream sweater, buttons to the throat'],
+    4: ['Striped shirt, honest hem', 'Soft skirt and a short jacket'],
+    6: ['Button-front day dress', 'Cafe black, short sleeves'],
+    8: ['Reading cardigan, ties not buttons', 'Charcoal skirt, deep waist'],
+    10: ['House sweater, long and loose', 'Quilted robe for the desk'],
+    12: ['Scholar wrap, heavy knit', 'Second membrane, plain black'],
+    14: ['Split cardigan, no hope of buttons', 'Lap blanket cut as a dress'],
+    16: ['Reading sling and a cover', 'Full cover, ivory, for the platform'],
+  },
+  sable: {
+    2: ['Column dress, no gold', 'Silk shirt, throat open'],
+    4: ['Bias slip, already arguing', 'Black trousers, gold seam'],
+    6: ['Hostess sheath, reinforced', 'Lounge silk, deep neck'],
+    8: ['Gold robe, short tie', 'Velvet set, two sizes honest'],
+    10: ['Receiving caftan', 'Black drape, gold clasps'],
+    12: ['Sheath and sling', 'Stage wrap, open hip'],
+    14: ['Platform gown, structural', 'After-hours black, no zipper'],
+    16: ['Broadcast membrane, gold stays', 'Throne silk, split for the seat'],
+  },
+  june: {
+    2: ['Trail shirt and shorts', 'Wool layer, honest belt'],
+    4: ['Creek flannel', 'Work denim, let out'],
+    6: ['Cabin sweats', 'Rain shell, soft belly'],
+    8: ['Gate sweater', 'Night flannel, no belt'],
+    10: ['Quilted vest, open', 'Rest sweats, wide leg'],
+    12: ['Storm coat, unbuttoned', 'Bed flannel, blanket weight'],
+    14: ['Chair coat', 'Porch quilt, sleeves'],
+    16: ['Rest quilt', 'Cabin cover, no closures'],
+  },
+  liora: {
+    2: ['Blouse, measured', 'Clinic sweater, small'],
+    4: ['Cardigan over the data', 'Trousers she charted'],
+    6: ['Knit shell, lab gray', 'Soft coat, no buttons'],
+    8: ['Cape, shorter than her notes', 'Study sweater, true size'],
+    10: ['Drape for the chair', 'Sensor shirt, open placket'],
+    12: ['Lab membrane, matte', 'Robe for the overnight'],
+    14: ['Open coat, structural', 'Chair cover, clinical gray'],
+    16: ['Full sensor cover', 'Study membrane, unashamed'],
+  },
+  rosa: {
+    2: ['Market dress', 'Whites, still crisp'],
+    4: ['Let-out blacks, no apron', 'Tomato-red shirt'],
+    6: ['Stretch dress, flour-proof', 'Apron over a soft tee'],
+    8: ['Terracotta skirt, the high waist gone', 'Kitchen sweater'],
+    10: ['Panel dress, ties', 'Cook wrap, short'],
+    12: ['Low wrap, stove height', 'Festival blouse, huge'],
+    14: ['Seat drape, terracotta', 'Night kitchen robe'],
+    16: ['Throne cover, red', 'Feast wrap, open front'],
+  },
+};
+
 const SUPPORT = {
   mira: "Mira's reading sling",
   sable: "Sable's gold weave",
@@ -84,9 +137,25 @@ for (const womanId of IDS) {
       price: PRICE[size],
       shop: SHOP[size],
       public: true,
+      cut: 'primary',
       strain: text.strain,
       burst: text.burst,
     });
+    for (const [index, name] of (ALTS[womanId]?.[size] || []).entries()) {
+      const letter = index === 0 ? 'b' : 'c';
+      GARMENTS.push({
+        id: `${id}${letter}`,
+        womanId,
+        name,
+        fitsThrough: size,
+        price: PRICE[size] + (index + 1) * 6,
+        shop: SHOP[size],
+        public: true,
+        cut: 'alt',
+        strain: `${name} pulls, and the pull is the news of this size. The seam is choosing a side.`,
+        burst: `${name} opens. The size you bought is the size that failed. Nothing about her changes to save it.`,
+      });
+    }
   }
   const supportId = `${womanId}-support`;
   const supportText = textFor(supportId);

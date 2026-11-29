@@ -1,0 +1,195 @@
+import { stageName } from './meta.js';
+
+export const ANCHOR = { name: 'Nessa Quill', age: 34 };
+
+const FLOORS = [1, 3, 5, 8, 11, 14];
+const CAPS = [1, 6, 9, 12, 15, 16];
+
+export function defaultTown() {
+  return { anchor: { ...ANCHOR, stage: 1 }, crowd: 1 };
+}
+
+export function districtLevel(unlocked = []) {
+  const has = (id) => unlocked.includes(id);
+  let level = 0;
+  if (has('district-leak') || has('rite-hum')) level = 1;
+  if (has('district-seating')) level = Math.max(level, 2);
+  if (has('district-broadcast') || has('rite-hum')) level = Math.max(level, 3);
+  if (has('district-field')) level = Math.max(level, 4);
+  if (has('district-ordinance') || has('rite-plenty')) level = 5;
+  return level;
+}
+
+export function townFloor(level) {
+  return FLOORS[level] || 1;
+}
+
+export function townCap(level) {
+  return CAPS[level] || 1;
+}
+
+export function stepTown(town, level, day, { tick = true } = {}) {
+  const base = town?.anchor ? town : defaultTown();
+  let stage = Math.max(1, Number(base.anchor.stage) || 1);
+  const floor = townFloor(level);
+  const cap = townCap(level);
+  if (stage < floor) stage = floor;
+  if (tick && level > 0 && day % Math.max(2, 6 - level) === 0 && stage < cap) stage += 1;
+  if (stage > 16) stage = 16;
+  const crowd = Math.max(1, stage <= 2 ? 1 : stage - 1);
+  return { anchor: { ...ANCHOR, stage }, crowd };
+}
+
+const HEADLINES = [
+  [
+    'River Signal leads with the tram and a jacket that still buttons.',
+    'The evening desk is a slim suit and a city that still fits its chairs.',
+    'Nessa Quill reads a bake sale and a delay. The suit closes.',
+  ],
+  [
+    'River Signal: cafeteria portions are up again, and nobody is calling it a holiday.',
+    'A tailor on the tram says the week’s alterations are all letting out.',
+    'The evening brief mentions rising weight among adult women and then moves on, too quickly.',
+  ],
+  [
+    'Benches at the tram stop were replaced overnight. The new ones do not pretend.',
+    'Second Shelf lost three chairs and gained two that can be sat in.',
+    'River Signal mentions wider seating in the same breath as the obesity figures.',
+  ],
+  [
+    'Nessa Quill reads the figures without a crop. The jacket does not close.',
+    'Shops are posting new door widths. The story is no longer a trend piece.',
+    'River Signal: adult women in the district are gaining faster than the chairs.',
+  ],
+  [
+    'Helix calls it a persistence field. The radius is the district, which they do not say on air.',
+    'The women on the tram take the whole shelter. River Signal films them without apologizing.',
+    'Nessa Quill’s desk was rebuilt. She reads the field report from inside it.',
+  ],
+  [
+    'The civic ordinance is posted on the doors: width, not willpower.',
+    'Every adult woman in the background of the broadcast is vast. The city rebuilt itself around that.',
+    'Turnstiles, booths, and the news desk are the same measurement now. Nessa Quill says the number and stays.',
+  ],
+];
+
+export function crowdLine(stage) {
+  if (stage <= 2) return 'The women on the tram still fit the morning the city printed.';
+  if (stage <= 5) return 'Coats on the tram are buttoned late. The bakery line takes more room than it used to.';
+  if (stage <= 8) return 'The women waiting for the tram fill the shelter. A chair at Second Shelf is a negotiation.';
+  if (stage <= 12) return 'The district’s women are fat in public. Doors and booths have started to admit it.';
+  return 'Every adult woman on the street is vast. The ordinance is no longer a rumor. The street was rebuilt around them.';
+}
+
+export function anchorLine(stage) {
+  const name = ANCHOR.name;
+  const label = stageName(stage).toLowerCase();
+  if (stage <= 2) return `${name}, ${ANCHOR.age}, reads the evening news in a suit that still closes.`;
+  if (stage <= 5) return `${name} is ${label} on the evening desk. The jacket argues, and she keeps reading.`;
+  if (stage <= 8) return `${name} is ${label}. River Signal stopped cropping her. The suit will not close.`;
+  if (stage <= 12) return `${name} is ${label} at a desk that was rebuilt twice. She reads the figures as weather.`;
+  return `${name} is ${label}. The broadcast is her, the chair, and a city that finally measured itself.`;
+}
+
+export function tickerFor(level, day, town) {
+  const lines = HEADLINES[level] || HEADLINES[0];
+  const headline = lines[(Math.max(1, day) - 1) % lines.length];
+  const stage = town?.anchor?.stage || townFloor(level);
+  return `${headline} ${anchorLine(stage)} ${crowdLine(town?.crowd || 1)}`;
+}
+
+export const ACCOMMODATIONS = [
+  { level: 1, id: 'portions', text: 'Cafeterias post the new portions. The cards do not apologize.' },
+  { level: 2, id: 'seating', text: 'Tram benches and café chairs are cut for the bodies that are actually here.' },
+  { level: 3, id: 'desk', text: 'The River Signal desk is wider. The camera pulled back and stayed there.' },
+  { level: 4, id: 'field', text: 'Shop windows carry a small notice: the field is on. Weight is staying.' },
+  { level: 5, id: 'ordinance', text: 'Door widths are law. Turnstiles, booths, and counters match the ordinance.' },
+];
+
+export function accommodationsFor(level) {
+  return ACCOMMODATIONS.filter((row) => row.level <= level);
+}
+
+export const TOWN_EVENTS = {
+  'district-leak': {
+    title: 'The portions',
+    prose:
+      'The cafeteria card at the tram changes between one train and the next. The new number is larger, and the woman ahead of you, thirty and tired from a shift, takes it without performing surprise. River Signal runs the figure under Nessa Quill’s face. She is still slim. The jacket still closes. She says “adult women” like a category that has not reached the desk yet. It will.',
+  },
+  'district-seating': {
+    title: 'The new benches',
+    prose:
+      'The tram stop’s old benches are gone. The new ones are honest. Two women who were strangers this morning sit without negotiating a hip, and both of them are softer than the poster behind them. A carpenter chalks a door at Second Shelf and mutters that the frame was a lie. Nessa Quill films the chalk, not the smile.',
+  },
+  'district-broadcast': {
+    title: 'No crop',
+    prose:
+      'Nessa Quill turns, and the jacket does not come with her. A button has already given up at the desk. She looks at it, looks at the camera, and reads the obesity brief without sucking in. The control room does not cut. For the first time the evening news is a fat woman telling the district what it has been pretending not to measure.',
+  },
+  'district-field': {
+    title: 'The field',
+    prose:
+      'Helix calls it a persistence field and prints a radius that is, if you know the map, the whole river district. Nobody aims it. The baker’s scale and the anchor’s tailor agree by the end of the week. Women who never enrolled still keep what they eat. Nessa Quill says the word field once, then says the number, then lets the desk show.',
+  },
+  'district-ordinance': {
+    title: 'The widths',
+    prose:
+      'The ordinance is a width, posted on doors. Turnstiles are rebuilt. Booths lose their arms. The news desk is a platform with a chair that was commissioned, not inherited. Every adult woman in the street shot is fat, and the shot is no longer a warning. Nessa Quill is vast in the frame she used to be cropped out of. She reads the last figure and stays where she is.',
+  },
+  'rite-hum': {
+    title: 'A sweetness',
+    prose:
+      'The district smells like bread at the wrong hour. River Signal calls it weather. Nessa Quill’s jacket misses a button on the sign-off, and she laughs once, surprised, then finishes the sentence. Bakeries sell out of the size they used to throw away. The hum is not a spell with a target. It is a room the whole town is standing in.',
+  },
+  'rite-plenty': {
+    title: 'Plenty',
+    prose:
+      'The rite does not pick a woman. It picks the district. Plates are stubborn. Doors are ashamed of their old width. Nessa Quill reads the evening from a body the suit cannot argue with, and behind her the tram shelter is full of women the city finally has furniture for. Plenty is not a secret. It is the new ordinary.',
+  },
+};
+
+export const RITES = [
+  { id: 'rite-spark', name: 'Hearth spark', branch: 'magic', cost: 40, requires: [], scope: 'person', blurb: 'A cup stays hot. She decides whether that is allowed to become a meal.' },
+  { id: 'rite-portion', name: 'Second portion', branch: 'magic', cost: 90, requires: ['rite-spark'], scope: 'person', blurb: 'The plate finishes and then refuses to be finished. She can say no.' },
+  { id: 'rite-mend', name: 'Kind seam', branch: 'magic', cost: 80, requires: ['rite-spark'], scope: 'person', blurb: 'A straining seam holds one stage longer. A burst is still a purchase.' },
+  { id: 'rite-threshold', name: 'Kind threshold', branch: 'magic', cost: 130, requires: ['rite-mend'], scope: 'person', blurb: 'Tonight the apartment door lets her through. Tomorrow it remembers her size.' },
+  { id: 'rite-mirror', name: 'True mirror', branch: 'magic', cost: 150, requires: ['rite-portion'], scope: 'person', blurb: 'She sees the size she is, not the size she is arguing for. No one is fed.' },
+  { id: 'rite-table', name: 'Table blessing', branch: 'magic', cost: 170, requires: ['rite-portion'], scope: 'table', blurb: 'The long table, if you sit it tonight, comes back heavier.' },
+  { id: 'rite-hum', name: 'District hum', branch: 'magic', cost: 240, requires: ['rite-mirror', 'rite-threshold'], scope: 'town', blurb: 'The rite leaves the apartment. Bread, news, and strangers keep the warmth.' },
+  { id: 'rite-plenty', name: 'Ordinance of plenty', branch: 'magic', cost: 360, requires: ['rite-hum', 'district-leak'], scope: 'town', blurb: 'Low magic and the civic field agree. The district stops treating plenty as a private habit.' },
+];
+
+export const RITE_MAP = Object.fromEntries(RITES.map((rite) => [rite.id, rite]));
+
+export const RITE_LINES = {
+  'rite-spark': {
+    default: '{name} lets the cup stay hot and drinks it. The evening is a little heavier, and she noticed.',
+    pride: '{name} holds the cup up so you can see the steam and her. “Again. I like a trick that feeds me.”',
+    defiance: '{name} covers the cup. “Ask. A charm is not a yes.”',
+    embarrassed: '{name} drinks with her eyes down. “It stayed hot. Don’t narrate the trick.”',
+  },
+  'rite-portion': {
+    default: 'The plate is done and then it is not. {name} looks at you, then takes the second serving like a decision.',
+    pride: '{name} laughs and pulls the plate back. “Good. I was going to ask. You saved me the sentence.”',
+    defiance: '{name} puts her hand on the plate. “No. Ask in words. I don’t eat a spell.”',
+    embarrassed: '{name} eats the second serving and will not look at the empty that came back. “Don’t count it.”',
+  },
+  'rite-mend': {
+    default: 'You put a palm on the seam. {name} feels it hold. “One more day,” she says. “Then you buy the next size.”',
+    pride: '{name} watches the seam settle and smiles. “Useful. Don’t pretend it made me smaller.”',
+    defiance: '{name} steps back from your hand. “I didn’t ask you to mend me. The cloth can wait.”',
+    embarrassed: '{name} lets you, then covers the place. “It held. Don’t make it a story.”',
+  },
+  'rite-threshold': {
+    default: 'The apartment door forgets to catch {name} tonight. She feels the lack of a scrape and does not thank the frame.',
+    pride: '{name} walks through and turns, pleased. “Again tomorrow if it forgets. I won’t diet for a door.”',
+    defiance: '{name} stops in the doorway on purpose. “I can take a door. Don’t charm my way through it.”',
+    embarrassed: '{name} slips through and exhales. “Don’t clap. It was a door.”',
+  },
+  'rite-mirror': {
+    default: '{name} sees the size she is. The mirror does not argue, and neither do you. Nobody is fed.',
+    pride: '{name} meets her own eyes and stays. “There. That’s the record. Don’t soften it.”',
+    defiance: '{name} looks, then looks at you. “I already knew. A mirror is not a management plan.”',
+    embarrassed: '{name} lasts three seconds and then laughs once, shaky. “Okay. I saw it. Don’t narrate the seeing.”',
+  },
+};

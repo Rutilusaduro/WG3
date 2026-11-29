@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { STAGE_NAMES, stageName } from '../data/meta.js';
 import { garmentFit } from './wardrobe.js';
 import { TECH_MAP } from '../data/tech.js';
+import { garmentsFor } from '../data/wardrobe.js';
 import { validateContent } from '../data/validate.js';
 import { WOMEN } from '../data/index.js';
 import {
@@ -12,10 +13,12 @@ import {
   askOut,
   buyItem,
   buyTech,
+  castRite,
   buyGarment,
   canAskMoveIn,
   chooseScene,
   computeGain,
+  districtView,
   equipGarment,
   gainWeight,
   householdBeat,
@@ -1278,4 +1281,88 @@ test('feeding the table touches everyone', () => {
   WOMEN.forEach((def, index) => {
     assert.equal(next.women[def.id].totalGained, before[index] + 10);
   });
+});
+
+test('each size has three cuts and the day starts in the first', () => {
+  const cuts = garmentsFor('mira', { stageScale: 16 }).filter((garment) => garment.fitsThrough === 6 && garment.slot !== 'support');
+  assert.equal(cuts.length, 3);
+  assert.ok(cuts.some((garment) => garment.name === 'Knit dress' && garment.cut === 'primary'));
+  assert.ok(cuts.some((garment) => garment.name === 'Button-front day dress'));
+  assert.ok(cuts.some((garment) => garment.name === 'Cafe black, short sleeves'));
+  const state = newGame('Alex');
+  const owned = state.women.mira.wardrobe.owned.map((row) => row.id);
+  assert.deepEqual(owned, ['mira-2']);
+  assert.equal(state.women.mira.wardrobe.wearing, 'mira-2');
+  state.money = 80;
+  state.women.mira.phase = 'dating';
+  const bought = buyGarment(state, 'mira', 'mira-6b', { silent: true });
+  assert.equal(bought.error, undefined);
+  assert.equal(bought.state.women.mira.wardrobe.wearing, 'mira-2');
+  assert.ok(bought.state.women.mira.wardrobe.owned.some((row) => row.id === 'mira-6b'));
+});
+
+test('the civic tree fattens the anchor and the street', () => {
+  let state = newGame('Alex');
+  state.money = 5000;
+  state.career = { civilian: { rank: 3, shifts: 0 }, helix: { rank: 3, shifts: 0 }, lastGrantDay: 0 };
+  state.tech.unlocked = ['badge', 'persistence-1', 'persistence-2', 'persistence-3', 'cover-rumor', 'cover-press', 'cover-ordinance'];
+  assert.equal(buyTech(state, 'district-broadcast').error, 'Missing a prerequisite.');
+  const leak = buyTech(state, 'district-leak');
+  assert.equal(leak.error, undefined);
+  assert.equal(leak.state.ui.scene.kind, 'town');
+  assert.match(leak.state.ui.scene.prose, /Nessa Quill/);
+  assert.ok(leak.state.town.anchor.stage >= 3);
+  assert.match(districtView(leak.state).ticker, /portions|alterations|adult women/i);
+  const seated = buyTech({ ...leak.state, ui: { ...leak.state.ui, mode: 'home', scene: null } }, 'district-seating');
+  const aired = buyTech(seated.state, 'district-broadcast');
+  const field = buyTech(aired.state, 'district-field');
+  const law = buyTech(field.state, 'district-ordinance');
+  assert.equal(law.error, undefined);
+  assert.equal(districtView(law.state).level, 5);
+  assert.ok(districtView(law.state).accommodations.some((row) => row.id === 'ordinance'));
+  let later = { ...law.state, ui: { ...law.state.ui, mode: 'home', scene: null } };
+  for (let i = 0; i < 24; i += 1) later = advanceDay(later);
+  assert.ok(later.town.anchor.stage >= 14);
+  assert.ok(later.town.crowd >= 13);
+  assert.match(districtView(later).ticker, /Every adult woman/);
+});
+
+test('a rite can be refused, and a burst is not a charm', () => {
+  let state = newGame('Alex');
+  state.money = 500;
+  state.women.mira.phase = 'dating';
+  state.women.mira.acceptance = 50;
+  state.women.mira.trust = 10;
+  state.women.mira.hunger = 10;
+  const learned = buyTech(state, 'rite-spark');
+  assert.equal(learned.error, undefined);
+  const refused = castRite(learned.state, 'rite-spark', 'mira');
+  assert.equal(refused.error, undefined);
+  assert.equal(refused.state.women.mira.totalGained, state.women.mira.totalGained);
+  assert.match(refused.state.ui.scene.prose, /charm is not a yes/i);
+  assert.equal(castRite(refused.state, 'rite-spark', 'mira').error, 'The day’s charm is already spent.');
+  const proudState = {
+    ...state,
+    tech: { ...state.tech, unlocked: ['rite-spark', 'rite-portion'] },
+    women: {
+      ...state.women,
+      mira: { ...state.women.mira, phase: 'dating', acceptance: 80, trust: 40, hunger: 10 },
+    },
+  };
+  const before = proudState.women.mira.totalGained;
+  const fed = castRite(proudState, 'rite-portion', 'mira');
+  assert.equal(fed.state.women.mira.totalGained, before + 8);
+  assert.match(fed.state.ui.scene.prose, /Knit dress|Ivory cardigan|what she|nothing you bought|high-waisted/);
+  const bursting = {
+    ...proudState,
+    tech: { ...proudState.tech, unlocked: ['rite-spark', 'rite-mend'] },
+    women: {
+      ...proudState.women,
+      mira: { ...proudState.women.mira, stage: 8 },
+    },
+  };
+  assert.equal(castRite(bursting, 'rite-mend', 'mira').error, 'A burst seam is a purchase, not a charm.');
+  const held = castRite({ ...bursting, women: { ...bursting.women, mira: { ...bursting.women.mira, stage: 3, acceptance: 80, trust: 40 } } }, 'rite-mend', 'mira');
+  assert.equal(held.error, undefined);
+  assert.equal(held.state.women.mira.wardrobe.owned.find((row) => row.id === 'mira-2').strainBonus, 1);
 });

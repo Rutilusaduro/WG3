@@ -1,12 +1,13 @@
 import { WOMEN } from '../data/index.js';
 import { PHASE_LABEL } from '../game/constants.js';
-import { computeGain, nightLine } from '../game/engine.js';
+import { computeGain, districtView, nightLine } from '../game/engine.js';
 import { tableLock } from '../data/table.js';
 import { Portrait } from './Portrait.jsx';
 import { MassLine, StageTrack } from './Bars.jsx';
 
 export function Home({ state, onGo, onWork, onTable, onNewGame, onImport, onExport }) {
   const lock = tableLock(state);
+  const district = districtView(state);
   return (
     <main className="home">
       <section className="lede-block">
@@ -41,6 +42,15 @@ export function Home({ state, onGo, onWork, onTable, onNewGame, onImport, onExpo
         </div>
         {lock && <p className="reason">{lock}</p>}
       </section>
+      {district.level > 0 && (
+        <article className="paper slim" data-testid="district">
+          <p className="kicker">The district</p>
+          <h3>Nessa Quill, 34 · {district.town.anchor.stage} of 16</h3>
+          {district.accommodations.map((row) => (
+            <p key={row.id}>{row.text}</p>
+          ))}
+        </article>
+      )}
       <div className="roster">
         {WOMEN.filter((def) => state.women[def.id].phase !== 'unknown').map((def) => {
           const woman = state.women[def.id];

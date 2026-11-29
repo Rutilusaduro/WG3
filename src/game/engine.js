@@ -45,6 +45,16 @@ import {
 } from './constants.js';
 import { checkWardrobe, emptyWardrobe, garmentFit, grantFittedOutfit, isStuckIn, recommendSize, wornRecord } from './wardrobe.js';
 import { garmentName, inTheseClothes } from './clothesText.js';
+import {
+  accommodationsFor,
+  defaultTown,
+  districtLevel,
+  RITE_LINES,
+  RITE_MAP,
+  stepTown,
+  tickerFor,
+  TOWN_EVENTS,
+} from '../data/town.js';
 import { GARMENT_MAP, ensureCustom } from '../data/wardrobe.js';
 
 export { tableLock, tableGuests };
@@ -67,6 +77,9 @@ function emptyDaily() {
     worked: { civilian: false, helix: false },
     looks: {},
     woo: {},
+    rite: null,
+    threshold: null,
+    blessTable: false,
   };
 }
 
@@ -293,6 +306,7 @@ export function newGame(playerName) {
     career: defaultCareer(0),
     tech: defaultTech(0, true),
     bonds: defaultBonds(),
+    town: defaultTown(),
     women,
     daily: emptyDaily(),
     ui: emptyUi('intro'),
@@ -379,6 +393,7 @@ export function normalize(raw) {
       custom: raw.tech?.custom || null,
     },
     bonds: { ...defaultBonds(), ...(raw.bonds || {}) },
+    town: stepTown(raw.town, districtLevel(Array.isArray(raw.tech?.unlocked) ? raw.tech.unlocked : []), day, { tick: false }),
     women,
     daily,
     ui: {
@@ -956,8 +971,20 @@ export function advanceDay(state) {
   };
   const packed = queueCrossings(queued, crossings);
   queued = packed.state;
+  const towned = withTown({ ...state, women }, nextDay, true);
+  const level = districtLevel(state.tech?.unlocked || []);
   const queue = [
-    { type: 'morning', report: { day: nextDay, income, money: state.money, lines: reportLines, weather: isStorm(nextDay) && women.june.phase !== 'unknown' ? copy.JUNE_WEATHER : '' } },
+    {
+      type: 'morning',
+      report: {
+        day: nextDay,
+        income,
+        money: state.money,
+        lines: reportLines,
+        weather: isStorm(nextDay) && women.june.phase !== 'unknown' ? copy.JUNE_WEATHER : '',
+        town: tickerFor(level, nextDay, towned.town),
+      },
+    },
     ...packed.items,
   ];
   const mira = queued.women.mira;
@@ -968,12 +995,14 @@ export function advanceDay(state) {
     };
     queue.push({ type: 'court', beat: 'rival', womanId: 'mira' });
   }
-  const beat = householdBeat(state, queued.women, nextDay);
+  const beat = householdBeat({ ...state, town: towned.town }, queued.women, nextDay);
   if (beat) {
     queue.push(beat);
     const recent = [...(queued.home?.recent || []), beat.beat].slice(-4);
     queued = { ...queued, home: { ...(queued.home || defaultHome()), recent, lastBeat: beat.beat } };
   }
+  if (level >= 2 && nextDay % 6 === 0) queue.push({ type: 'town', eventId: 'morning' });
+  queued = { ...queued, town: towned.town };
   const roll = mulberry32((state.seed + nextDay * 997) >>> 0)();
   const eligible = WOMEN.filter((def) => CLOSE.has(queued.women[def.id].phase));
   if (!crossings.length && eligible.length && roll < 0.42) {
@@ -1183,8 +1212,8 @@ export function techPrice(state, node) {
   let cost = node.cost || 0;
   const helix = state.career?.helix?.rank || 0;
   const civilian = state.career?.civilian?.rank || 0;
-  if (helix >= 2 && ['metabolism', 'observation', 'career', 'wardrobe'].includes(node.branch)) cost = Math.round(cost * 0.8);
-  if (civilian >= 3 && ['housing', 'cover'].includes(node.branch)) cost = Math.round(cost * 0.85);
+  if (helix >= 2 && ['metabolism', 'observation', 'career', 'wardrobe', 'district'].includes(node.branch)) cost = Math.round(cost * 0.8);
+  if (civilian >= 3 && ['housing', 'cover', 'district'].includes(node.branch)) cost = Math.round(cost * 0.85);
   return cost;
 }
 
@@ -1211,7 +1240,103 @@ export function buyTech(state, nodeId) {
     };
   }
   if (nodeId === 'apartment-widen') next = { ...next, home: { ...(next.home || {}), wideDoors: true } };
+  next = withTown(next, next.day, false);
+  const event = TOWN_EVENTS[nodeId];
+  if (event) {
+    next = {
+      ...next,
+      ui: {
+        ...next.ui,
+        mode: 'scene',
+        womanId: null,
+        scene: { kind: 'town', title: event.title, prose: event.prose },
+      },
+    };
+  }
   return { state: withDerived(next) };
+}
+
+function withTown(state, day = state.day, tick = false) {
+  const level = districtLevel(state.tech?.unlocked || []);
+  return { ...state, town: stepTown(state.town, level, day, { tick }) };
+}
+
+export function districtView(state) {
+  const level = districtLevel(state.tech?.unlocked || []);
+  const town = state.town?.anchor ? state.town : defaultTown();
+  return {
+    level,
+    town,
+    ticker: tickerFor(level, state.day, town),
+    accommodations: accommodationsFor(level),
+  };
+}
+
+export function castRite(state, riteId, womanId = null) {
+  const rite = RITE_MAP[riteId];
+  if (!rite) return { state, error: 'That rite is not in the book.' };
+  if (!hasTech(state, riteId)) return { state, error: 'You have not learned that rite.' };
+  if (state.daily?.rite) return { state, error: 'The day’s charm is already spent.' };
+  const marked = { ...state, daily: { ...state.daily, rite: riteId } };
+  if (rite.scope === 'table') {
+    const next = { ...marked, daily: { ...marked.daily, blessTable: true } };
+    return openNotice(next, 'Table blessing', 'The long table will come back heavier tonight, if you sit it. The charm does not resize anyone. It only refuses to let the plates finish.');
+  }
+  if (rite.scope === 'town') {
+    let next = withTown(marked, marked.day, false);
+    const bump = riteId === 'rite-plenty' ? 2 : 1;
+    const stage = Math.min(16, (next.town.anchor.stage || 1) + bump);
+    next = {
+      ...next,
+      town: { anchor: { ...next.town.anchor, stage }, crowd: Math.max(1, stage - 1) },
+      journal: [`${next.town.anchor.name} is ${stageName(stage)} on the evening desk.`, ...(next.journal || [])].slice(0, 40),
+    };
+    const event = TOWN_EVENTS[riteId];
+    return openNotice(next, event?.title || 'The district', event?.prose || 'The rite leaves the room.');
+  }
+  const def = byId[womanId];
+  const woman = state.women[womanId];
+  if (!def || !woman || !CLOSE.has(woman.phase)) return { state, error: 'She has not agreed to be that close.' };
+  const tag = reactionTag(woman, def);
+  const lines = RITE_LINES[riteId] || {};
+  const line = (lines[tag] || lines.default || '').replaceAll('{name}', def.name);
+  if ((riteId === 'rite-spark' || riteId === 'rite-portion' || riteId === 'rite-mend' || riteId === 'rite-threshold') && tag === 'defiance') {
+    const trusted = applyEffects(marked, womanId, { trust: 1 });
+    return openNotice(trusted.state, rite.name, line || `${def.name} refuses the charm.`);
+  }
+  if (riteId === 'rite-mend') {
+    const worn = wornRecord(woman);
+    if (!worn || worn.ruined || garmentFit(worn, woman.stage) === 'bursts') {
+      return { state, error: 'A burst seam is a purchase, not a charm.' };
+    }
+    const owned = (woman.wardrobe.owned || []).map((row) => (row.id === worn.id ? { ...row, strainBonus: (row.strainBonus || 0) + 1 } : row));
+    const mended = {
+      ...marked,
+      women: { ...marked.women, [womanId]: { ...woman, wardrobe: { ...woman.wardrobe, owned } } },
+    };
+    return openNotice(mended, rite.name, line);
+  }
+  const effects = riteId === 'rite-portion'
+    ? { weight: 8, hunger: -16, affection: 1, acceptance: 1 }
+    : riteId === 'rite-spark'
+      ? { weight: 3, hunger: -6, affection: 1 }
+      : riteId === 'rite-mirror'
+        ? { acceptance: tag === 'pride' ? 3 : 1, trust: 1 }
+        : { trust: 1 };
+  let next = marked;
+  if (riteId === 'rite-threshold') next = { ...next, daily: { ...next.daily, threshold: womanId } };
+  const applied = applyEffects(next, womanId, effects);
+  if (applied.state.ui?.mode === 'queue') return { state: applied.state };
+  return openNotice(applied.state, rite.name, `${line} She is in ${garmentName(woman) || 'nothing you bought'}.`);
+}
+
+function openNotice(state, title, prose) {
+  return {
+    state: {
+      ...state,
+      ui: { ...state.ui, mode: 'scene', womanId: null, scene: { kind: 'rite', title, prose } },
+    },
+  };
 }
 
 export function commissionGarment(state, womanId) {
@@ -1592,6 +1717,7 @@ export function maybeStuck(state, womanId, placeId) {
     if (site.womanId && site.womanId !== womanId) continue;
     if (hasTech(state, 'cover-ordinance') && ORDINANCE_DROPS.has(site.id)) continue;
     if (state.home?.wideDoors && site.id === 'apartment-door') continue;
+    if (state.daily?.threshold === womanId && site.id === 'apartment-door') continue;
     const min = site.minStage[scale] ?? site.minStage[12];
     if (woman.stage < min) continue;
     const seen = woman.stuckSeen?.[site.id];
@@ -2529,7 +2655,17 @@ export function resolveScene(state) {
       })
       .filter(Boolean);
     if (seats.length) prose = `${prose}\n\n${seats.join('\n\n')}`;
-    return { title: TABLE.title, prose, choices: TABLE.choices, end: false, womanId: null, kind: 'table' };
+    const choices = state.daily?.blessTable
+      ? TABLE.choices.map((choice) => {
+          const guests = choice.effects?.guests;
+          if (!guests || !guests.weight) return choice;
+          return { ...choice, effects: { ...choice.effects, guests: { ...guests, weight: guests.weight + 6 } } };
+        })
+      : TABLE.choices;
+    return { title: TABLE.title, prose, choices, end: false, womanId: null, kind: 'table' };
+  }
+  if (scene.kind === 'town' || scene.kind === 'rite') {
+    return { title: scene.title || 'The district', prose: scene.prose || '', choices: [], end: true, womanId: null, kind: scene.kind };
   }
   if (scene.kind === 'court') return courtView(state, scene);
   if (scene.kind === 'gesture') {
@@ -2992,6 +3128,16 @@ export function presentQueue(state) {
   const head = state.ui.queue?.[0];
   if (!head) return null;
   if (head.type === 'morning') return { type: 'morning', report: head.report };
+  if (head.type === 'town') {
+    const view = districtView(state);
+    return {
+      type: 'town',
+      kicker: 'River Signal',
+      title: 'The district kept the night',
+      prose: `${view.ticker} ${view.accommodations.map((row) => row.text).join(' ')}`,
+      choices: [],
+    };
+  }
   if (head.type === 'result') return { type: 'result', title: head.title, prose: head.prose, womanId: head.womanId, choices: [] };
   if (head.type === 'household') {
     return resolveScene({ ...state, ui: { ...state.ui, scene: { kind: 'household', ...head } } });

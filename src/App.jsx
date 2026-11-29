@@ -6,6 +6,7 @@ import { Household } from './components/Household.jsx';
 import { Inventory } from './components/Inventory.jsx';
 import { Phone } from './components/Phone.jsx';
 import { Queue } from './components/Queue.jsx';
+import { Rites } from './components/Rites.jsx';
 import { Scene } from './components/Scene.jsx';
 import { Status } from './components/Status.jsx';
 import { Map } from './components/Map.jsx';
@@ -48,6 +49,7 @@ import {
   resolveQueueChoice,
   returnScene,
   buyTech,
+  castRite,
   openDeepPersistence,
   takeGrant,
   takeShift,
@@ -207,6 +209,13 @@ export default function App() {
           state={state}
           onContinue={() => commit(advanceQueue(state))}
           onChoose={(index) => commit(resolveQueueChoice(state, index))}
+        />
+      )}
+      {mode === 'rites' && (
+        <Rites
+          state={state}
+          onBack={() => commit(go(state, 'home'))}
+          onCast={(riteId, womanId) => commit(castRite(state, riteId, womanId))}
         />
       )}
       {mode === 'clinic' && (

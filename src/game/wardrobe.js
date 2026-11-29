@@ -30,7 +30,10 @@ export function wornRecord(woman) {
 }
 
 export function grantFittedOutfit(womanId, stage, stageScale = 12) {
-  const rows = garmentsFor(womanId, { stageScale, support: false }).slice().sort((a, b) => a.fitsThrough - b.fitsThrough);
+  const rows = garmentsFor(womanId, { stageScale, support: false })
+    .filter((row) => row.cut !== 'alt')
+    .slice()
+    .sort((a, b) => a.fitsThrough - b.fitsThrough);
   const fit = rows.find((row) => row.fitsThrough >= stage) || rows[rows.length - 1];
   const owned = [];
   for (const row of rows) {
@@ -50,7 +53,7 @@ export function grantFittedOutfit(womanId, stage, stageScale = 12) {
 
 export function recommendSize(womanId, stage, stageScale = 12) {
   const rows = garmentsFor(womanId, { stageScale, support: false })
-    .filter((row) => row.shop)
+    .filter((row) => row.shop && row.cut !== 'alt')
     .sort((a, b) => a.fitsThrough - b.fitsThrough);
   return rows.find((row) => row.fitsThrough >= stage) || null;
 }

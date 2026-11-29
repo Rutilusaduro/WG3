@@ -26,7 +26,7 @@ export function Wardrobe({ state, onBuy, onEquip, onCommission, onBack }) {
       {def && woman && (
         <>
           {hasTech(state, 'loom-chart') && recommended && (
-            <p className="drift">Recommended size: {recommended.fitsThrough}. {recommended.name}.</p>
+            <p className="drift">Recommended size: {recommended.fitsThrough}. {recommended.name}. Two other cuts of that size are in the shop.</p>
           )}
           {hasTech(state, 'loom-custom') && !state.tech?.custom && (
             <button type="button" className="primary" disabled={state.money < 200} onClick={() => onCommission(womanId)}>
@@ -56,7 +56,7 @@ export function Wardrobe({ state, onBuy, onEquip, onCommission, onBack }) {
               return (
                 <article key={garment.id}>
                   <h3>{garment.name}</h3>
-                  <p>Through stage {garment.fitsThrough} · {garment.shop}</p>
+                  <p>Through stage {garment.fitsThrough} · {garment.cut === 'alt' ? 'another cut' : 'first cut'} · {garment.shop}</p>
                   <button type="button" disabled={owned || state.money < price} onClick={() => onBuy(womanId, garment.id)}>
                     {owned ? 'Owned' : `Buy §${price}`}
                   </button>

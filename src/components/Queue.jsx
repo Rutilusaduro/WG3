@@ -17,6 +17,7 @@ export function Queue({ state, onContinue, onChoose }) {
           {report.income > 0 && <p className="lede">Stipend §{report.income}. You hold §{report.money}.</p>}
           {!report.income && <p className="lede">You hold §{report.money}.</p>}
           {report.weather && <p>{report.weather}</p>}
+          {report.town && <p data-testid="morning-ticker">{report.town}</p>}
           <ul className="report">
             {report.lines.map((line) => {
               const def = byId[line.womanId];
@@ -51,7 +52,7 @@ export function Queue({ state, onContinue, onChoose }) {
         <div className="scene-head">
           {def && <Portrait def={def} stage={stage} size="sm" />}
           <div>
-            <p className="kicker">{def ? def.name : 'The apartment'}</p>
+            <p className="kicker">{view.kicker || (def ? def.name : 'The apartment')}</p>
             <h2>{view.title}</h2>
           </div>
         </div>

@@ -1,6 +1,18 @@
 import { TECH_NODES } from '../data/tech.js';
 import { hasTech, techPrice } from '../game/engine.js';
 
+const BRANCHES = [
+  ['clearance', 'Clearance'],
+  ['metabolism', 'Metabolism'],
+  ['observation', 'Observation'],
+  ['wardrobe', 'Wardrobe'],
+  ['career', 'Career'],
+  ['cover', 'Cover'],
+  ['housing', 'Housing'],
+  ['district', 'The town'],
+  ['magic', 'Low rites'],
+];
+
 function reasonFor(state, node) {
   if (hasTech(state, node.id)) return '';
   const missing = (node.requires || []).find((id) => !hasTech(state, id));
@@ -17,23 +29,19 @@ function reasonFor(state, node) {
 
 export function TechTree({ state, onBuy, onDeep }) {
   return (
-    <div className="tech-grid">
-      {TECH_NODES.map((node) => {
-        const owned = hasTech(state, node.id);
-        const reason = reasonFor(state, node);
-        const price = techPrice(state, node);
+    <div className="tech-board">
+      {BRANCHES.map(([branch, label]) => {
+        const nodes = TECH_NODES.filter((node) => node.branch === branch);
+        if (!nodes.length) return null;
         return (
-          <article key={node.id} className="tech-node" data-testid={`tech-${node.id}`}>
-            <span className="kicker">{node.branch}</span>
-            <strong>{node.name}</strong>
-            <p>{node.blurb}</p>
-            <span>{owned ? 'Owned' : reason || `§${price}`}</span>
-            {!owned && (
-              <button type="button" disabled={!!reason} onClick={() => onBuy(node.id)}>
-                {reason ? 'Locked' : `Buy §${price}`}
-              </button>
-            )}
-          </article>
+          <section key={branch}>
+            <h3>{label}</h3>
+            {branch === 'magic' && <p className="drift">A separate tree. It does not need a Helix badge. She can still say no.</p>}
+            {branch === 'district' && <p className="drift">The upper civic nodes leave the apartment. The news, the chairs, and women who are not yours start to change.</p>}
+            <div className="tech-grid">
+              {nodes.map((node) => renderNode(state, node, onBuy))}
+            </div>
+          </section>
         );
       })}
       {hasTech(state, 'persistence-3') && onDeep && (
@@ -53,5 +61,24 @@ export function TechTree({ state, onBuy, onDeep }) {
         </section>
       )}
     </div>
+  );
+}
+
+function renderNode(state, node, onBuy) {
+  const owned = hasTech(state, node.id);
+  const reason = reasonFor(state, node);
+  const price = techPrice(state, node);
+  return (
+    <article key={node.id} className="tech-node" data-testid={`tech-${node.id}`}>
+      <span className="kicker">{node.branch}</span>
+      <strong>{node.name}</strong>
+      <p>{node.blurb}</p>
+      <span>{owned ? 'Owned' : reason || `§${price}`}</span>
+      {!owned && (
+        <button type="button" disabled={!!reason} onClick={() => onBuy(node.id)}>
+          {reason ? 'Locked' : `Buy §${price}`}
+        </button>
+      )}
+    </article>
   );
 }
