@@ -567,7 +567,7 @@ export const mira = {
           },
           choices: [
             { label: 'Eat the abandoned tray with her.', next: 'b', effects: { weight: 12, affection: 2, dependency: 2, hunger: -20 } },
-            { label: 'Help her close properly, food second.', next: 'c', effects: { trust: 2, affection: 2, weight: 4 } },
+            { label: 'Help her close properly, food second.', next: 'c', effects: { trust: 2, affection: 2, weight: 4, hunger: -8 } },
             { label: 'Kiss her against the counter first.', next: 'd', effects: { affection: 3, acceptance: 1 } },
           ],
         },
