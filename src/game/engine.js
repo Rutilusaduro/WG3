@@ -53,6 +53,7 @@ import {
   RITE_LINES,
   RITE_MAP,
   stepTown,
+  tramFollow,
   tramView,
   tickerFor,
   TOWN_EVENTS,
@@ -1867,6 +1868,7 @@ function openTram(state) {
   const level = districtLevel(next.tech?.unlocked || []);
   const stage = next.town?.crowd || 1;
   const stuck = stage >= 8;
+  const follow = { ...tramFollow(level, stage), effects: {} };
   return {
     state: {
       ...next,
@@ -1883,10 +1885,12 @@ function openTram(state) {
                 { label: 'Wait until she asks.', effects: {}, reply: 'You wait. Petra gets a hand from the woman behind her, who is the same width, and the bar finally gives. She does not thank the machine.' },
                 { label: 'Offer a hand.', effects: {}, reply: 'You offer. She looks at the hand, then at your face. “Ask’s enough. Don’t lift me. The bar’s the problem.” She takes the steadying, not the rescue, and goes through.' },
                 { label: 'Let the queue go around.', effects: {}, reply: 'The queue parts around her. She stays with the bar until it learns. You catch the next tram.' },
+                follow,
               ]
             : [
                 { label: 'Watch her through.', effects: {}, reply: 'She goes through. The coat is the news. The tram takes her and the morning keeps its old width.' },
                 { label: 'Catch the tram.', effects: {}, reply: 'You tap through behind her. The car is still the old car. It will not stay that way.' },
+                follow,
               ],
         },
       },

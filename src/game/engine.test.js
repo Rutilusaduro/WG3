@@ -1411,7 +1411,10 @@ test('the tram stop can catch a woman who is not yours', () => {
   assert.match(earlyProse, /Helen Cho, 36/);
   assert.match(earlyProse, /Marisol Peck, 44/);
   assert.match(earlyProse, /Ruth Adeyemi, 52/);
-  assert.equal(resolveScene(early.state).choices.length, 2);
+  assert.equal(resolveScene(early.state).choices.length, 3);
+  const followed = chooseScene(early.state, 2);
+  assert.match(presentQueue(followed.state).prose, /Helen Cho, 36, is already seated/);
+  assert.match(presentQueue(followed.state).prose, /work coat buttoned/);
   assert.equal(openPlace(early.state, 'tram').error, 'You already took the morning bar.');
   const caught = openPlace({
     ...state,
@@ -1422,7 +1425,11 @@ test('the tram stop can catch a woman who is not yours', () => {
   assert.match(caughtView.prose, /old width/);
   assert.match(caughtView.prose, /Helen Cho, 36, is stuck one body behind/);
   assert.match(caughtView.prose, /Don’t shove/);
-  assert.equal(caughtView.choices.length, 3);
+  assert.equal(caughtView.choices.length, 4);
+  const walked = chooseScene(caught.state, 3);
+  assert.match(presentQueue(walked.state).prose, /bakery door is the old width/);
+  assert.match(presentQueue(walked.state).prose, /don’t you lift/i);
+  assert.match(presentQueue(walked.state).prose, /bell never rings/);
   const helped = chooseScene(caught.state, 1);
   assert.match(presentQueue(helped.state).prose, /Don’t lift me/);
   const wide = openPlace({
@@ -1435,4 +1442,7 @@ test('the tram stop can catch a woman who is not yours', () => {
   assert.match(wideProse, /bar was moved/);
   assert.match(wideProse, /same measure/);
   assert.match(wideProse, /Ruth Adeyemi, 52, has sat/);
+  const farther = chooseScene(wide.state, 3);
+  assert.match(presentQueue(farther.state).prose, /widened with the ordinance/);
+  assert.match(presentQueue(farther.state).prose, /Don’t help unless I point/);
 });

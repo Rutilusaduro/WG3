@@ -104,6 +104,36 @@ export function tramView(level, stage) {
   return `${body}\n\n${queue}\n\n${gate}`;
 }
 
+export function tramFollow(level, stage) {
+  if (stage >= 14) {
+    return {
+      label: 'Walk with Ruth as far as the bakery door.',
+      reply: 'Ruth Adeyemi, 52, lets you walk behind her and no closer. The bakery door was widened with the ordinance, and it still meets her belly and both hips. She stops, one hand on the frame. “This is as far as the morning goes,” she says. “Don’t help unless I point.” Helen is still at the bar. Marisol has sat where Ruth sat.',
+    };
+  }
+  if (stage >= 8) {
+    return level >= 5
+      ? {
+          label: 'Walk with Ruth as far as the bakery door.',
+          reply: 'Ruth Adeyemi, 52, lets you walk behind her. The bakery door is the new width. She passes, coat open, one hand on the frame out of habit, and the bell rings. “Don’t make it a rescue,” she says. “The door did its job.” Helen is still at the bar. Marisol watches from the step.',
+        }
+      : {
+          label: 'Walk with Ruth as far as the bakery door.',
+          reply: 'Ruth Adeyemi, 52, says you can walk behind her. The bakery door is the old width. Her open coat and her belly meet the frame together, and she sticks the way Petra stuck at the bar. “Don’t shove,” she says, to the door. “And don’t you lift.” She backs out. The bell never rings. Helen is still on the platform. Marisol watches from the tram step.',
+        };
+  }
+  if (stage >= 4) {
+    return {
+      label: 'Walk with Ruth as far as the bakery.',
+      reply: 'Ruth Adeyemi, 52, lets you come as far as the door and no farther. She turns sideways. The frame takes the coat and the new width of her thighs, and then she is in, already at the counter. “That’s the whole acquaintance,” she says. Helen and Marisol are on the tram without you.',
+    };
+  }
+  return {
+    label: 'Follow Helen onto the car.',
+    reply: 'Helen Cho, 36, is already seated, work coat buttoned, a lap that does not yet argue with the seat. She sees you and gives you nothing to continue. Marisol Peck is standing. Ruth Adeyemi has the window. The car is still the old car.',
+  };
+}
+
 export function broadcastView(level, stage) {
   const fit = stage >= 14
     ? 'Nessa Quill is 34 and immobile in the only way a live desk allows. The structural drape shines over a belly that has become the set. The chair is a platform. Breasts rest on the upper swell. She does not stand for the sign-off. An aide holds the copy where her arms can reach it.'
