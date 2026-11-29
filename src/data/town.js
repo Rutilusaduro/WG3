@@ -89,12 +89,19 @@ export function tramView(level, stage) {
       : stage >= 4
         ? 'Petra Lang is 41 and the coat is losing an argument at the hip. She turns sideways for the bar. It holds, barely. A soft roll shows above the belt she stopped buckling on the platform. She gets through and tugs the coat once, annoyed at the tug.'
         : 'Petra Lang is 41 and the coat still buttons. She taps the card, turns through the bar, and is on the tram before the queue notices her. The district has not reached her yet.';
+  const queue = stage >= 14
+    ? 'Behind her, the queue has names. Helen Cho, 36, is pressed to Petra’s back, coat a drape, belly against belly because the bar will not take two widths. Marisol Peck, 44, fills the gap and still stops, one hand on the post, sweater gone above the swell. Ruth Adeyemi, 52, has sat on the rebuilt bench. Standing through another cycle is the thing she refused today. They are the same measure.'
+    : stage >= 8
+      ? 'The queue has names. Helen Cho, 36, is stuck one body behind Petra. Her coat will not close, and her belly meets Petra’s back. Marisol Peck, 44, already forced the bar once and stands on the far side, sweater rucked, breathing. Ruth Adeyemi, 52, waits with her coat open. “Don’t shove,” she says. “The bar learns, or it doesn’t.”'
+      : stage >= 4
+        ? 'Helen Cho, 36, turns sideways behind her. The work coat gaps at the hip and she pretends the turn is manners. Marisol Peck, 44, gets through and tugs a sweater down over a roll the belt no longer hides. Ruth Adeyemi, 52, sits, and the seat takes her thighs to the edge.'
+        : 'Helen Cho, 36, still buttons a work coat and is already on the car. Marisol Peck, 44, taps through without turning. Ruth Adeyemi, 52, takes a seat, and the seat is enough.';
   const gate = level >= 5
     ? 'The bar was moved when the ordinance was posted. The new gap is honest. At this size it is still a negotiation, and the negotiation is public.'
     : stage >= 8
       ? 'The bar is the old width. It catches her and does not apologize. Nobody has posted the ordinance on this platform yet.'
       : 'The bar is the old width, and this morning it does not have to prove it.';
-  return `${body}\n\n${gate}`;
+  return `${body}\n\n${queue}\n\n${gate}`;
 }
 
 export function broadcastView(level, stage) {

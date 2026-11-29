@@ -1408,6 +1408,9 @@ test('the tram stop can catch a woman who is not yours', () => {
   const earlyProse = resolveScene(early.state).prose;
   assert.match(earlyProse, /Petra Lang is 41/);
   assert.match(earlyProse, /coat still buttons/);
+  assert.match(earlyProse, /Helen Cho, 36/);
+  assert.match(earlyProse, /Marisol Peck, 44/);
+  assert.match(earlyProse, /Ruth Adeyemi, 52/);
   assert.equal(resolveScene(early.state).choices.length, 2);
   assert.equal(openPlace(early.state, 'tram').error, 'You already took the morning bar.');
   const caught = openPlace({
@@ -1417,6 +1420,8 @@ test('the tram stop can catch a woman who is not yours', () => {
   const caughtView = resolveScene(caught.state);
   assert.match(caughtView.prose, /belly meets the steel/);
   assert.match(caughtView.prose, /old width/);
+  assert.match(caughtView.prose, /Helen Cho, 36, is stuck one body behind/);
+  assert.match(caughtView.prose, /Don’t shove/);
   assert.equal(caughtView.choices.length, 3);
   const helped = chooseScene(caught.state, 1);
   assert.match(presentQueue(helped.state).prose, /Don’t lift me/);
@@ -1429,4 +1434,5 @@ test('the tram stop can catch a woman who is not yours', () => {
   assert.match(wideProse, /ordinance or not/);
   assert.match(wideProse, /bar was moved/);
   assert.match(wideProse, /same measure/);
+  assert.match(wideProse, /Ruth Adeyemi, 52, has sat/);
 });
