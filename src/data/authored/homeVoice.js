@@ -177,6 +177,49 @@ export const BREAKFAST_SEEN = {
   },
 };
 
+export const QUIET_TO = {
+  mira: {
+    embarrassed: '“Don’t put {other} and {garment} in the sentence with me.”',
+    denial: '“{other} is in {garment}. The morning is the same size.”',
+    pride: '“{other} can have {garment}. I like the morning. Don’t rank us.”',
+    hunger: '“{other} is between me and the kettle in {garment}. Food first.”',
+    dependency: '“I waited for you and for {other}. {garment} was already on. Don’t tease it.”',
+    defiance: '“{other} doesn’t get to arrange me. {garment} is hers. Sit.”',
+  },
+  sable: {
+    embarrassed: '“Don’t make me the measurement next to {other}. {garment} is doing enough.”',
+    denial: '“{other} is in {garment}. I didn’t change.”',
+    pride: '“{other} in {garment} is the room. I want that said.”',
+    hunger: '“{other} can wait one plate. {garment} isn’t breakfast.”',
+    dependency: '“I watched the door for you and for {other} in {garment}. Don’t tease it.”',
+    defiance: '“{other} doesn’t reorganize me. {garment} can take the chair it takes.”',
+  },
+  june: {
+    embarrassed: '“Don’t line me up with {other}. {garment} is loud enough.”',
+    denial: '“{other}. {garment}. Coffee. That’s the report.”',
+    pride: '“{other} in {garment} made the room honest. You can look.”',
+    hunger: '“Eat before you compare {other} and {garment}.”',
+    dependency: '“Didn’t want the morning without {other}. {garment} was already there. Don’t get weird.”',
+    defiance: '“{other} can have {garment}. Don’t manage the rest of us.”',
+  },
+  liora: {
+    embarrassed: '“Please do not annotate {other} and {garment} in the same note.”',
+    denial: '“{other} is in {garment}. I am unchanged.”',
+    pride: '“{other} in {garment} is accurate. I am glad to have the fact.”',
+    hunger: '“{other} and {garment} can wait. Hunger is the agenda.”',
+    dependency: '“I estimated {other} would be up, and in {garment}. Don’t tease the estimate.”',
+    defiance: '“{other} in {garment} is not a protocol for my morning.”',
+  },
+  rosa: {
+    embarrassed: '“Don’t make a face at {other} or at {garment}. Taste something.”',
+    denial: '“{other} is in {garment}, honey. The pot is the same pot.”',
+    pride: '“{other} in {garment} takes the room. So does the pot. Look, then eat.”',
+    hunger: '“I’m starving and {other} is in {garment} between me and the bread.”',
+    dependency: '“I saved the edge, and {other} was already in {garment}.”',
+    defiance: '“{other} can share the stove in {garment}. Ask before you arrange us.”',
+  },
+};
+
 export const COOK = {
   mira: 'Don’t narrate the eggs. They’re eggs. Eat.',
   sable: 'Sit down. Domestic is still a performance, and you are late to it.',

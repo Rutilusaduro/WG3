@@ -2,7 +2,7 @@ import { WOMEN, byId } from '../data/index.js';
 import { copy } from '../data/copy.js';
 import { ANSWER, CLOTHES_NOTE, HOUSEMATE, INVITES, REPLY_BEND } from '../data/authored/letters.js';
 import { DATE_OPENERS, SUGGESTIONS } from '../data/authored/afterYes.js';
-import { BREAKFAST_SEEN, FEELING, CONSENT, COOK } from '../data/authored/homeVoice.js';
+import { BREAKFAST_SEEN, QUIET_TO, FEELING, CONSENT, COOK } from '../data/authored/homeVoice.js';
 import { INTIMACY, STUCK_ASIDE } from '../data/authored/close.js';
 import { SHIFT, TABLE_SEAT } from '../data/authored/atWork.js';
 import { PROMOTE } from '../data/authored/promote.js';
@@ -2121,6 +2121,17 @@ export function householdBeat(state, women = state.women, day = state.day) {
   return { type: 'household', beat, key, residents: ids, prose };
 }
 
+function quietExchange(women, ids) {
+  return ids.map((id, index) => {
+    const otherId = ids[(index + 1) % ids.length];
+    const garment = garmentName(women[otherId]) || 'what she has on';
+    const line = (QUIET_TO[id]?.[reactionTag(women[id], byId[id])] || '')
+      .replaceAll('{other}', byId[otherId].name)
+      .replaceAll('{garment}', garment);
+    return `${byId[id].name} turns toward ${byId[otherId].name}. ${line}`;
+  }).join('\n\n');
+}
+
 function breakfastTable(women, ids) {
   return ids.map((id) => {
     const woman = women[id];
@@ -2177,8 +2188,9 @@ function householdChoices(state, scene) {
   if (scene.beat === 'quiet') {
     const ids = scene.residents || [];
     const table = breakfastTable(state.women, ids);
+    const spoken = quietExchange(state.women, ids);
     return [
-      { label: 'Sit with them.', effects: { household: 'quiet-sit' }, reply: `You sit where all of them can see you.\n\n${table}` },
+      { label: 'Sit with them.', effects: { household: 'quiet-sit' }, reply: `You sit where all of them can see you.\n\n${table}\n\n${spoken}` },
       { label: 'Let the morning stay quiet.', effects: { household: 'quiet-hush' }, reply: `You let the morning stay quiet.\n\n${table}` },
     ];
   }

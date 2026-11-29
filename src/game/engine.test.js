@@ -1342,9 +1342,14 @@ test('breakfast names the clothes they actually put on', () => {
   assert.match(presentQueue(satQuiet.state).prose, /all of them can see you/);
   assert.match(presentQueue(satQuiet.state).prose, /Knit dress/);
   assert.match(presentQueue(satQuiet.state).prose, /Satin that is losing/);
+  assert.match(presentQueue(satQuiet.state).prose, /Mira Chen turns toward Sable Voss/);
+  assert.match(presentQueue(satQuiet.state).prose, /Don’t put Sable Voss and Satin that is losing/);
+  assert.match(presentQueue(satQuiet.state).prose, /Sable Voss turns toward Mira Chen/);
+  assert.match(presentQueue(satQuiet.state).prose, /Mira Chen in Knit dress is the room/);
   const hushedQuiet = chooseScene(quietScene, 1);
   assert.equal(hushedQuiet.state.women.mira.affection, miraBefore);
   assert.match(presentQueue(hushedQuiet.state).prose, /stay quiet/);
+  assert.doesNotMatch(presentQueue(hushedQuiet.state).prose, /turns toward/);
   const alone = householdBeat({
     ...dressed.state,
     day: 3,
