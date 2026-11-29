@@ -830,7 +830,7 @@ function textForMorning(def, woman, nextDay, crossed, playerName, state) {
     if (!pool?.length) return null;
     text = pool[nextDay % pool.length];
   }
-  return { text: String(text).replaceAll('{you}', playerName || ''), tone };
+  return { text: withClothes(def, woman, String(text).replaceAll('{you}', playerName || '')), tone };
 }
 
 export function advanceDay(state) {
