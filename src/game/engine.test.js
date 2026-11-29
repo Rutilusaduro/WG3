@@ -2274,6 +2274,16 @@ test('the morning after a date names the night', () => {
   assert.match(quietReply.state.women.liora.texts[0].answer, /Hunger is the agenda/);
   assert.match(quietReply.state.women.liora.texts[0].answer, /the quiet lab is still with me/);
   assert.doesNotMatch(quietReply.state.women.liora.texts[0].answer, /I am unchanged/);
+  const quietEat = replyToText({ ...afterQuietNight, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'liora', 'encourage');
+  assert.match(quietEat.state.women.liora.texts[0].answer, /The quiet night is not a result/);
+  assert.match(quietEat.state.women.liora.texts[0].answer, /Bring the meal/);
+  assert.match(quietEat.state.women.liora.texts[0].answer, /The quiet lab is still with me/);
+  assert.doesNotMatch(quietEat.state.women.liora.texts[0].answer, /I am unchanged/);
+  const quietSlow = replyToText({ ...afterQuietNight, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'liora', 'slow');
+  assert.match(quietSlow.state.women.liora.texts[0].answer, /The quiet night is still with me/);
+  assert.match(quietSlow.state.women.liora.texts[0].answer, /The quiet lab is still with me/);
+  assert.match(quietSlow.state.women.liora.texts[0].answer, /Do not skip the plate/);
+  assert.doesNotMatch(quietSlow.state.women.liora.texts[0].answer, /I am unchanged/);
   const mira = { ...base.women.mira, phase: 'dating', acceptance: 20, trust: 20, hunger: 10, flags: [] };
   const library = openDate({ ...base, women: { ...base.women, mira } }, 'mira', 'library');
   assert.equal(library.error, undefined);
