@@ -330,6 +330,29 @@ test('she asks for the first date on her own cadence', () => {
   assert.equal(next.women.sable.texts.length, 0);
 });
 
+test('an invitation says what she put on', () => {
+  let state = newGame('Alex');
+  state.day = 3;
+  state.women.mira.phase = 'pursuing';
+  state.women.mira.acceptance = 8;
+  state.women.mira.trust = 20;
+  state.women.mira.hunger = 10;
+  state.women.mira.stage = 4;
+  const owned = buyGarment(state, 'mira', 'mira-6', { silent: true });
+  const dressed = equipGarment(owned.state, 'mira', 'mira-6', { silent: true });
+  const next = advanceDay(dressed.state);
+  const letter = next.women.mira.texts[0];
+  assert.equal(letter.tone, 'invite');
+  assert.match(letter.text, /Knit dress/);
+  assert.match(letter.text, /It still closes/);
+  assert.match(letter.text, /Don’t narrate it in the reply/);
+  dressed.state.women.mira.stage = 16;
+  dressed.state.day = 3;
+  const late = advanceDay(dressed.state);
+  assert.match(late.women.mira.texts[0].text, /It will not close/);
+  assert.match(late.women.mira.texts[0].text, /Knit dress/);
+});
+
 test('a girlfriend date starts in the voice of the relationship', () => {
   let state = newGame('Alex');
   state.money = 200;

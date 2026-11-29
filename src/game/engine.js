@@ -1,6 +1,6 @@
 import { WOMEN, byId } from '../data/index.js';
 import { copy } from '../data/copy.js';
-import { INVITES } from '../data/authored/letters.js';
+import { INVITES, CLOTHES_NOTE } from '../data/authored/letters.js';
 import { DATE_OPENERS, SUGGESTIONS } from '../data/authored/afterYes.js';
 import { FEELING, CONSENT, COOK } from '../data/authored/homeVoice.js';
 import { INTIMACY, STUCK_ASIDE } from '../data/authored/close.js';
@@ -790,17 +790,33 @@ function planDate(def, woman, day, state) {
   return candidates[day % candidates.length];
 }
 
+function clothesNote(def, woman) {
+  const name = garmentName(woman);
+  if (!name) return '';
+  const worn = wornRecord(woman);
+  const fit = worn?.ruined ? 'bursts' : garmentFit(worn, woman.stage || 1);
+  const line = CLOTHES_NOTE[def.id]?.[reactionTag(woman, def)];
+  if (!line) return '';
+  const fitLine = fit === 'bursts' ? 'It will not close.' : fit === 'strains' ? 'It is holding, and only just.' : 'It still closes.';
+  return line.replaceAll('{garment}', name).replaceAll('{fit}', fitLine);
+}
+
+function withClothes(def, woman, text) {
+  const note = clothesNote(def, woman);
+  return note ? `${text} ${note}` : text;
+}
+
 function textForMorning(def, woman, nextDay, crossed, playerName, state) {
   if (!TEXTING.has(woman.phase)) return null;
   const stageNum = crossed.length ? crossed[crossed.length - 1] : woman.stage;
   const band = bandOf(stageNum);
   if (woman.phase === 'pursuing' && !crossed.length && !firstDateDone(def, woman) && nextDay % 4 === 0) {
-    return { text: INVITES[def.id], tone: 'invite', dateId: firstDateId(def) };
+    return { text: withClothes(def, woman, INVITES[def.id]), tone: 'invite', dateId: firstDateId(def) };
   }
   if ((woman.phase === 'dating' || woman.phase === 'partner') && !crossed.length && nextDay % 5 === 0) {
     const date = planDate(def, woman, nextDay, state);
     const text = date && SUGGESTIONS[def.id]?.[date.id];
-    if (text) return { text, tone: 'plan', dateId: date.id };
+    if (text) return { text: withClothes(def, woman, text), tone: 'plan', dateId: date.id };
   }
   if (woman.phase === 'pursuing' && nextDay % 3 !== 0 && !crossed.length) return null;
   let text = null;
