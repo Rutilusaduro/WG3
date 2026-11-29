@@ -25,6 +25,61 @@ export const SHELF_AFTER = {
   },
 };
 
+export const HOME_AFTER = {
+  couch: {
+    friend: {
+      embarrassed: '“The café stairs retired me. The annex didn’t. {worn} You already saw the seam. The blanket can know it quietly.”',
+      denial: '“There is a film, and there was a poet. {worn} I am not assigning them the same chapter.”',
+      pride: '“You sat in the back with me when I could still take a back row. {worn} This couch can have the same honesty.”',
+      defiance: '“Eliot kept the program. He does not get this blanket. {worn} Sit.”',
+      dependency: '“I wanted you in that room. I need you in this one. {worn} The stairs are not the point.”',
+      hunger: '“The reading had no bowl. This one does. {worn} I’m glad the food stayed home.”',
+    },
+    go: {
+      embarrassed: '“I went to the annex without you. I can’t take those stairs now. {worn} Don’t ask me to rank the rooms.”',
+      denial: '“The reading was a reading. This is a film. {worn} Leave them in separate sentences.”',
+      pride: '“I stood in the back, and now the back is this couch. {worn} I pick the room that knows my name.”',
+      defiance: '“He offered a chair I could not use. {worn} Don’t offer me a smaller night.”',
+      dependency: '“I told you about the annex before anyone else. {worn} Stay until the credits, at least.”',
+      hunger: '“I was hungry at the reading and I didn’t eat. {worn} Home is where that gets corrected.”',
+    },
+    ask: {
+      embarrassed: '“I told him no before the stairs quit. {worn} I would like the film to be the whole night.”',
+      denial: '“There is no reading to discuss. {worn} There is a blanket. Use it.”',
+      pride: '“I said no where he could hear it. The café is gone. {worn} The no still fits.”',
+      defiance: '“Don’t hand the reading back. I binned it. {worn} The couch is not a reconsideration.”',
+      dependency: '“The no was for you. The stairs quitting was not. {worn} Sit where I can see you agree.”',
+      hunger: '“I was hungry when I refused him. {worn} Feed the night that stayed.”',
+    },
+  },
+  'platform-night': {
+    friend: {
+      embarrassed: '“You sat in the back when a back row could hold me. {worn} The evening comes here now. I would rather not narrate the difference.”',
+      denial: '“We heard a poet once. This is a report. {worn} I am not merging the files.”',
+      pride: '“You already saw me in a room that was too small. {worn} This one was built, and I am not sorry.”',
+      defiance: '“Eliot does not get a report. You do. {worn} That was the arrangement then and it is the arrangement now.”',
+      dependency: '“I wanted you in that room. I can’t go get you anymore. {worn} So you came. Good.”',
+      hunger: '“The reading had nothing to eat. {worn} Put the food where I can reach it.”',
+    },
+    go: {
+      embarrassed: '“I went alone, and I can’t go to a room like that now. {worn} The chair he offered can stay a bad joke.”',
+      denial: '“The annex is not part of the report. {worn} The food is.”',
+      pride: '“I stood in the back until standing was the whole story. {worn} Here I don’t stand, and I meant to arrive.”',
+      defiance: '“He offered a seat that could not hold me. {worn} This platform can. Don’t confuse the two.”',
+      dependency: '“I told you first. I still do. {worn} Stay on the side where I can find your hand.”',
+      hunger: '“I left that reading hungry. {worn} Don’t make this one a metaphor. Feed it.”',
+    },
+    ask: {
+      embarrassed: '“I told him no while I could still reach a doorway. {worn} The no does not need a smaller body to stay true.”',
+      denial: '“There is no second invitation. {worn} There is a tray. Start there.”',
+      pride: '“I said no where he could hear it, and the doorway is gone. {worn} The no is the part I kept.”',
+      defiance: '“If he texts the group chat, he can read his own no. {worn} You already heard mine.”',
+      dependency: '“The no was so you would be the one in the room. {worn} You’re here. That’s the report.”',
+      hunger: '“I was hungry when I refused him. {worn} I’m hungrier now. Begin.”',
+    },
+  },
+};
+
 export const RIVAL_AFTER = {
   go: {
     early:

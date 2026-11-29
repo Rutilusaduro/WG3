@@ -1779,3 +1779,52 @@ test('the first date at the shelf knows about Eliot’s reading', () => {
   assert.equal(library.error, undefined);
   assert.doesNotMatch(resolveScene(library.state).prose, /annex/);
 });
+
+test('once the café stairs retire her, the night at home keeps the reading', () => {
+  const base = newGame();
+  base.money = 200;
+  const mira = {
+    ...base.women.mira,
+    phase: 'dating',
+    stage: 12,
+    affection: 30,
+    trust: 20,
+    acceptance: 10,
+    hunger: 10,
+    flags: ['rival-seen', 'rival-friend', 'rival-told'],
+    wardrobe: { owned: [{ id: 'mira-12', ruined: false }], wearing: 'mira-12', borrowed: null, strainSeen: {}, outBurst: {} },
+  };
+  const state = { ...base, women: { ...base.women, mira } };
+  assert.match(openDate(state, 'mira', 'shelf').error, /retired her from closing/);
+  const film = openDate(state, 'mira', 'couch');
+  assert.equal(film.error, undefined);
+  const prose = resolveScene(film.state).prose;
+  assert.match(prose, /café stairs retired me/);
+  assert.match(prose, /already saw the seam/);
+  assert.match(prose, /Loom membrane still closes on her/);
+  const burst = openDate({
+    ...base,
+    women: {
+      ...base.women,
+      mira: { ...mira, wardrobe: { owned: [{ id: 'mira-6', ruined: false }], wearing: 'mira-6', borrowed: null, strainSeen: {}, outBurst: {} } },
+    },
+  }, 'mira', 'couch');
+  assert.match(resolveScene(burst.state).prose, /café stairs retired me/);
+  assert.match(resolveScene(burst.state).prose, /Knit dress has already failed on her/);
+  const earlyHome = openDate({
+    ...base,
+    women: { ...base.women, mira: { ...mira, stage: 6 } },
+  }, 'mira', 'couch');
+  assert.doesNotMatch(resolveScene(earlyHome.state).prose, /annex|stairs retired/);
+  const platform = openDate({
+    ...base,
+    women: {
+      ...base.women,
+      mira: { ...mira, flags: ['rival-told', 'rival-ask'], acceptance: 80, trust: 40 },
+    },
+  }, 'mira', 'platform-night');
+  assert.equal(platform.error, undefined);
+  assert.match(resolveScene(platform.state).prose, /said no where he could hear it/);
+  assert.match(resolveScene(platform.state).prose, /doorway is gone/);
+  assert.match(resolveScene(platform.state).prose, /Loom membrane still closes on her/);
+});
