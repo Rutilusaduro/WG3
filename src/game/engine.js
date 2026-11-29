@@ -1586,15 +1586,18 @@ export function composeLook(state, womanId) {
   const def = byId[womanId];
   const woman = state.women[womanId];
   const stage = def.stages[woman.stage - 1];
-  const parts = [stage?.body, reactionLine(def, woman)];
+  const parts = [outfitClause(woman)];
+  if (stage?.mobility) parts.push(firstSentence(stage.mobility));
+  if (stage?.body) parts.push(stage.body);
+  parts.push(reactionLine(def, woman));
   const commentary = stage?.commentary || def.commentary?.[bandOf(woman.stage)];
   if (commentary) parts.push(commentary);
   const worn = wornRecord(woman);
   if (worn) {
     const fit = garmentFit(worn, woman.stage);
     const garment = GARMENT_MAP[worn.id];
-    if (fit === 'strains' && garment?.strain) parts.push(`${garment.name}. ${garment.strain}`);
-    if (fit === 'bursts' && garment?.burst) parts.push(`${garment.name}. ${garment.burst}`);
+    if (fit === 'strains' && garment?.strain) parts.push(garment.strain);
+    if (fit === 'bursts' && garment?.burst) parts.push(garment.burst);
   }
   if (hasTech(state, 'observe-notes')) {
     const sources = computeGain(state, womanId).sources || [];

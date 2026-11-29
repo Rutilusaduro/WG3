@@ -323,6 +323,35 @@ test('a girlfriend date starts in the voice of the relationship', () => {
   assert.notEqual(shyProse.slice(0, 70), proudProse.slice(0, 70));
 });
 
+test('looking names the clothes she has on', () => {
+  let state = newGame('Alex');
+  state.women.mira.phase = 'dating';
+  state.women.mira.acceptance = 8;
+  state.women.mira.trust = 20;
+  state.women.mira.hunger = 10;
+  const sized = {
+    ...state,
+    women: { ...state.women, mira: { ...state.women.mira, stage: 4 } },
+  };
+  const owned = buyGarment(sized, 'mira', 'mira-6', { silent: true });
+  const dressed = equipGarment(owned.state, 'mira', 'mira-6', { silent: true });
+  const look = openLook(dressed.state, 'mira');
+  assert.equal(look.error, undefined);
+  const prose = resolveScene(look.state).prose;
+  assert.match(prose, /^Knit dress still closes on her/);
+  assert.match(prose, /extra second to stand/);
+  assert.doesNotMatch(prose, /cardigan has given up/);
+  const proudState = {
+    ...look.state,
+    women: {
+      ...look.state.women,
+      mira: { ...look.state.women.mira, acceptance: 90, trust: 40 },
+    },
+  };
+  const proud = resolveScene(proudState).prose;
+  assert.notEqual(prose, proud);
+});
+
 test('a date names the clothes she put on', () => {
   let state = newGame('Alex');
   state.money = 200;
