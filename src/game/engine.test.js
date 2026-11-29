@@ -2215,6 +2215,15 @@ test('the morning after a date names the night', () => {
   assert.match(citrusReply.state.women.rosa.texts[0].answer, /Bring an appetite/);
   assert.match(citrusReply.state.women.rosa.texts[0].answer, /The market is still in me/);
   assert.doesNotMatch(citrusReply.state.women.rosa.texts[0].answer, /I want the citrus kiss seen/);
+  const citrusEat = replyToText({ ...afterCitrus, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'rosa', 'encourage');
+  assert.match(citrusEat.state.women.rosa.texts[0].answer, /The citrus kiss is not the meal/);
+  assert.match(citrusEat.state.women.rosa.texts[0].answer, /Come fix that/);
+  assert.match(citrusEat.state.women.rosa.texts[0].answer, /The market is still in me/);
+  assert.doesNotMatch(citrusEat.state.women.rosa.texts[0].answer, /seen with the next plate/);
+  const citrusSlow = replyToText({ ...afterCitrus, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'rosa', 'slow');
+  assert.match(citrusSlow.state.women.rosa.texts[0].answer, /I’m still starving, and the citrus kiss is still in me/);
+  assert.match(citrusSlow.state.women.rosa.texts[0].answer, /I’m still starving, and the market is still in me/);
+  assert.doesNotMatch(citrusSlow.state.women.rosa.texts[0].answer, /I still want the market seen/);
   const mira = { ...base.women.mira, phase: 'dating', acceptance: 20, trust: 20, hunger: 10, flags: [] };
   const library = openDate({ ...base, women: { ...base.women, mira } }, 'mira', 'library');
   assert.equal(library.error, undefined);
