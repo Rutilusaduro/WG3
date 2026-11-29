@@ -2055,11 +2055,13 @@ function fittingDoor(state, womanId) {
     const phase = state.women[id].phase;
     return phase === 'dating' || phase === 'partner';
   });
-  if (!ids.length) return '';
   ids.sort((a, b) => (state.women[b].affection || 0) - (state.women[a].affection || 0) || a.localeCompare(b));
-  const id = ids[0];
-  const tag = reactionTag(state.women[id], byId[id]);
-  return `${byId[id].name} is in the doorway. ${DOOR[id]?.[tag] || ''}`;
+  return ids
+    .map((id) => {
+      const tag = reactionTag(state.women[id], byId[id]);
+      return `${byId[id].name} is in the doorway. ${DOOR[id]?.[tag] || ''}`;
+    })
+    .join('\n\n');
 }
 
 function fittingProse(state, scene) {
@@ -2073,8 +2075,11 @@ function fittingProse(state, scene) {
   const oldGarment = old && old.id !== scene.garmentId ? GARMENT_MAP[old.id] : null;
   const tag = reactionTag(woman, def);
   const body = [firstSentence(row.mobility), firstSentence(row.clothing)].filter(Boolean).join(' ');
+  const opener = scene.price == null
+    ? `She takes ${garment?.name || 'something she already owns'} down from the closet. No money changes hands. She tries it on in front of you.`
+    : `You spent §${scene.price} on ${garment?.name || 'the new clothes'}. She tries them on before they can disappear into a closet.`;
   return [
-    `You spent §${scene.price} on ${garment?.name || 'the new clothes'}. She tries them on before they can disappear into a closet.`,
+    opener,
     oldGarment ? `What she was wearing: ${clothFact(old, stage, oldGarment)}` : 'She was not wearing anything you had bought.',
     `The new one: ${freshFact(fresh, stage, garment)}`,
     body,
@@ -2083,10 +2088,11 @@ function fittingProse(state, scene) {
   ].filter(Boolean).join('\n\n');
 }
 
-export function equipGarment(state, womanId, garmentId) {
+export function equipGarment(state, womanId, garmentId, options = {}) {
   const woman = state.women[womanId];
   const owned = (woman.wardrobe?.owned || []).find((row) => row.id === garmentId);
   if (!owned || owned.ruined || garmentFit(owned, woman.stage) === 'bursts') return { state, error: 'That cannot be worn.' };
+  if (!options.silent) return { state: openFitting(state, womanId, garmentId, null) };
   let flags = woman.flags || [];
   if (GARMENT_MAP[garmentId]?.slot === 'support' && !flags.includes('sling')) flags = [...flags, 'sling'];
   return {
@@ -2129,7 +2135,7 @@ function applyWardrobeChoice(state, womanId, effects = {}) {
   if (effects.strainBuy) {
     const bought = buyGarment(state, womanId, effects.strainBuy, { silent: true });
     if (bought.error) return bought;
-    return equipGarment(bought.state, womanId, effects.strainBuy);
+    return equipGarment(bought.state, womanId, effects.strainBuy, { silent: true });
   }
   if (effects.strainBorrow) {
     const loan = borrowGarment(state, womanId, effects.strainBorrow.from, effects.strainBorrow.id);
@@ -2722,7 +2728,7 @@ function applyChoice(state, view, choice, scene) {
     return { state: { ...state, ui: { ...state.ui, scene: { ...scene, nodeId: expanded.extra.redirect } } } };
   }
   if (scene?.kind === 'fitting' && choice.effects?.wear) {
-    const equipped = equipGarment(state, scene.womanId, choice.effects.wear);
+    const equipped = equipGarment(state, scene.womanId, choice.effects.wear, { silent: true });
     if (equipped.error) return equipped;
     state = equipped.state;
   }
@@ -2733,7 +2739,7 @@ function applyChoice(state, view, choice, scene) {
     next = { ...next, money: next.money + scene.cost };
   }
   if (scene?.kind === 'burst' && choice.effects?.burst === 'change' && choice.effects.garmentId) {
-    const equipped = equipGarment(next, scene.womanId, choice.effects.garmentId);
+    const equipped = equipGarment(next, scene.womanId, choice.effects.garmentId, { silent: true });
     if (!equipped.error) next = equipped.state;
   }
   if (scene?.kind === 'burst' && choice.effects?.burst === 'stay') {
