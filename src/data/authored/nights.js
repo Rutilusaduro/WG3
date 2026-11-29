@@ -175,6 +175,140 @@ export const CHOICE_AFTER = {
   },
 };
 
+export const CHOICE_REPLY = {
+  mira: {
+    shelf: {
+      b: 'Come hungry. The tray was the part I wanted company for.',
+      c: 'Closing can stay the virtue. Don’t turn the tart into the whole reply.',
+      d: 'The kiss was first. Keep that order if you come back.',
+    },
+    library: {
+      b: 'The chapter was the help. Come if you want the next page, not a quotation.',
+      c: 'The sweets were the heavier help. I’m not sorry, and I’m not citing them.',
+    },
+    bakery: {
+      b: 'We stayed for the racks. Come hungry or don’t narrate the waste.',
+      c: 'The river was the portion. One each. That’s the reply.',
+    },
+    fitting: {
+      b: 'You chose the fit. I looked like I meant it. Come see it again.',
+      c: 'You chose the almost. I’m still deciding. Don’t decide for me in the reply.',
+    },
+    couch: {
+      b: 'You fed me and let the film lose. Do that again.',
+      c: 'You rubbed the place that hurt. The film can stay lost.',
+    },
+    'platform-night': {
+      b: 'You fed the report. I felt it. Do the meal again.',
+      c: 'The wash was the care. Stay for that, not a smaller version.',
+    },
+  },
+  sable: {
+    vip: {
+      b: 'Come hungry again. That was the sport.',
+      c: 'The truth can stay in the booth. Don’t charge the morning for it.',
+    },
+    dance: {
+      b: 'You kept up. I’m texting because I want the next song.',
+      c: 'You pulled me off the floor and fed me. Stay employed.',
+    },
+    penthouse: {
+      b: 'You ordered like a ruin. The receipt is this text. Come collect it.',
+      c: 'Modest order, clothes first. The quiet was the point. Keep it.',
+    },
+    shoot: {
+      b: 'You paid the rush. Spend like that and I’ll allow the sentiment.',
+      c: 'You got in the frame. Don’t pretend the morning is an accident.',
+    },
+    immersion: {
+      b: 'You made the long set a date. The dark still has you in it.',
+      c: 'You went slowly. I don’t lend that pace. Don’t waste it.',
+    },
+    court: {
+      b: 'You came to me and then you fed me. The long part was the point.',
+      c: 'The care was quiet. I liked the night without a show. Keep it that way.',
+    },
+  },
+  june: {
+    ridge: {
+      b: 'You kept up and shared the food. That’s enough sentence.',
+      c: 'You turned us around when my breath went. Right ask. Don’t narrate it.',
+    },
+    lake: {
+      b: 'The cooler was too much and I ate it. Come hungry. No fuss.',
+      c: 'You didn’t count. The water was enough. Leave it there.',
+    },
+    cabin: {
+      b: 'You made a lot. I’m not mad about the amount. Come eat.',
+      c: 'You cooked and then you rubbed what hurt. That’s the reply.',
+    },
+    supply: {
+      b: 'You followed the list. The crew doesn’t get this. You do.',
+      c: 'You added treats and took the lecture. I’m still right. Come anyway.',
+    },
+    porch: {
+      b: 'The heavy snack was the date. The other chair remembers.',
+      c: 'The quiet was the date. Coffee’s gone. That was enough.',
+    },
+    transfer: {
+      b: 'Food was the heavy part. I slept. Come do that again.',
+      c: 'Care was the heavy part. I didn’t have to be portable. Thank you, once.',
+    },
+  },
+  liora: {
+    'lab-tour': {
+      b: 'You meant me, not only the work. Please do not file the distinction.',
+      c: 'The fridge was the person. I allowed it. Do not annotate the allowance.',
+    },
+    'trial-dinner': {
+      b: 'You ordered more and ruined the study. I am not reducing that.',
+      c: 'You closed the notebook. That was the correct stop. Leave the page closed.',
+    },
+    'overnight-obs': {
+      b: 'The reckless breakfast stands. So does the consent.',
+      c: 'The quiet stands. I am not taking it back in this reply.',
+    },
+    apartment: {
+      b: 'Too much food, and only my attention pinned. The badge stayed off the table.',
+      c: 'You read to me after you cooked. I would like that order again.',
+    },
+    protocol: {
+      b: 'You administered what I asked and stayed the witness. That was the page.',
+      c: 'The bed was the record. I prefer it. Do not revive the cradle.',
+    },
+    dictation: {
+      b: 'You fed the author after the typing. The record is content.',
+      c: 'You washed my hair and closed the machine. I am keeping that. It is not a protocol.',
+    },
+  },
+  rosa: {
+    market: {
+      b: 'You carried the rich thing. Come eat what I wouldn’t sell.',
+      c: 'The citrus kiss can live in the aisle. Come get another.',
+    },
+    lesson: {
+      b: 'You tasted when I said taste. The spoon remembers. So do I.',
+      c: 'You kissed the teacher. The nerve was correct. Come prove it again.',
+    },
+    tasting: {
+      b: 'You ate until I was proud. Don’t separate that from the truth.',
+      c: 'You fed me the best bite. That’s the pass. Do it with your hands again.',
+    },
+    sunday: {
+      b: 'You stayed until the pot was a memory. The cooks know. Sit with that.',
+      c: 'You asked for the story. I’m answering. The seconds were never the point.',
+    },
+    catering: {
+      b: 'You ate the evidence and you were the partner. The van was the date.',
+      c: 'You ran the trays so I could sit. I liked my rule. Keep it.',
+    },
+    throne: {
+      b: 'You fed me and you believed the size. I’m not apologizing in the reply either.',
+      c: 'Care, then the meal. I didn’t move. You stayed for both. Come do it again.',
+    },
+  },
+};
+
 export const NIGHT_NAME = {
   mira: {
     shelf: 'the café',

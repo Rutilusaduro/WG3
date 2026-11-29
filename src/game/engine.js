@@ -11,7 +11,7 @@ import { DOOR, FITTING } from '../data/authored/fitting.js';
 import { FIT_SEEN, HEARD, ROOM, WORN } from '../data/authored/worn.js';
 import { GESTURE_MAP } from '../data/authored/gestures.js';
 import { HOME_AFTER, HOME_END, MORNING_AFTER, MORNING_REPLY, RIVAL_AFTER, SHELF_AFTER, SHELF_END } from '../data/authored/rivalAfter.js';
-import { CHOICE_AFTER, NIGHT_AFTER, NIGHT_NAME, NIGHT_REPLY } from '../data/authored/nights.js';
+import { CHOICE_AFTER, CHOICE_REPLY, NIGHT_AFTER, NIGHT_NAME, NIGHT_REPLY } from '../data/authored/nights.js';
 import {
   ADDED_MASS,
   FINAL_POINTS_CAP,
@@ -897,7 +897,8 @@ function finishLetter(state, def, woman, nextDay, text, tone, extra = {}) {
   const body = [text, aside || night, choice].filter(Boolean).join(' ');
   if (!body) return null;
   const about = aside || night || choice ? woman.lastDate?.id : null;
-  return { text: sealLetter(state, def, woman, nextDay, body), tone, ...(about ? { about } : {}), ...extra };
+  const node = about && woman.lastDate?.node ? woman.lastDate.node : null;
+  return { text: sealLetter(state, def, woman, nextDay, body), tone, ...(about ? { about } : {}), ...(node ? { node } : {}), ...extra };
 }
 
 function textForMorning(def, woman, nextDay, crossed, playerName, state) {
@@ -956,7 +957,7 @@ export function advanceDay(state) {
       }
       const letter = textForMorning(def, woman, nextDay, gained.crossed, state.playerName, state);
       if (letter) {
-        woman.texts = [{ day: nextDay, text: letter.text, tone: letter.tone, dateId: letter.dateId || null, about: letter.about || null, reply: null }, ...(woman.texts || [])].slice(0, 6);
+        woman.texts = [{ day: nextDay, text: letter.text, tone: letter.tone, dateId: letter.dateId || null, about: letter.about || null, node: letter.node || null, reply: null }, ...(woman.texts || [])].slice(0, 6);
       }
     }
     if (woman.wardrobe?.borrowed && nextDay > woman.wardrobe.borrowed.untilDay) {
@@ -3626,7 +3627,10 @@ function markReply(state, womanId, kind) {
   const nightReply = !readingReply && nightName
     ? (NIGHT_REPLY[def.id]?.[kind] || '').replaceAll('{night}', nightName)
     : '';
-  const answer = [ANSWER[def.id]?.[kind] || '', bend, readingReply || nightReply].filter(Boolean).join(' ');
+  const choiceReply = message?.about && message?.node
+    ? CHOICE_REPLY[def.id]?.[message.about]?.[message.node] || ''
+    : '';
+  const answer = [ANSWER[def.id]?.[kind] || '', bend, readingReply || nightReply, choiceReply].filter(Boolean).join(' ');
   const texts = [{ ...message, reply: kind, yours, answer }, ...woman.texts.slice(1)];
   return { ...state, women: { ...state.women, [womanId]: { ...woman, texts } } };
 }

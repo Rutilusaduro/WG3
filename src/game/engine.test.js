@@ -1848,6 +1848,7 @@ test('once the café stairs retire her, the night at home keeps the reading', ()
   assert.equal(afterFilm.women.mira.texts[0].about, 'couch');
   const answered = replyToText({ ...afterFilm, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'mira', 'visit');
   assert.match(answered.state.women.mira.texts[0].answer, /film was an excuse/);
+  assert.match(answered.state.women.mira.texts[0].answer, /fed me and let the film lose/);
   assert.match(answered.state.women.mira.texts[0].answer, /Loom membrane/);
   const softened = replyToText({ ...afterFilm, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'mira', 'gentle');
   assert.match(softened.state.women.mira.texts[0].answer, /You stayed/);
@@ -1889,6 +1890,10 @@ test('the morning after a date names the night', () => {
   assert.match(text, /Black dress, gold at the throat|Satin that is losing|Reinforced black/);
   const replied = replyToText({ ...morning, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'sable', 'visit');
   assert.match(replied.state.women.sable.texts[0].answer, /Last night was the booth/);
+  assert.match(replied.state.women.sable.texts[0].answer, /Come hungry again/);
+  const truthReply = replyToText({ ...truthMorning, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'sable', 'visit');
+  assert.match(truthReply.state.women.sable.texts[0].answer, /truth can stay in the booth/);
+  assert.doesNotMatch(truthReply.state.women.sable.texts[0].answer, /Come hungry again/);
   const rosa = { ...base.women.rosa, phase: 'dating', acceptance: 40, trust: 20, hunger: 10 };
   const market = openDate({ ...base, women: { ...base.women, rosa } }, 'rosa', 'market');
   assert.equal(market.error, undefined);
