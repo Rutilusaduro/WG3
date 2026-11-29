@@ -53,6 +53,7 @@ import {
   RITE_LINES,
   RITE_MAP,
   stepTown,
+  tramView,
   tickerFor,
   TOWN_EVENTS,
 } from '../data/town.js';
@@ -1835,6 +1836,7 @@ export function openPlace(state, placeId, nodeId = null) {
   const place = PLACE_MAP[placeId];
   if (!place) return { state, error: 'That place is not on the map.' };
   if (placeId === 'signal') return openBroadcast(state);
+  if (placeId === 'tram') return openTram(state);
   if (!place.womanId) return { state: go(state, 'home') };
   const woman = state.women[place.womanId];
   if (woman.phase === 'unknown') {
@@ -1852,6 +1854,44 @@ export function openPlace(state, placeId, nodeId = null) {
   const spent = spendSlot(state, place.slot, { kind: 'visit', womanId: place.womanId, placeId });
   if (spent.error) return spent;
   return { state: go(spent.state, 'visit', place.womanId) };
+}
+
+function openTram(state) {
+  if (state.daily?.places?.tram) return { state, error: 'You already took the morning bar.' };
+  const spent = spendSlot(state, 'morning', { kind: 'visit', placeId: 'tram' });
+  if (spent.error) return spent;
+  const next = {
+    ...spent.state,
+    daily: { ...spent.state.daily, places: { ...(spent.state.daily.places || {}), tram: true } },
+  };
+  const level = districtLevel(next.tech?.unlocked || []);
+  const stage = next.town?.crowd || 1;
+  const stuck = stage >= 8;
+  return {
+    state: {
+      ...next,
+      ui: {
+        ...next.ui,
+        mode: 'scene',
+        womanId: null,
+        scene: {
+          kind: 'town',
+          title: 'The tram stop',
+          prose: tramView(level, stage),
+          choices: stuck
+            ? [
+                { label: 'Wait until she asks.', effects: {}, reply: 'You wait. Petra gets a hand from the woman behind her, who is the same width, and the bar finally gives. She does not thank the machine.' },
+                { label: 'Offer a hand.', effects: {}, reply: 'You offer. She looks at the hand, then at your face. “Ask’s enough. Don’t lift me. The bar’s the problem.” She takes the steadying, not the rescue, and goes through.' },
+                { label: 'Let the queue go around.', effects: {}, reply: 'The queue parts around her. She stays with the bar until it learns. You catch the next tram.' },
+              ]
+            : [
+                { label: 'Watch her through.', effects: {}, reply: 'She goes through. The coat is the news. The tram takes her and the morning keeps its old width.' },
+                { label: 'Catch the tram.', effects: {}, reply: 'You tap through behind her. The car is still the old car. It will not stay that way.' },
+              ],
+        },
+      },
+    },
+  };
 }
 
 function openBroadcast(state) {

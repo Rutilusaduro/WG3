@@ -6,6 +6,7 @@ export const PLACES = [
   { id: 'helix', name: 'Helix atrium', womanId: 'liora', slot: 'afternoon', blurb: 'The lab that writes appetite down and then asks consent.' },
   { id: 'apartment', name: 'Your apartment', womanId: null, slot: 'evening', blurb: 'The rooms you actually sleep in.' },
   { id: 'signal', name: 'River Signal', womanId: null, slot: 'evening', blurb: 'The evening desk. Nessa Quill reads the district at the size it has become.' },
+  { id: 'tram', name: 'Tram stop', womanId: null, slot: 'morning', blurb: 'The morning bar. Petra Lang, 41, takes it at the size the district has reached.' },
 ];
 
 export const PLACE_MAP = Object.fromEntries(PLACES.map((place) => [place.id, place]));

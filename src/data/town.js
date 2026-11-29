@@ -81,11 +81,27 @@ export function crowdLine(stage) {
   return 'Every adult woman on the street is vast. The ordinance is no longer a rumor. The street was rebuilt around them.';
 }
 
+export function tramView(level, stage) {
+  const body = stage >= 14
+    ? 'Petra Lang is 41 and the turnstile is a formality she no longer fits, ordinance or not. The coat is a drape. Her belly leads. Thighs meet the posts on both sides. She stops because the bar, even widened, meets her and stays. One hand braces the post. The other rests on the swell. The queue behind her is women of the same measure, waiting without pretending this is unusual.'
+    : stage >= 8
+      ? 'Petra Lang is 41 and fat enough that the morning bar has an opinion. The coat will not close. Her belly meets the steel before her hip finishes the turn. One boot is through. The other is still on the platform. Breath goes loud. She looks at the bar, then at the queue, then at you, and does not apologize.'
+      : stage >= 4
+        ? 'Petra Lang is 41 and the coat is losing an argument at the hip. She turns sideways for the bar. It holds, barely. A soft roll shows above the belt she stopped buckling on the platform. She gets through and tugs the coat once, annoyed at the tug.'
+        : 'Petra Lang is 41 and the coat still buttons. She taps the card, turns through the bar, and is on the tram before the queue notices her. The district has not reached her yet.';
+  const gate = level >= 5
+    ? 'The bar was moved when the ordinance was posted. The new gap is honest. At this size it is still a negotiation, and the negotiation is public.'
+    : stage >= 8
+      ? 'The bar is the old width. It catches her and does not apologize. Nobody has posted the ordinance on this platform yet.'
+      : 'The bar is the old width, and this morning it does not have to prove it.';
+  return `${body}\n\n${gate}`;
+}
+
 export function broadcastView(level, stage) {
   const fit = stage >= 14
     ? 'Nessa Quill is 34 and immobile in the only way a live desk allows. The structural drape shines over a belly that has become the set. The chair is a platform. Breasts rest on the upper swell. She does not stand for the sign-off. An aide holds the copy where her arms can reach it.'
     : stage >= 10
-      ? 'Nessa Quill is 34 and the commissioned wrap is already losing. Her belly rests on the desk and spills past the arms of a chair that was rebuilt once. Thighs spread until the lower frame disappears. Standing for the toss to weather is a production she has started skipping. She is fat on purpose of the city, and she reads that sentence without flinching.'
+      ? 'Nessa Quill is 34 and the commissioned wrap is already losing. Her belly rests on the desk and spills past the arms of a chair that was rebuilt once. Thighs spread until the lower frame disappears. Standing for the toss to weather is a production she has started skipping. She is fat because the city is, and she reads that sentence without flinching.'
       : stage >= 7
         ? 'Nessa Quill is 34 and the evening jacket is open because closed is a lie. Her belly meets the desk. The blouse pulls across her breasts and a gap shows when she turns to the graphic. She is fat, and the copy in front of her is about other women becoming so. She does not suck in.'
         : stage >= 4

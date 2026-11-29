@@ -37,6 +37,7 @@ export function Map({ state, onPlace, onReturn, onFair }) {
               )}
               {!known && place.womanId && <em>Someone keeps this room.</em>}
               {place.id === 'signal' && <em>Nessa Quill, 34 · stage {district.town.anchor.stage}</em>}
+              {place.id === 'tram' && <em>Petra Lang, 41 · stage {district.town.crowd}</em>}
             </button>
           );
         })}

@@ -1399,3 +1399,34 @@ test('the evening desk lets you look at the anchor', () => {
   const stayed = chooseScene(late.state, 0);
   assert.match(presentQueue(stayed.state).prose, /sign-off/);
 });
+
+test('the tram stop can catch a woman who is not yours', () => {
+  let state = newGame('Alex');
+  const early = openPlace(state, 'tram');
+  assert.equal(early.error, undefined);
+  assert.equal(early.state.daily.slots.morning.placeId, 'tram');
+  const earlyProse = resolveScene(early.state).prose;
+  assert.match(earlyProse, /Petra Lang is 41/);
+  assert.match(earlyProse, /coat still buttons/);
+  assert.equal(resolveScene(early.state).choices.length, 2);
+  assert.equal(openPlace(early.state, 'tram').error, 'You already took the morning bar.');
+  const caught = openPlace({
+    ...state,
+    town: { anchor: { name: 'Nessa Quill', age: 34, stage: 10 }, crowd: 9 },
+  }, 'tram');
+  const caughtView = resolveScene(caught.state);
+  assert.match(caughtView.prose, /belly meets the steel/);
+  assert.match(caughtView.prose, /old width/);
+  assert.equal(caughtView.choices.length, 3);
+  const helped = chooseScene(caught.state, 1);
+  assert.match(presentQueue(helped.state).prose, /Don’t lift me/);
+  const wide = openPlace({
+    ...state,
+    tech: { ...state.tech, unlocked: ['district-ordinance'] },
+    town: { anchor: { name: 'Nessa Quill', age: 34, stage: 16 }, crowd: 15 },
+  }, 'tram');
+  const wideProse = resolveScene(wide.state).prose;
+  assert.match(wideProse, /ordinance or not/);
+  assert.match(wideProse, /bar was moved/);
+  assert.match(wideProse, /same measure/);
+});
