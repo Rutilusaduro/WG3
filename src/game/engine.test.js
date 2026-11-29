@@ -2327,6 +2327,16 @@ test('the morning after a date names the night', () => {
   const racks = chooseScene(bakery.state, 0);
   assert.equal(racks.state.women.mira.lastDate.fed, true);
   assert.ok(racks.state.women.mira.hunger < stolen.state.women.mira.hunger);
+  const racksEnding = resolveScene(racks.state).prose;
+  assert.match(racksEnding, /I’m hungry/);
+  assert.match(racksEnding, /so is the racks/);
+  assert.match(racksEnding, /Food first/);
+  const afterRacks = advanceDay({ ...racks.state, ui: { mode: 'home', queue: [], scene: null, womanId: null } });
+  assert.equal(afterRacks.women.mira.hunger, racks.state.women.mira.hunger);
+  assert.equal(reactionTag(afterRacks.women.mira, WOMEN.find((def) => def.id === 'mira')), 'embarrassed');
+  assert.match(afterRacks.women.mira.texts[0].text, /The proofing room can stay what it was/);
+  assert.match(afterRacks.women.mira.texts[0].text, /So can the racks/);
+  assert.doesNotMatch(afterRacks.women.mira.texts[0].text, /Food first/);
   const shelf = openDate({ ...base, women: { ...base.women, mira: hungryMira } }, 'mira', 'shelf');
   assert.equal(shelf.error, undefined);
   const closed = chooseScene(shelf.state, 1);
