@@ -1336,6 +1336,19 @@ test('breakfast names the clothes they actually put on', () => {
   const letThem = chooseScene(helpScene, 0);
   assert.match(presentQueue(letThem.state).prose, /Mira asks, barely|Don’t narrate|turns toward/);
   assert.match(presentQueue(letThem.state).prose, /Knit dress/);
+  const introduced = {
+    ...dressed.state,
+    ui: {
+      ...dressed.state.ui,
+      mode: 'scene',
+      scene: { kind: 'household', beat: 'introduce', key: 'mira-sable', womanId: 'mira', otherId: 'sable' },
+    },
+  };
+  const dinner = chooseScene(introduced, 0);
+  assert.match(presentQueue(dinner.state).prose, /sharper than comfort|Dinner, then/);
+  assert.match(presentQueue(dinner.state).prose, /Mira Chen turns toward Sable Voss/);
+  assert.match(presentQueue(dinner.state).prose, /Satin that is losing/);
+  assert.match(presentQueue(dinner.state).prose, /Mira Chen in Knit dress is the room/);
   const scaled = { ...scene, tech: { ...scene.tech, unlocked: [...(scene.tech?.unlocked || []), 'kitchen-scale'] } };
   const pot = chooseScene(scaled, 2);
   assert.match(presentQueue(pot.state).prose, /large pot/);

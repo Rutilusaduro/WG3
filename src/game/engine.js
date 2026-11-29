@@ -2235,9 +2235,11 @@ function householdChoices(state, scene) {
   }
   if (scene.beat === 'introduce') {
     const pair = copy.PAIRS[scene.key]?.introduce;
+    const ids = [scene.womanId, scene.otherId].filter((id) => id && state.women[id]);
+    const tail = ids.length > 1 ? `\n\n${breakfastTable(state.women, ids)}\n\n${quietExchange(state.women, ids)}` : '';
     return [
-      { label: 'Dinner at your apartment.', effects: { household: 'dinner' }, reply: pair?.replies?.first || 'Dinner, then.' },
-      { label: 'Keep them apart.', effects: { household: 'apart' }, reply: pair?.replies?.second || 'Apart, then.' },
+      { label: 'Dinner at your apartment.', effects: { household: 'dinner' }, reply: `${pair?.replies?.first || 'Dinner, then.'}${tail}` },
+      { label: 'Keep them apart.', effects: { household: 'apart' }, reply: `${pair?.replies?.second || 'Apart, then.'}${tail}` },
     ];
   }
   const source = scene.beat === 'jealousy' && state.bonds?.open ? 'jealousyMild' : scene.beat;
