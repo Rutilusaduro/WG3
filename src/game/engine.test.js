@@ -21,6 +21,7 @@ import {
   householdBeat,
   newGame,
   normalize,
+  openCourt,
   openDate,
   openGesture,
   openIntimacy,
@@ -223,6 +224,23 @@ test('two courtship gestures are enough to ask her out', () => {
   assert.equal(asked.state.ui.scene.beat, 'accept');
   const repeat = openGesture({ ...state, daily: { ...state.daily, woo: {} }, ui: { ...state.ui, mode: 'visit', scene: null } }, 'mira', 'tram');
   assert.equal(repeat.error, 'You already did that for her.');
+});
+
+test('meeting, a refusal, and being stood up name the clothes she has on', () => {
+  let state = newGame('Alex');
+  const owned = buyGarment(state, 'mira', 'mira-6', { silent: true });
+  const dressed = equipGarment(owned.state, 'mira', 'mira-6', { silent: true });
+  const met = resolveScene(openCourt(dressed.state, 'mira', 'meeting').state);
+  assert.match(met.prose, /Knit dress sleeves/);
+  assert.match(met.prose, /The Knit dress slips/);
+  assert.doesNotMatch(met.prose, /cardigan sleeves/);
+  dressed.state.women.mira.phase = 'met';
+  const refused = resolveScene(openCourt(dressed.state, 'mira', 'reject').state);
+  assert.match(refused.prose, /folds the Knit dress/);
+  assert.doesNotMatch(refused.prose, /folds the cardigan/);
+  const missed = resolveScene(openCourt(dressed.state, 'mira', 'stood-up').state);
+  assert.match(missed.prose, /still in the Knit dress/);
+  assert.doesNotMatch(missed.prose, /still in the cardigan/);
 });
 
 test('asking too early is a scene and the phase stays met', () => {

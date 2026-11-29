@@ -2438,10 +2438,16 @@ function courtView(state, scene) {
   const beat = def?.courtScenes?.[scene.beat];
   const node = beat?.nodes?.[scene.nodeId || beat?.start];
   const ctx = makeCtx(state, scene.womanId);
+  const woman = state.women[scene.womanId];
+  const name = garmentName(woman);
+  const dress = (text) => inTheseClothes(resolveText(text, ctx), name);
   return {
     title: def ? def.name : 'Court',
-    prose: resolveText(node?.prose || '', ctx),
-    choices: node?.choices || [],
+    prose: dress(node?.prose || ''),
+    choices: (node?.choices || []).map((choice) => ({
+      ...choice,
+      reply: choice.reply ? dress(choice.reply) : choice.reply,
+    })),
     end: !!node?.end || (node?.choices || []).length === 0,
     womanId: scene.womanId,
     kind: 'court',
