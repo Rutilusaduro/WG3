@@ -1986,6 +1986,12 @@ test('the morning after a date names the night', () => {
   const proudEat = replyToText({ ...afterMeal, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'sable', 'encourage');
   assert.match(proudEat.state.women.sable.texts[0].answer, /I want the hungry booth seen with the plate/);
   assert.doesNotMatch(proudEat.state.women.sable.texts[0].answer, /not the meal/);
+  const proudSlow = replyToText({ ...afterMeal, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'sable', 'slow');
+  assert.match(proudSlow.state.women.sable.texts[0].answer, /Slow is fine/);
+  assert.match(proudSlow.state.women.sable.texts[0].answer, /I still want the booth seen/);
+  assert.match(proudSlow.state.women.sable.texts[0].answer, /I still want the hungry booth seen/);
+  assert.doesNotMatch(proudSlow.state.women.sable.texts[0].answer, /still in me/);
+  assert.doesNotMatch(proudSlow.state.women.sable.texts[0].answer, /Don’t unmake the hungry booth/);
   const deniedBooth = openDate({
     ...base,
     women: {
