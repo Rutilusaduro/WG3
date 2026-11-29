@@ -1291,18 +1291,55 @@ function closestPartner(state) {
   return partnerIds(state)[0] || null;
 }
 
+function firstSentence(text) {
+  const clean = String(text || '').trim();
+  const match = clean.match(/^[\s\S]*?[.!?](?=\s|$)/);
+  return match ? match[0].trim() : clean;
+}
+
+function witness(woman, def) {
+  const stage = woman.stage || 1;
+  const row = def.stages[stage - 1] || {};
+  const worn = wornRecord(woman);
+  const garment = worn ? GARMENT_MAP[worn.id] : null;
+  let clothes = 'Nothing you bought her is on her body.';
+  if (garment) {
+    const fit = worn.ruined ? 'bursts' : garmentFit(worn, stage);
+    if (fit === 'bursts') clothes = `${garment.name} has already failed. The seam is a fact in the room.`;
+    else if (fit === 'strains') clothes = `${garment.name} is holding, and only just.`;
+    else clothes = `${garment.name} still closes. The size you paid for is the size she is wearing.`;
+  }
+  const tag = reactionTag(woman, def);
+  return [clothes, firstSentence(row.mobility), firstSentence(row.clothing), row.reactions?.[tag]].filter(Boolean).join(' ');
+}
+
+function kitchenIds(state, hear) {
+  if (hear.length < 2) return [];
+  if (!hear.every((id) => state.women[id].residence === 'player')) return [];
+  const extra = residentsOf(state).filter((id) => {
+    if (hear.includes(id)) return false;
+    const phase = state.women[id].phase;
+    return phase === 'dating' || phase === 'partner';
+  });
+  extra.sort((a, b) => (state.women[b].affection || 0) - (state.women[a].affection || 0) || a.localeCompare(b));
+  return [...hear, ...extra];
+}
+
 function betweenProse(state, ids) {
-  const [first, second] = ids;
-  const gap = (state.women[first].stage || 1) - (state.women[second].stage || 1);
-  const arranged = Math.abs(gap) >= 2
-    ? ` The room has already arranged itself around ${byId[gap > 0 ? first : second].name}.`
-    : '';
-  const say = (id, otherId) => {
-    const tag = reactionTag(state.women[id], byId[id]);
-    const line = BETWEEN[id]?.[tag] || '';
-    return `${byId[id].name} turns toward ${byId[otherId].name}. ${line}`;
-  };
-  return `They are both home, so the day does not stay two private reports.${arranged}\n\n${say(first, second)}\n\n${say(second, first)}`;
+  const largest = ids.reduce((best, id) => ((state.women[id].stage || 1) > (state.women[best].stage || 1) ? id : best));
+  const smallest = ids.reduce((best, id) => ((state.women[id].stage || 1) < (state.women[best].stage || 1) ? id : best));
+  const gap = (state.women[largest].stage || 1) - (state.women[smallest].stage || 1);
+  const arranged = gap >= 2 ? ` The room has already arranged itself around ${byId[largest].name}.` : '';
+  const opener = ids.length > 2
+    ? 'They are all home, so the day does not stay a private report.'
+    : 'They are both home, so the day does not stay two private reports.';
+  const turns = ids.map((id, index) => {
+    const otherId = ids[(index + 1) % ids.length];
+    const line = BETWEEN[id]?.[reactionTag(state.women[id], byId[id])] || '';
+    const late = index >= 2 ? `${byId[id].name} was in the room for both reports. She answers anyway. ` : '';
+    return `${late}${byId[id].name} turns toward ${byId[otherId].name}. ${line}\n\nWhat she is looking at: ${witness(state.women[otherId], byId[otherId])}`;
+  });
+  return `${opener}${arranged}\n\n${turns.join('\n\n')}`;
 }
 
 export function promoteIfReady(state, track) {
@@ -1381,6 +1418,7 @@ export function takeShift(state, track = 'civilian', slot = 'morning', variantId
   }
   const hear = partnerIds(next).slice(0, 2);
   if (hear.length >= 2) {
+    const kitchen = kitchenIds(next, hear);
     return {
       state: {
         ...withDerived(next),
@@ -1392,9 +1430,7 @@ export function takeShift(state, track = 'civilian', slot = 'morning', variantId
           resume: { mode: 'home', scene: null, womanId: null },
           queue: [
             ...hear.map((id, index) => ({ type: 'ordinary', womanId: id, afterAnother: index > 0 })),
-            ...(hear.every((id) => next.women[id].residence === 'player')
-              ? [{ type: 'between', ids: hear }]
-              : []),
+            ...(kitchen.length >= 2 ? [{ type: 'between', ids: kitchen }] : []),
           ],
         },
       },

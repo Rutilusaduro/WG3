@@ -715,7 +715,7 @@ test('an ordinary shift still comes home to her', () => {
 
 test('two residents answer each other after an ordinary day', () => {
   let state = newGame('Alex');
-  for (const id of ['mira', 'sable']) {
+  for (const id of ['mira', 'sable', 'june']) {
     state.women[id].phase = 'dating';
     state.women[id].residence = 'player';
     state.women[id].acceptance = 8;
@@ -725,26 +725,36 @@ test('two residents answer each other after an ordinary day', () => {
   }
   state.women.mira.affection = 40;
   state.women.sable.affection = 20;
+  state.women.june.affection = 5;
   const day = takeShift(state, 'civilian', 'morning');
   assert.equal(day.state.ui.queue.length, 3);
-  assert.equal(day.state.ui.queue[2].type, 'between');
+  assert.deepEqual(day.state.ui.queue[2].ids, ['mira', 'sable', 'june']);
   const kitchen = advanceQueue(advanceQueue(day.state));
   const shy = presentQueue(kitchen).prose;
-  assert.match(shy, /Mira Voss|Mira/);
-  assert.match(shy, /Sable/);
+  assert.match(shy, /all home/);
   assert.match(shy, /not ready to be looked at beside/);
   assert.match(shy, /arranged itself around Sable/);
+  assert.match(shy, /Satin that is losing has already failed/);
+  assert.match(shy, /back rail/);
+  assert.match(shy, /June Hale was in the room for both reports/);
+  assert.match(shy, /café stairs/);
   kitchen.women.mira.acceptance = 90;
   kitchen.women.mira.trust = 40;
   const proud = presentQueue(kitchen).prose;
   assert.match(proud, /wide chair/);
   assert.notEqual(shy, proud);
+  kitchen.women.sable.stage = 16;
+  const later = presentQueue(kitchen).prose;
+  assert.match(later, /does not stand/);
+  assert.doesNotMatch(later, /back rail/);
   const gained = kitchen.women.mira.totalGained;
   const heard = resolveQueueChoice(kitchen, 1);
   assert.equal(heard.state.women.mira.totalGained, gained);
   assert.equal(heard.state.women.sable.totalGained, kitchen.women.sable.totalGained);
+  assert.equal(heard.state.women.june.totalGained, kitchen.women.june.totalGained);
   assert.equal(heard.state.women.mira.affection, 41);
   assert.equal(heard.state.women.mira.trust, 41);
+  assert.equal(heard.state.women.june.affection, 6);
   assert.match(presentQueue(heard.state).prose, /one table/);
 });
 
