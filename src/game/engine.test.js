@@ -2233,6 +2233,15 @@ test('the morning after a date names the night', () => {
   assert.match(turnedReply.state.women.june.texts[0].answer, /Bring food, not a speech/);
   assert.match(turnedReply.state.women.june.texts[0].answer, /the ridge is still in me/);
   assert.doesNotMatch(turnedReply.state.women.june.texts[0].answer, /The ridge was mine/);
+  const turnedEat = replyToText({ ...turnedMorning, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'june', 'encourage');
+  assert.match(turnedEat.state.women.june.texts[0].answer, /Turning around is not a speech/);
+  assert.match(turnedEat.state.women.june.texts[0].answer, /Bring the food/);
+  assert.match(turnedEat.state.women.june.texts[0].answer, /The ridge is still in me/);
+  assert.doesNotMatch(turnedEat.state.women.june.texts[0].answer, /The ridge was mine/);
+  const turnedSlow = replyToText({ ...turnedMorning, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'june', 'slow');
+  assert.match(turnedSlow.state.women.june.texts[0].answer, /I’m still hungry, and turning around is still in me/);
+  assert.match(turnedSlow.state.women.june.texts[0].answer, /I’m still hungry, and the ridge is still in me/);
+  assert.doesNotMatch(turnedSlow.state.women.june.texts[0].answer, /Don’t undo turning around/);
   const shyClimbed = {
     ...climbed.state,
     women: {
