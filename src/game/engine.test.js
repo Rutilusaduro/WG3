@@ -951,6 +951,11 @@ test('the fair says whether she wanted the crowd to look', () => {
   const proud = resolveScene(state);
   assert.match(proud.prose, /Let them look/);
   assert.notEqual(shy.prose, proud.prose);
+  const dressed = equipGarment(buyGarment(state, 'mira', 'mira-6', { silent: true }).state, 'mira', 'mira-6', { silent: true });
+  dressed.state.ui = { mode: 'scene', scene: { kind: 'fair', attendees: ['mira'] }, queue: [], resume: null, womanId: null };
+  const knit = resolveScene(dressed.state);
+  assert.match(knit.prose, /Knit dress buttoned/);
+  assert.doesNotMatch(knit.prose, /cardigan buttoned/);
 });
 
 test('a promotion knows the woman the work was for', () => {

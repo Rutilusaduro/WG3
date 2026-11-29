@@ -2497,8 +2497,9 @@ export function resolveScene(state) {
   if (scene.kind === 'fair') {
     const lines = (scene.attendees || []).map((id) => {
       const woman = state.women[id];
-      const bandLine = copy.FAIR.lines[id]?.[bandOf(woman.stage)];
-      const mood = copy.FAIR.mood?.[id]?.[reactionTag(woman, byId[id])];
+      const name = garmentName(woman);
+      const bandLine = inTheseClothes(copy.FAIR.lines[id]?.[bandOf(woman.stage)], name);
+      const mood = inTheseClothes(copy.FAIR.mood?.[id]?.[reactionTag(woman, byId[id])], name);
       return [bandLine, mood].filter(Boolean).join(' ');
     }).filter(Boolean);
     return {
