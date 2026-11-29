@@ -1949,8 +1949,12 @@ test('the morning after a date names the night', () => {
   const sable = { ...base.women.sable, phase: 'dating', acceptance: 40, trust: 20, hunger: 10 };
   const booth = openDate({ ...base, women: { ...base.women, sable } }, 'sable', 'vip');
   assert.equal(booth.error, undefined);
+  const boothOpening = resolveScene(booth.state).prose;
+  assert.match(boothOpening, /I want the booth seen/);
+  assert.doesNotMatch(boothOpening, /I want the hungry booth seen/);
   const ended = chooseScene(booth.state, 0);
   assert.equal(ended.state.women.sable.lastDate.id, 'vip');
+  assert.match(resolveScene(ended.state).prose, /I want the hungry booth seen/);
   const morning = advanceDay({ ...ended.state, ui: { mode: 'home', queue: [], scene: null, womanId: null } });
   const text = morning.women.sable.texts[0].text;
   assert.match(text, /I want the booth seen/);

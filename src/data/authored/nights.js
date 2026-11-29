@@ -1,3 +1,46 @@
+export const NIGHT_OPEN = {
+  mira: {
+    embarrassed: '{Night} can stay what it was. Don’t make me rank it yet.',
+    denial: '{Night} is a night. I’m not a different size because we are here.',
+    pride: 'I want {night} seen. Don’t make it a thesis.',
+    hunger: 'I’m hungry, and {night} is already with me. Food is allowed.',
+    dependency: 'I wanted {night}. That’s why you’re here.',
+    defiance: '{Night} is mine. Don’t manage it.',
+  },
+  sable: {
+    embarrassed: '{Night} can stay a night. Don’t recap it for the room.',
+    denial: '{Night} is a night. I didn’t change for it.',
+    pride: 'I want {night} seen. Come look.',
+    hunger: 'I’m hungry, and {night} is already in me. The plate can wait one sentence.',
+    dependency: 'I guessed you would come. {Night} was the reason.',
+    defiance: '{Night} is the show. Don’t manage it.',
+  },
+  june: {
+    embarrassed: '{Night} can stay what it was. No fuss yet.',
+    denial: '{Night} is a night. Nothing about the size changed.',
+    pride: 'I wanted {night} seen. No fuss.',
+    hunger: 'I’m hungry, and {night} is already in me. Food, not a speech.',
+    dependency: 'I waited for {night}. You’re here. That’s the part.',
+    defiance: '{Night} is mine. Don’t manage it.',
+  },
+  liora: {
+    embarrassed: '{Night} can remain what it is. Please do not file it yet.',
+    denial: '{Night} is a night. I am unchanged.',
+    pride: 'I want {night} seen, accurately.',
+    hunger: 'Hunger is already the agenda, and {night} is with it.',
+    dependency: 'I estimated you would come. {Night} was the condition.',
+    defiance: '{Night} stands. Do not manage it.',
+  },
+  rosa: {
+    embarrassed: '{Night} doesn’t need a smaller retelling yet.',
+    denial: '{Night} is a night. The pot is the same pot.',
+    pride: 'I want {night} seen. Sit down and mean it.',
+    hunger: 'I’m starving, and {night} is already in me.',
+    dependency: 'I waited for {night}. You’re here, honey.',
+    defiance: '{Night} already started. Don’t manage it, honey.',
+  },
+};
+
 export const MORNING_FEELING = {
   mira: {
     embarrassed: '{Night} can stay what it was. So can {bit}. Don’t make me rank either.',

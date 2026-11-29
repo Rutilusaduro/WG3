@@ -11,7 +11,7 @@ import { DOOR, FITTING } from '../data/authored/fitting.js';
 import { FIT_SEEN, HEARD, ROOM, WORN } from '../data/authored/worn.js';
 import { GESTURE_MAP } from '../data/authored/gestures.js';
 import { HOME_AFTER, HOME_END, MORNING_AFTER, MORNING_REPLY, READING_FEELING, RIVAL_AFTER, SHELF_AFTER, SHELF_END } from '../data/authored/rivalAfter.js';
-import { CHOICE_AFTER, CHOICE_BIT, CHOICE_REPLY, CHOICE_SHAPE, MORNING_FEELING, NIGHT_AFTER, NIGHT_NAME, NIGHT_REPLY } from '../data/authored/nights.js';
+import { CHOICE_AFTER, CHOICE_BIT, CHOICE_REPLY, CHOICE_SHAPE, MORNING_FEELING, NIGHT_AFTER, NIGHT_NAME, NIGHT_OPEN, NIGHT_REPLY } from '../data/authored/nights.js';
 import {
   ADDED_MASS,
   FINAL_POINTS_CAP,
@@ -2847,6 +2847,18 @@ function careChoices(def, woman) {
   ];
 }
 
+function dateFeeling(woman, def, dateId, nodeId, startId) {
+  const night = NIGHT_NAME[def?.id]?.[dateId];
+  if (!night) return '';
+  const tag = reactionTag(woman, def);
+  if (nodeId === startId) return fillChoice(NIGHT_OPEN[def.id]?.[tag] || '', night);
+  const bit = CHOICE_BIT[def.id]?.[dateId]?.[nodeId];
+  const shape = MORNING_FEELING[def.id]?.[tag];
+  if (!shape || !bit) return '';
+  const titled = bit.charAt(0).toUpperCase() + bit.slice(1);
+  return fillChoice(shape, night).replaceAll('{Bit}', titled).replaceAll('{bit}', bit);
+}
+
 function readingFeelInScene(woman, dateId) {
   if (!(woman?.flags || []).includes('rival-told')) return '';
   const home = (dateId === 'couch' || dateId === 'platform-night') && (woman.stage || 1) >= 12;
@@ -3178,7 +3190,8 @@ export function resolveScene(state) {
       : '';
     const reading = readingAside(woman, date.id, scene.nodeId, date.start);
     const readingFeel = readingFeelInScene(woman, date.id);
-    const prose = [clothes, preface ? dressSpeech(preface, woman, ctx) : '', dressSpeech(node.prose, woman, ctx), reading ? dressSpeech(reading, woman, ctx) : '', readingFeel, room].filter(Boolean).join('\n\n');
+    const feeling = readingFeel ? '' : dateFeeling(woman, def, date.id, scene.nodeId, date.start);
+    const prose = [clothes, preface ? dressSpeech(preface, woman, ctx) : '', dressSpeech(node.prose, woman, ctx), reading ? dressSpeech(reading, woman, ctx) : '', readingFeel, feeling, room].filter(Boolean).join('\n\n');
     const choices = (node.choices || []).map((choice) => ({
       ...choice,
       reply: choice.reply ? dressSpeech(choice.reply, woman, ctx) : choice.reply,
