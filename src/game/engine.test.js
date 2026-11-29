@@ -2189,11 +2189,30 @@ test('the morning after a date names the night', () => {
   const ridge = openDate({ ...base, women: { ...base.women, june } }, 'june', 'ridge');
   assert.equal(ridge.error, undefined);
   const climbed = chooseScene(ridge.state, 0);
+  assert.equal(climbed.state.women.june.lastDate.fed, true);
+  assert.ok(climbed.state.women.june.hunger < 10);
   const juneMorning = advanceDay({ ...climbed.state, ui: { mode: 'home', queue: [], scene: null, womanId: null } });
   assert.equal(reactionTag(juneMorning.women.june, WOMEN.find((def) => def.id === 'june')), 'defiance');
   assert.match(juneMorning.women.june.texts[0].text, /The ridge was mine/);
   assert.match(juneMorning.women.june.texts[0].text, /So was the food at the top/);
   assert.doesNotMatch(juneMorning.women.june.texts[0].text, /The ridge was the date/);
+  assert.ok(juneMorning.women.june.hunger < 10);
+  const hungryJune = { ...base.women.june, phase: 'dating', acceptance: 20, trust: 20, hunger: 80 };
+  const hungryRidge = openDate({ ...base, women: { ...base.women, june: hungryJune } }, 'june', 'ridge');
+  const fedTop = chooseScene(hungryRidge.state, 0);
+  assert.ok(fedTop.state.women.june.hunger < 75);
+  assert.equal(fedTop.state.women.june.lastDate.fed, true);
+  const fedTopEnding = resolveScene(fedTop.state).prose;
+  assert.match(fedTopEnding, /I’m hungry/);
+  assert.match(fedTopEnding, /so is the food at the top/);
+  assert.match(fedTopEnding, /Food\. Not a speech/);
+  const afterRidge = advanceDay({ ...fedTop.state, ui: { mode: 'home', queue: [], scene: null, womanId: null } });
+  assert.ok(afterRidge.women.june.hunger < 75);
+  assert.equal(afterRidge.women.june.hunger, fedTop.state.women.june.hunger);
+  assert.equal(reactionTag(afterRidge.women.june, WOMEN.find((def) => def.id === 'june')), 'defiance');
+  assert.match(afterRidge.women.june.texts[0].text, /The ridge was mine/);
+  assert.match(afterRidge.women.june.texts[0].text, /So was the food at the top/);
+  assert.doesNotMatch(afterRidge.women.june.texts[0].text, /Food\. Not a speech/);
   const shyClimbed = {
     ...climbed.state,
     women: {

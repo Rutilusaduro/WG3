@@ -558,7 +558,7 @@ export const june = {
         a: {
           prose: ({ woman: w }) => `The trailhead smells like wet cedar. {worn} June hands you the spare water. ${w.stage >= 4 ? 'She sets a pace that admits the body she brought, without comment.' : w.stage >= 2 ? 'She walks like she can outrun the fact of the last month.' : 'She is all stride and sun, already ten feet ahead and pretending not to check that you followed.'} “Keep up,” she says. “Or don’t. The view doesn’t need you. I might.”`,
           choices: [
-            { label: 'Keep up and share your food at the top.', next: 'b', effects: { weight: 6, affection: 2, trust: 2 } },
+            { label: 'Keep up and share your food at the top.', next: 'b', effects: W(6, { affection: 2, trust: 2 }) },
             { label: 'Ask to turn around when her breath goes.', next: 'c', effects: { trust: 3, affection: 2, acceptance: 1 } },
           ],
         },
