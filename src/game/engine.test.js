@@ -2213,6 +2213,26 @@ test('the morning after a date names the night', () => {
   assert.match(afterRidge.women.june.texts[0].text, /The ridge was mine/);
   assert.match(afterRidge.women.june.texts[0].text, /So was the food at the top/);
   assert.doesNotMatch(afterRidge.women.june.texts[0].text, /Food\. Not a speech/);
+  const turned = chooseScene(hungryRidge.state, 1);
+  assert.equal(turned.state.women.june.lastDate.fed, undefined);
+  assert.ok(turned.state.women.june.hunger >= 75);
+  const turnedEnding = resolveScene(turned.state).prose;
+  assert.match(turnedEnding, /I’m hungry/);
+  assert.match(turnedEnding, /so is turning around/);
+  assert.match(turnedEnding, /Food\. Not a speech/);
+  assert.doesNotMatch(turnedEnding, /The ridge was mine/);
+  const turnedMorning = advanceDay({ ...turned.state, ui: { mode: 'home', queue: [], scene: null, womanId: null } });
+  assert.ok(turnedMorning.women.june.hunger > turned.state.women.june.hunger);
+  assert.equal(reactionTag(turnedMorning.women.june, WOMEN.find((def) => def.id === 'june')), 'hunger');
+  assert.match(turnedMorning.women.june.texts[0].text, /I’m hungry/);
+  assert.match(turnedMorning.women.june.texts[0].text, /so is turning around/);
+  assert.match(turnedMorning.women.june.texts[0].text, /Food\. Not a speech/);
+  assert.doesNotMatch(turnedMorning.women.june.texts[0].text, /The ridge was mine/);
+  const turnedReply = replyToText({ ...turnedMorning, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'june', 'visit');
+  assert.match(turnedReply.state.women.june.texts[0].answer, /turning around is still in me/);
+  assert.match(turnedReply.state.women.june.texts[0].answer, /Bring food, not a speech/);
+  assert.match(turnedReply.state.women.june.texts[0].answer, /the ridge is still in me/);
+  assert.doesNotMatch(turnedReply.state.women.june.texts[0].answer, /The ridge was mine/);
   const shyClimbed = {
     ...climbed.state,
     women: {
