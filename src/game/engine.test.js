@@ -1411,7 +1411,10 @@ test('the tram stop can catch a woman who is not yours', () => {
   assert.match(earlyProse, /Helen Cho, 36/);
   assert.match(earlyProse, /Marisol Peck, 44/);
   assert.match(earlyProse, /Ruth Adeyemi, 52/);
-  assert.equal(resolveScene(early.state).choices.length, 3);
+  assert.equal(resolveScene(early.state).choices.length, 4);
+  const beside = chooseScene(early.state, 3);
+  assert.match(presentQueue(beside.state).prose, /Marisol Peck, 44, is standing/);
+  assert.match(presentQueue(beside.state).prose, /no story in her yet/);
   const followed = chooseScene(early.state, 2);
   assert.match(presentQueue(followed.state).prose, /Helen Cho, 36, is already seated/);
   assert.match(presentQueue(followed.state).prose, /work coat buttoned/);
@@ -1425,7 +1428,13 @@ test('the tram stop can catch a woman who is not yours', () => {
   assert.match(caughtView.prose, /old width/);
   assert.match(caughtView.prose, /Helen Cho, 36, is stuck one body behind/);
   assert.match(caughtView.prose, /Don’t shove/);
-  assert.equal(caughtView.choices.length, 4);
+  assert.equal(caughtView.choices.length, 6);
+  const office = chooseScene(caught.state, 4);
+  assert.match(presentQueue(office.state).prose, /old door catches the open coat/);
+  assert.match(presentQueue(office.state).prose, /Don’t lift/);
+  const aisle = chooseScene(caught.state, 5);
+  assert.match(presentQueue(aisle.state).prose, /seat will not take her hips/);
+  assert.match(presentQueue(aisle.state).prose, /I’m standing/);
   const walked = chooseScene(caught.state, 3);
   assert.match(presentQueue(walked.state).prose, /bakery door is the old width/);
   assert.match(presentQueue(walked.state).prose, /don’t you lift/i);
@@ -1445,4 +1454,10 @@ test('the tram stop can catch a woman who is not yours', () => {
   const farther = chooseScene(wide.state, 3);
   assert.match(presentQueue(farther.state).prose, /widened with the ordinance/);
   assert.match(presentQueue(farther.state).prose, /Don’t help unless I point/);
+  const officeWide = chooseScene(wide.state, 4);
+  assert.match(presentQueue(officeWide.state).prose, /door was widened/);
+  assert.match(presentQueue(officeWide.state).prose, /don’t come inside/i);
+  const car = chooseScene(wide.state, 5);
+  assert.match(presentQueue(car.state).prose, /aisle did not grow/);
+  assert.match(presentQueue(car.state).prose, /seat lost/);
 });

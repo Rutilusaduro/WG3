@@ -53,6 +53,7 @@ import {
   RITE_LINES,
   RITE_MAP,
   stepTown,
+  tramCompanions,
   tramFollow,
   tramView,
   tickerFor,
@@ -1869,6 +1870,7 @@ function openTram(state) {
   const stage = next.town?.crowd || 1;
   const stuck = stage >= 8;
   const follow = { ...tramFollow(level, stage), effects: {} };
+  const companions = tramCompanions(level, stage).map((choice) => ({ ...choice, effects: {} }));
   return {
     state: {
       ...next,
@@ -1886,11 +1888,13 @@ function openTram(state) {
                 { label: 'Offer a hand.', effects: {}, reply: 'You offer. She looks at the hand, then at your face. “Ask’s enough. Don’t lift me. The bar’s the problem.” She takes the steadying, not the rescue, and goes through.' },
                 { label: 'Let the queue go around.', effects: {}, reply: 'The queue parts around her. She stays with the bar until it learns. You catch the next tram.' },
                 follow,
+                ...companions,
               ]
             : [
                 { label: 'Watch her through.', effects: {}, reply: 'She goes through. The coat is the news. The tram takes her and the morning keeps its old width.' },
                 { label: 'Catch the tram.', effects: {}, reply: 'You tap through behind her. The car is still the old car. It will not stay that way.' },
                 follow,
+                ...companions,
               ],
         },
       },

@@ -134,6 +134,51 @@ export function tramFollow(level, stage) {
   };
 }
 
+export function tramCompanions(level, stage) {
+  const wide = level >= 5;
+  const helen = stage >= 14
+    ? {
+        label: 'Walk Helen as far as the office door.',
+        reply: 'The bar gives, eventually. Helen Cho, 36, lets you walk behind her to a plain office two streets up and no farther. The door was widened and it still meets her belly and the open coat. She stops with one hand on the frame. “I have a shift. Don’t help unless I point. And don’t come inside.”',
+      }
+    : stage >= 8
+      ? wide
+        ? {
+            label: 'Walk Helen as far as the office door.',
+            reply: 'The bar gives. Helen Cho, 36, walks to the office with you behind her. The door is the new width. She passes, coat open, and turns on the threshold. “Don’t come to my work. The door did its job.”',
+          }
+        : {
+            label: 'Walk Helen as far as the office door.',
+            reply: 'The bar gives. Helen Cho, 36, walks two streets to a plain office, and the old door catches the open coat and her belly the way the bar did. She sticks. “Don’t lift. I have a shift. The door can have one minute. You can’t.” She backs out and tries sideways, furious and quiet, until the frame allows her.',
+          }
+      : stage >= 4
+        ? {
+            label: 'Walk Helen as far as the office door.',
+            reply: 'Helen Cho, 36, lets you come as far as a plain office door. She turns sideways. The frame takes the gapped work coat and the new width of her, and then she is in. “That’s the building. This is where you stop.”',
+          }
+        : {
+            label: 'Stand with Marisol.',
+            reply: 'Marisol Peck, 44, is standing in the aisle, coat still closed, a hand on the pole and nothing to confess. She sees you looking and looks at the window instead. There is no story in her yet. The seat would still take her.',
+          };
+  const marisol = stage >= 14
+    ? {
+        label: 'Follow Marisol onto the car.',
+        reply: 'Marisol Peck, 44, is already through the bar and filling the aisle. The pole disappears into her hand and the side of her belly. The widened door let her on. The aisle did not grow. People go around her. “Don’t offer a seat,” she says. “I tried the seat. The seat lost.”',
+      }
+    : stage >= 8
+      ? {
+          label: 'Follow Marisol onto the car.',
+          reply: 'Marisol Peck, 44, is on the far side of the bar, sweater rucked above the swell. She boards. The seat will not take her hips. She stands at the pole, one hand high, breath still loud from the bar. “Don’t offer. I tried. I’m standing.”',
+        }
+      : stage >= 4
+        ? {
+            label: 'Follow Marisol onto the car.',
+            reply: 'Marisol Peck, 44, tugs the sweater down and sits. The seat takes her thighs to the edge and complains. She stays anyway. “Don’t narrate the hip. The hip knows.” Helen and Ruth are still on the platform.',
+          }
+        : null;
+  return [helen, marisol].filter(Boolean);
+}
+
 export function broadcastView(level, stage) {
   const fit = stage >= 14
     ? 'Nessa Quill is 34 and immobile in the only way a live desk allows. The structural drape shines over a belly that has become the set. The chair is a platform. Breasts rest on the upper swell. She does not stand for the sign-off. An aide holds the copy where her arms can reach it.'
