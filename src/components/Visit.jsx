@@ -1,10 +1,27 @@
 import { byId } from '../data/index.js';
-import { PHASE_LABEL } from '../game/constants.js';
+import { PHASE_LABEL, COURT_GATES } from '../game/constants.js';
 import { dateBlock, eventOwner, hasTech, intimacyBlock, seenStage, talkBlock } from '../game/engine.js';
 import { fitOf, rateNames } from '../game/selectors.js';
 import { Portrait } from './Portrait.jsx';
 import { MassLine, Meter, StageTrack } from './Bars.jsx';
 import { Prose } from './Prose.jsx';
+
+function betweenYou(def, woman, day) {
+  if (woman.phase === 'estranged') {
+    return day >= (woman.estrangedUntil || 0)
+      ? 'The days she asked for are over. She might hear you again.'
+      : `She asked for space until day ${woman.estrangedUntil}.`;
+  }
+  const first = def.dates.find((date) => date.tier === 'first');
+  const beenOut = first && (woman.datesDone || []).includes(first.id);
+  const gift = woman.gifted ? ` She kept the ${COURT_GATES[def.id].giftName.toLowerCase()}.` : '';
+  if (woman.phase === 'met') return `You have met. You have not asked to court her.${gift}`;
+  if (woman.phase === 'pursuing' && !beenOut) return `She is letting you court her. The first evening is still ahead.${gift}`;
+  if (woman.phase === 'pursuing') return `You have been out. You could ask her to make this something.${gift}`;
+  if (woman.phase === 'dating') return woman.residence === 'player' ? 'She is dating you, and she already lives here.' : `You are dating. She has not said she will live with you.${gift}`;
+  if (woman.phase === 'partner') return woman.residence === 'player' ? 'She is your partner, and this is her home too.' : `She is your partner. Home is still a question.${gift}`;
+  return '';
+}
 
 export function Visit({ state, onBack, onTalk, onCare, onIntimacy, onEvent, onDate, onFeed, onAsk, onDating, onPartner, onBreak, onGift, onLook, onMoveIn, onWardrobe }) {
   const womanId = state.ui.womanId;
@@ -46,6 +63,7 @@ export function Visit({ state, onBack, onTalk, onCare, onIntimacy, onEvent, onDa
           <h2>{def.name}</h2>
           <p className="phase">{PHASE_LABEL[phase] || phase}</p>
           <p className="bio">{def.bio}</p>
+          <p className="drift">{betweenYou(def, woman, state.day)}</p>
           <MassLine def={def} woman={woman} />
           <StageTrack stage={woman.stage} />
           <p className="fit">{fitOf(woman)}</p>

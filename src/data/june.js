@@ -15,7 +15,7 @@ export const june = {
   metabolism: 5,
   activity: (stage) => (stage <= 4 ? 0.55 : stage <= 7 ? 0.95 : stage <= 9 ? 1.25 : 1.5),
   start: { affection: 14, trust: 18, dependency: 3, acceptance: 6 },
-  bio: 'June Hale keeps the ridge trail and the river gate and a truck that smells like cedar. She is sun-browned, blunt, and built for distance, with a buzzed undercut she does herself and a flannel that has survived three winters. She likes you in the specific way of someone who shows up when the weather turns. She does not like being fussed over. The fuss is going to become necessary, and she will hate that, and then she will ask.',
+  bio: 'June Hale keeps the ridge trail and the river gate and a truck that smells like cedar. She is sun-browned, blunt, and built for distance, with a buzzed undercut she does herself and a flannel that has survived three winters. She does not like being fussed over. Help, if it ever happens, will have to sound like a work order.',
   refuseStrong: '“No.” She puts the vial back in your pocket like a piece of trash she is recycling politely. “I’m not a pen. Don’t write on me. Cook, if you want to be in my day.”',
   refuseExtreme: 'She looks at the rig the way she looks at a unsafe bridge. “That’s a fall. I’m not jumping because you’re curious. Earn it or drop it.”',
   reactions: {

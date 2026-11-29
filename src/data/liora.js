@@ -15,7 +15,7 @@ export const liora = {
   metabolism: 3,
   activity: (stage) => 1 + (stage > 6 ? 0.25 : 0),
   start: { affection: 16, trust: 22, dependency: 8, acceptance: 20 },
-  bio: 'Dr. Liora Venn wrote half the models Ordinance Seven pretends are only models. She is precise, dry, and badly defended against her own curiosity. Silver-brown hair stays in a clip until you take it down. She starts a little soft and talks about bodies as systems until the system is hers and the sentence breaks. She will let you in the lab. She will pretend that is not intimacy. It is.',
+  bio: 'Dr. Liora Venn wrote half the models Ordinance Seven pretends are only models. She is precise, dry, and badly defended against her own curiosity. Silver-brown hair stays in a clip. She starts a little soft and talks about bodies as systems until the system is hers and the sentence breaks. The lab is where she tells the truth by accident.',
   refuseStrong: '“Not without a note in the log.” She caps the vial. “I don’t mind the effect. I mind being an undocumented effect. Ask me as a person, after dinner, and we can renegotiate.”',
   refuseExtreme: 'She looks at the cradle like a diagram she has not consented to enter. “I designed the failure modes. I’m not climbing into one because you find the aesthetic compelling. Build trust. Then bring a waiver I’ll actually sign.”',
   reactions: {

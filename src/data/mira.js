@@ -15,7 +15,7 @@ export const mira = {
   metabolism: 3,
   activity: () => 0.92,
   start: { affection: 20, trust: 16, dependency: 4, acceptance: 8 },
-  bio: 'Mira is halfway through a thesis on appetite in nineteenth-century novels, which she insists is not a confession. She is slight, ink-stained, and careful with chairs. She keeps the late shift at Second Shelf because the café is quiet after ten and the unsold pastry has to go somewhere. She already likes you more than she thinks is wise.',
+  bio: 'Mira is halfway through a thesis on appetite in nineteenth-century novels, which she insists is not a confession. She is slight, ink-stained, and careful with chairs. She keeps the late shift at Second Shelf because the café is quiet after ten and the unsold pastry has to go somewhere.',
   refuseStrong: 'Mira turns the vial in her fingers and gives it back. “I want dinner. I don’t want to be a trial. Not when you look at me like that and I can’t tell which one you’re offering.”',
   refuseExtreme: 'She laughs once, frightened. “That thing is for bodies in the brochures. I’m still trying to button my coat. Ask me when I trust you with the version of me that can’t run.”',
   reactions: {

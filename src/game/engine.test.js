@@ -252,6 +252,43 @@ test('nights pay nothing and a missed visit is a grievance', () => {
   assert.equal(ended.women.mira.affection, affection - 3);
 });
 
+test('a pursuing text can be answered without feeding her', () => {
+  let state = newGame('Alex');
+  state.women.mira.phase = 'pursuing';
+  const before = state.women.mira.totalGained;
+  state.women.mira.texts = [{ day: 1, text: 'The bell works.', tone: 'note', reply: null }];
+  const replied = replyToText(state, 'mira', 'listen');
+  assert.equal(replied.error, undefined);
+  assert.equal(replied.state.women.mira.totalGained, before);
+  assert.equal(replied.state.women.mira.texts[0].reply, 'listen');
+  assert.equal(replied.state.women.mira.pendingVisit, false);
+});
+
+test('she asks for the first date on her own cadence', () => {
+  let state = newGame('Alex');
+  state.women.mira.phase = 'pursuing';
+  state = { ...state, day: 3 };
+  const next = advanceDay(state);
+  const letter = next.women.mira.texts[0];
+  assert.equal(next.day, 4);
+  assert.equal(letter.tone, 'invite');
+  assert.match(letter.text, /regular|tart|close/i);
+  assert.equal(next.women.sable.texts.length, 0);
+});
+
+test('saying yes to her invitation opens the first date', () => {
+  let state = newGame('Alex');
+  state.women.mira.phase = 'pursuing';
+  state.women.mira.texts = [{ day: 1, text: 'Come after close.', tone: 'invite', reply: null }];
+  const replied = replyToText(state, 'mira', 'accept-date');
+  assert.equal(replied.error, undefined);
+  assert.equal(replied.state.ui.scene?.kind, 'date');
+  assert.equal(replied.state.ui.scene?.dateId, 'shelf');
+  assert.equal(replied.state.women.mira.texts[0].reply, 'accept-date');
+  const again = replyToText(replied.state, 'mira', 'accept-date');
+  assert.equal(again.error, 'No message is waiting.');
+});
+
 test('schedules refuse a date while she is working', () => {
   let state = newGame('Alex');
   state.women.rosa.phase = 'dating';

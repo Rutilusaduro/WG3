@@ -15,7 +15,7 @@ export const rosa = {
   metabolism: 6,
   activity: () => 1.2,
   start: { affection: 26, trust: 18, dependency: 16, acceptance: 30 },
-  bio: 'Rosa runs Cazuela, a supper club that smells like chile and orange and the kind of butter people write home about. She is warm, curly, already soft from a life of tasting, and incapable of feeding anyone without feeding herself. She calls you honey when she forgets to be careful. She remembers her mother’s mole by heart and will teach it to you with her hands over yours, which is how she says stay.',
+  bio: 'Rosa runs Cazuela, a supper club that smells like chile and orange and the kind of butter people write home about. She is warm, curly, already soft from a life of tasting, and incapable of feeding anyone without feeding herself. She calls people honey when she forgets to be careful. She remembers her mother’s mole by heart, and teaching it is how she says stay.',
   refuseStrong: 'She puts the vial back in your palm and kisses the knuckle to soften it. “I want the pot, not the needle. If you can’t say it with food, it’s not for my kitchen.”',
   refuseExtreme: '“That thing is for a different kind of hunger.” She shakes her head, curls bouncing. “Ask me when I’ve already said yes with my mouth full. Not before. I’m generous, not careless.”',
   reactions: {

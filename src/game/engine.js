@@ -1,5 +1,6 @@
 import { WOMEN, byId } from '../data/index.js';
 import { copy } from '../data/copy.js';
+import { INVITES } from '../data/authored/letters.js';
 import {
   ADDED_MASS,
   FINAL_POINTS_CAP,
@@ -741,19 +742,35 @@ export function makeCtx(state, womanId) {
   };
 }
 
+function firstDateId(def) {
+  return def.dates.find((date) => date.tier === 'first')?.id || null;
+}
+
+function firstDateDone(def, woman) {
+  const id = firstDateId(def);
+  return !id || (woman.datesDone || []).includes(id);
+}
+
 function textForMorning(def, woman, nextDay, crossed, playerName) {
   if (!TEXTING.has(woman.phase)) return null;
-  if (woman.phase === 'pursuing' && nextDay % 3 !== 0 && !crossed.length) return null;
   const stageNum = crossed.length ? crossed[crossed.length - 1] : woman.stage;
   const band = bandOf(stageNum);
+  if (woman.phase === 'pursuing' && !crossed.length && !firstDateDone(def, woman) && nextDay % 4 === 0) {
+    return { text: INVITES[def.id], tone: 'invite' };
+  }
+  if (woman.phase === 'pursuing' && nextDay % 3 !== 0 && !crossed.length) return null;
   let text = null;
-  if (crossed.length) text = def.stages[stageNum - 1]?.commentary || def.commentary?.[band] || null;
+  let tone = 'note';
+  if (crossed.length) {
+    text = def.stages[stageNum - 1]?.commentary || def.commentary?.[band] || null;
+    tone = 'body';
+  }
   if (!text) {
     const pool = def.texts[band];
     if (!pool?.length) return null;
     text = pool[nextDay % pool.length];
   }
-  return String(text).replaceAll('{you}', playerName || '');
+  return { text: String(text).replaceAll('{you}', playerName || ''), tone };
 }
 
 export function advanceDay(state) {
@@ -781,8 +798,10 @@ export function advanceDay(state) {
       if (woman.stage >= 7 && woman.dependency >= 40 && nextDay % 2 === 0) {
         woman.acceptance = clamp(woman.acceptance + 1, 0, 100);
       }
-      const text = textForMorning(def, woman, nextDay, gained.crossed, state.playerName);
-      if (text) woman.texts = [{ day: nextDay, text, reply: null }, ...(woman.texts || [])].slice(0, 6);
+      const letter = textForMorning(def, woman, nextDay, gained.crossed, state.playerName);
+      if (letter) {
+        woman.texts = [{ day: nextDay, text: letter.text, tone: letter.tone, reply: null }, ...(woman.texts || [])].slice(0, 6);
+      }
     }
     if (woman.wardrobe?.borrowed && nextDay > woman.wardrobe.borrowed.untilDay) {
       const borrowedId = woman.wardrobe.borrowed.id;
@@ -2586,16 +2605,34 @@ export function advanceQueue(state) {
   };
 }
 
+function markReply(state, womanId, kind) {
+  const woman = state.women[womanId];
+  const texts = [{ ...woman.texts[0], reply: kind }, ...woman.texts.slice(1)];
+  return { ...state, women: { ...state.women, [womanId]: { ...woman, texts } } };
+}
+
 export function replyToText(state, womanId, kind) {
+  const def = byId[womanId];
   const woman = state.women[womanId];
   const texts = woman.texts || [];
   if (!texts.length || texts[0].reply) return { state, error: 'No message is waiting.' };
+  if (kind === 'accept-date') {
+    const dateId = firstDateId(def);
+    if (!dateId) return { state, error: 'She did not name an evening.' };
+    const opened = openDate(state, womanId, dateId);
+    if (opened.error) return opened;
+    return { state: markReply(opened.state, womanId, kind) };
+  }
   const effects =
     kind === 'encourage'
       ? { affection: 1, acceptance: 2, dependency: 2, pendingMeal: true, weight: 4, seen: false }
       : kind === 'slow'
         ? { trust: 3, dependency: -3, acceptance: 1, rate: { name: 'Promised pause', mult: 0.7, days: 2 }, seen: false }
-        : { affection: 3, trust: 1, seen: false };
+        : kind === 'listen'
+          ? { affection: 2, trust: 2, seen: false }
+          : kind === 'gentle' || kind === 'raincheck'
+            ? { trust: kind === 'gentle' ? 2 : 1, acceptance: kind === 'gentle' ? 1 : 0, seen: false }
+            : { affection: 3, trust: 1, seen: false };
   let { state: next, crossings } = applyEffects(state, womanId, effects);
   const updated = { ...next.women[womanId], pendingVisit: kind === 'visit' ? true : next.women[womanId].pendingVisit };
   updated.texts = [{ ...updated.texts[0], reply: kind }, ...updated.texts.slice(1)];

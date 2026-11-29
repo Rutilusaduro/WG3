@@ -15,7 +15,7 @@ export const sable = {
   metabolism: 4,
   activity: (stage) => (stage < 6 ? 1 : 1.12),
   start: { affection: 24, trust: 20, dependency: 12, acceptance: 42 },
-  bio: 'Sable built Low Orbit out of a bankrupt lounge and a talent for making people feel chosen. She is already curvy on purpose: hips she dresses for, a laugh that fills a booth, gold at her throat. She treats appetite as hospitality and her own growing body as a long performance she intends to enjoy. She likes you because you don’t ask her to be less, and because you look like you might help her become more.',
+  bio: 'Sable built Low Orbit out of a bankrupt lounge and a talent for making people feel chosen. She is already curvy on purpose: hips she dresses for, a laugh that fills a booth, gold at her throat. She treats appetite as hospitality and her own growing body as a long performance she intends to enjoy. She will not be a secret, and she decides who is allowed past the rope.',
   refuseStrong: 'She flicks the vial back into your palm, smiling. “Darling, I don’t refuse the destination. I refuse a cheap door. Buy me dinner first or bring me the real thing.”',
   refuseExtreme: '“Not yet,” she says, and the yet is a velvet rope. “I want the room watching when I cross that line. Earn the spectacle.”',
   reactions: {
