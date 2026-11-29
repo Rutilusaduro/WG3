@@ -2472,12 +2472,13 @@ export function resolveScene(state) {
     const tag = reactionTag(woman, def);
     const pair = LOOK_EFFECTS[tag] || LOOK_EFFECTS.denial;
     const reply = def.lookReplies?.[tag] || '';
+    const seen = outfitClause(woman);
     return {
       title: 'Look',
       prose: composeLook(state, scene.womanId),
       choices: [
-        { label: 'Say what you see.', effects: pair[0], reply },
-        { label: 'Say nothing and stay.', effects: pair[1], reply },
+        { label: 'Say what you see.', effects: pair[0], reply: `You say what you see. ${seen} ${reply}` },
+        { label: 'Say nothing and stay.', effects: pair[1], reply: `You don’t name it. ${reply}` },
       ],
       end: false,
       womanId: scene.womanId,

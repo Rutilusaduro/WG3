@@ -170,14 +170,14 @@ export const LOOK_REPLIES = {
   },
   sable: {
     embarrassed: '"You caught the unscheduled part. Fine. Fix your face and let me restage it. Sorry is banned."',
-    denial: '"The dress did that, darling, not a crisis. Don’t diagnose me from a seam. Order a drink."',
+    denial: '"The cloth did that, darling, not a crisis. Don’t diagnose me from a seam. Order a drink."',
     pride: '"Look as long as you mean it. I like the size. Clap inside your head if you must, but stay."',
     hunger: '"That look had better come with a tray. I’m hungry. Admiration is a side, not the meal."',
     dependency: '"Yes, I need the arm. Be the arm. Don’t turn a reach into a tragedy with gold in it."',
     defiance: '"You don’t inventory me. Guests look when invited. Were you invited, or did you just arrive?"',
   },
   june: {
-    embarrassed: '"Quit staring. It’s a body in greens. If you need a job, take the log, not the view."',
+    embarrassed: '"Quit staring. It’s a body. If you need a job, take the log, not the view."',
     denial: '"Nothing to see. Uniform’s weird. I’m not a before-and-after. Pass the cup and drop your eyebrows."',
     pride: '"Look if you’re going to. I’m fat and I’m still the one who knows the trail. Don’t applaud."',
     hunger: '"I’m hungry. You can see that without making a face. Share the food or stop hovering over it."',
@@ -194,7 +194,7 @@ export const LOOK_REPLIES = {
   },
   rosa: {
     embarrassed: '"Honey— don’t make the face. If you’re looking, look at the pot. I’m hot and I’m not a table joke."',
-    denial: '"It’s the coat, the steam, the week. I’m not a different woman. Taste this and let the looking go."',
+    denial: '"It’s the steam and the week. I’m not a different woman. Taste this and let the looking go."',
     pride: '"Look all you want. I like the body that got me through service. Then sit down and eat what I made."',
     hunger: '"That look doesn’t feed anybody. I’m hungry. Open your mouth for the spoon or go find your own kitchen."',
     dependency: '"You see I can’t reach it. So reach it. Don’t turn a spoon into a speech about how I used to move."',

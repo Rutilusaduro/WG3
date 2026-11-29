@@ -341,6 +341,14 @@ test('looking names the clothes she has on', () => {
   assert.match(prose, /^Knit dress still closes on her/);
   assert.match(prose, /extra second to stand/);
   assert.doesNotMatch(prose, /cardigan has given up/);
+  const said = chooseScene(look.state, 0);
+  assert.equal(said.error, undefined);
+  assert.match(presentQueue(said.state).prose, /You say what you see/);
+  assert.match(presentQueue(said.state).prose, /Knit dress still closes on her/);
+  assert.equal(said.state.women.mira.totalGained, dressed.state.women.mira.totalGained);
+  const quiet = chooseScene(look.state, 1);
+  assert.match(presentQueue(quiet.state).prose, /You don’t name it/);
+  assert.doesNotMatch(presentQueue(quiet.state).prose, /Knit dress still closes on her/);
   const proudState = {
     ...look.state,
     women: {
