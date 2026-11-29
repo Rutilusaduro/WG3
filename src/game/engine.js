@@ -10,7 +10,7 @@ import { BETWEEN, ORDINARY, SECOND } from '../data/authored/ordinary.js';
 import { DOOR, FITTING } from '../data/authored/fitting.js';
 import { FIT_SEEN, HEARD, ROOM, WORN } from '../data/authored/worn.js';
 import { GESTURE_MAP } from '../data/authored/gestures.js';
-import { HOME_AFTER, HOME_END, MORNING_AFTER, RIVAL_AFTER, SHELF_AFTER, SHELF_END } from '../data/authored/rivalAfter.js';
+import { HOME_AFTER, HOME_END, MORNING_AFTER, MORNING_REPLY, RIVAL_AFTER, SHELF_AFTER, SHELF_END } from '../data/authored/rivalAfter.js';
 import {
   ADDED_MASS,
   FINAL_POINTS_CAP,
@@ -881,7 +881,8 @@ function finishLetter(state, def, woman, nextDay, text, tone, extra = {}) {
   const aside = readingMorning(def, woman, nextDay);
   const body = [text, aside].filter(Boolean).join(' ');
   if (!body) return null;
-  return { text: sealLetter(state, def, woman, nextDay, body), tone, ...extra };
+  const about = aside ? woman.lastDate?.id : null;
+  return { text: sealLetter(state, def, woman, nextDay, body), tone, ...(about ? { about } : {}), ...extra };
 }
 
 function textForMorning(def, woman, nextDay, crossed, playerName, state) {
@@ -940,7 +941,7 @@ export function advanceDay(state) {
       }
       const letter = textForMorning(def, woman, nextDay, gained.crossed, state.playerName, state);
       if (letter) {
-        woman.texts = [{ day: nextDay, text: letter.text, tone: letter.tone, dateId: letter.dateId || null, reply: null }, ...(woman.texts || [])].slice(0, 6);
+        woman.texts = [{ day: nextDay, text: letter.text, tone: letter.tone, dateId: letter.dateId || null, about: letter.about || null, reply: null }, ...(woman.texts || [])].slice(0, 6);
       }
     }
     if (woman.wardrobe?.borrowed && nextDay > woman.wardrobe.borrowed.untilDay) {
@@ -3598,7 +3599,9 @@ function markReply(state, womanId, kind) {
   const message = woman.texts[0];
   const yours = replyChoices(def, woman, message).find((choice) => choice.kind === kind)?.label || 'You answered.';
   const bend = (REPLY_BEND[def.id]?.[reactionTag(woman, def)] || '').replaceAll('{garment}', garmentName(woman) || 'what I have on');
-  const answer = [ANSWER[def.id]?.[kind] || '', bend].filter(Boolean).join(' ');
+  const rivalKind = ['friend', 'go', 'ask'].find((key) => (woman.flags || []).includes(`rival-${key}`)) || 'ask';
+  const remembered = message?.about ? MORNING_REPLY[message.about]?.[rivalKind]?.[kind] : '';
+  const answer = [ANSWER[def.id]?.[kind] || '', bend, remembered].filter(Boolean).join(' ');
   const texts = [{ ...message, reply: kind, yours, answer }, ...woman.texts.slice(1)];
   return { ...state, women: { ...state.women, [womanId]: { ...woman, texts } } };
 }

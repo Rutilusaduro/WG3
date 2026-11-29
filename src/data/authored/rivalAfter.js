@@ -25,6 +25,69 @@ export const SHELF_AFTER = {
   },
 };
 
+export const MORNING_REPLY = {
+  shelf: {
+    friend: {
+      visit: 'Then come. The café is still the room I meant. The annex does not get a second night.',
+      encourage: 'Eat, then. The tray was the point. The poet can stay a poet.',
+      gentle: 'All right. I still liked that you were the one in the room, not him.',
+      slow: 'Slow is fine. Don’t walk it back to the annex. That part is done.',
+    },
+    go: {
+      visit: 'Come by. I did the reading alone. I don’t want the morning to be alone too.',
+      encourage: 'Then eat. The tray was better than the poems, and I want the better one again.',
+      gentle: 'Okay. I went alone once. You don’t have to pay for that with a speech.',
+      slow: 'Slow, then. Just don’t make alone the pace. I already tried that.',
+    },
+    ask: {
+      visit: 'Come. The no is still the no. The café is the yes.',
+      encourage: 'Eat. I refused him and I did not refuse a meal with you.',
+      gentle: 'Good. The no doesn’t need a softer version. Neither does last night.',
+      slow: 'We can slow down. The no stays at the speed I said it.',
+    },
+  },
+  couch: {
+    friend: {
+      visit: 'I’ll be here. The film was an excuse, and I am not embarrassed about the excuse anymore.',
+      encourage: 'Eat, then. The bowl was the better scene. Come hungry.',
+      gentle: 'All right. You stayed. That is the part I wanted written down.',
+      slow: 'Slow is fine. Don’t make the annex the thing we return to.',
+    },
+    go: {
+      visit: 'Come home. I went to the reading without you. I don’t want the day to repeat that.',
+      encourage: 'Then eat. I came home hungry from a room you weren’t in. Fix the second part.',
+      gentle: 'Okay. I said the morning report. You don’t have to grade it.',
+      slow: 'Slow, then. Just be in the room. I already did a night without you.',
+    },
+    ask: {
+      visit: 'Come back. The blanket was the part I wanted. The no can stay in the other room.',
+      encourage: 'Eat. The no did not come with food. You can.',
+      gentle: 'Good. I don’t need the no restated. I needed you to hear it once.',
+      slow: 'Slow is allowed. The no is not up for a slower vote.',
+    },
+  },
+  'platform-night': {
+    friend: {
+      visit: 'Come to this side. A chair held me once. You held the night. I know the difference.',
+      encourage: 'Feed me, then. The report was sweeter than the back row. Do it again.',
+      gentle: 'All right. I slept. That is the whole thanks. Don’t decorate it.',
+      slow: 'Slow is fine. I can’t chase a faster plan. You already know why.',
+    },
+    go: {
+      visit: 'Come. I left a reading hungry. I don’t want a morning with the same ending.',
+      encourage: 'Then feed the report. The reading didn’t. You did.',
+      gentle: 'Okay. I said I slept fed. You can leave it there.',
+      slow: 'Slow. The platform isn’t going anywhere. I already know which night was worse.',
+    },
+    ask: {
+      visit: 'Come where I can reach you. The doorway is gone. You aren’t.',
+      encourage: 'Eat. Waking up agrees with the no, and it agrees with breakfast more.',
+      gentle: 'Good. The no doesn’t need a speech on top of a wash.',
+      slow: 'Slow is the only speed I have. The no stays quick. Those are different.',
+    },
+  },
+};
+
 export const MORNING_AFTER = {
   shelf: {
     friend: 'Last night was the café, not the annex. I’m glad you were the one in the room.',

@@ -1845,6 +1845,12 @@ test('once the café stairs retire her, the night at home keeps the reading', ()
   assert.match(afterFilm.women.mira.texts[0].text, /film was an excuse/);
   assert.match(afterFilm.women.mira.texts[0].text, /Loom membrane/);
   assert.match(afterFilm.women.mira.texts[0].text, /It still closes/);
+  assert.equal(afterFilm.women.mira.texts[0].about, 'couch');
+  const answered = replyToText({ ...afterFilm, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'mira', 'visit');
+  assert.match(answered.state.women.mira.texts[0].answer, /film was an excuse/);
+  assert.match(answered.state.women.mira.texts[0].answer, /Loom membrane/);
+  const softened = replyToText({ ...afterFilm, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'mira', 'gentle');
+  assert.match(softened.state.women.mira.texts[0].answer, /You stayed/);
   const dayAfter = advanceDay({ ...afterFilm, ui: { mode: 'home', queue: [], scene: null, womanId: null } });
   assert.doesNotMatch(dayAfter.women.mira.texts[0].text, /film was an excuse/);
   const earlyNote = advanceDay({
@@ -1859,4 +1865,7 @@ test('once the café stairs retire her, the night at home keeps the reading', ()
   const afterWash = advanceDay({ ...washed.state, ui: { mode: 'home', queue: [], scene: null, womanId: null } });
   assert.match(afterWash.women.mira.texts[0].text, /Waking up still agrees/);
   assert.match(afterWash.women.mira.texts[0].text, /Loom membrane/);
+  const fed = replyToText({ ...afterWash, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'mira', 'encourage');
+  assert.match(fed.state.women.mira.texts[0].answer, /agrees with breakfast/);
+  assert.match(fed.state.women.mira.texts[0].answer, /Loom membrane/);
 });
