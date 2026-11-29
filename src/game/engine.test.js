@@ -1843,6 +1843,7 @@ test('once the café stairs retire her, the night at home keeps the reading', ()
   assert.match(resolveScene(report.state).prose, /no was the first page/);
   const afterFilm = advanceDay({ ...bowl.state, ui: { mode: 'home', queue: [], scene: null, womanId: null } });
   assert.match(afterFilm.women.mira.texts[0].text, /film was an excuse/);
+  assert.match(afterFilm.women.mira.texts[0].text, /Don’t recap the reading harder than I did/);
   assert.match(afterFilm.women.mira.texts[0].text, /Loom membrane/);
   assert.match(afterFilm.women.mira.texts[0].text, /It still closes/);
   assert.equal(afterFilm.women.mira.texts[0].about, 'couch');
@@ -1850,6 +1851,17 @@ test('once the café stairs retire her, the night at home keeps the reading', ()
   assert.match(answered.state.women.mira.texts[0].answer, /film was an excuse/);
   assert.match(answered.state.women.mira.texts[0].answer, /fed me and let the film lose/);
   assert.match(answered.state.women.mira.texts[0].answer, /Don’t recap the reading harder than I did/);
+  const hungryFilmMorning = advanceDay({
+    ...bowl.state,
+    ui: { mode: 'home', queue: [], scene: null, womanId: null },
+    women: {
+      ...bowl.state.women,
+      mira: { ...bowl.state.women.mira, hunger: 80 },
+    },
+  });
+  assert.match(hungryFilmMorning.women.mira.texts[0].text, /film was an excuse/);
+  assert.match(hungryFilmMorning.women.mira.texts[0].text, /The reading is not the meal/);
+  assert.doesNotMatch(hungryFilmMorning.women.mira.texts[0].text, /Don’t recap the reading harder/);
   const hungryFilm = {
     ...afterFilm,
     women: {

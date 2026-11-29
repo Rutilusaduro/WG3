@@ -903,10 +903,11 @@ function feltMorning(def, woman, nextDay) {
 
 function finishLetter(state, def, woman, nextDay, text, tone, extra = {}) {
   const aside = readingMorning(def, woman, nextDay);
+  const readingFeel = aside ? (READING_FEELING[reactionTag(woman, def)] || '') : '';
   const felt = aside ? '' : feltMorning(def, woman, nextDay);
   const night = aside || felt ? '' : nightAfter(def, woman, nextDay);
   const choice = felt ? '' : choiceAfter(def, woman, nextDay);
-  const body = [text, aside, felt, night, choice].filter(Boolean).join(' ');
+  const body = [text, aside, readingFeel, felt, night, choice].filter(Boolean).join(' ');
   if (!body) return null;
   const about = aside || felt || night || choice ? woman.lastDate?.id : null;
   const node = about && woman.lastDate?.node ? woman.lastDate.node : null;
