@@ -3634,21 +3634,22 @@ function fillChoice(shape, bit) {
     .replaceAll('{night}', bit);
 }
 
+const FEELING_KEYS = {
+  defiance: { gentle: 'defiance', visit: 'visitDefiance', slow: 'slowDefiance', listen: 'listenDefiance', encourage: 'encourageDefiance' },
+  pride: { visit: 'visitPride', slow: 'slowPride', listen: 'listenPride', encourage: 'encouragePride' },
+  hunger: { visit: 'visitHunger', slow: 'slowHunger', listen: 'listenHunger', encourage: 'encourageHunger' },
+  denial: { gentle: 'gentleDenial', visit: 'visitDenial', slow: 'slowDenial', listen: 'listenDenial' },
+  dependency: { gentle: 'gentleDependency', visit: 'visitDependency', slow: 'slowDependency', listen: 'listenDependency' },
+};
+
 function feelingKey(kind, tag) {
-  if (tag === 'defiance') {
-    if (kind === 'gentle') return 'defiance';
-    if (kind === 'visit' || kind === 'slow' || kind === 'listen' || kind === 'encourage') return `${kind}Defiance`;
-  }
-  if (tag === 'pride' && (kind === 'visit' || kind === 'slow' || kind === 'listen' || kind === 'encourage')) {
-    return `${kind}Pride`;
-  }
-  return kind;
+  return FEELING_KEYS[tag]?.[kind] || kind;
 }
 
 function choiceReplyLine(def, about, node, kind, tag) {
   const plain = about && node ? CHOICE_REPLY[def.id]?.[about]?.[node] || '' : '';
   if (!about || !node || kind === 'accept-date') return plain;
-  if (kind === 'visit' && tag !== 'defiance' && tag !== 'pride') return plain;
+  if (kind === 'visit' && feelingKey('visit', tag) === 'visit') return plain;
   const bit = CHOICE_BIT[def.id]?.[about]?.[node];
   const shapeKey = feelingKey(kind, tag);
   const shape = CHOICE_SHAPE[def.id]?.[shapeKey] || CHOICE_SHAPE[def.id]?.[kind];

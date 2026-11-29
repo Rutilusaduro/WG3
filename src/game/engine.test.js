@@ -1896,6 +1896,14 @@ test('the morning after a date names the night', () => {
   assert.match(hungryMorning.women.sable.texts[0].text, /I’m hungry/);
   assert.match(hungryMorning.women.sable.texts[0].text, /so is the hungry booth/);
   assert.doesNotMatch(hungryMorning.women.sable.texts[0].text, /Come look/);
+  const hungryReply = replyToText({ ...hungryMorning, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'sable', 'visit');
+  assert.match(hungryReply.state.women.sable.texts[0].answer, /still in me/);
+  assert.match(hungryReply.state.women.sable.texts[0].answer, /Bring the plate/);
+  assert.doesNotMatch(hungryReply.state.women.sable.texts[0].answer, /I want the booth seen/);
+  assert.doesNotMatch(hungryReply.state.women.sable.texts[0].answer, /Last night was the booth/);
+  const hungryEat = replyToText({ ...hungryMorning, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'sable', 'encourage');
+  assert.match(hungryEat.state.women.sable.texts[0].answer, /not the meal/);
+  assert.doesNotMatch(hungryEat.state.women.sable.texts[0].answer, /seen with the plate/);
   const deniedSable = {
     ...ended.state,
     women: {
@@ -1906,6 +1914,9 @@ test('the morning after a date names the night', () => {
   const deniedMorning = advanceDay({ ...deniedSable, ui: { mode: 'home', queue: [], scene: null, womanId: null } });
   assert.match(deniedMorning.women.sable.texts[0].text, /The hungry booth was what we did/);
   assert.match(deniedMorning.women.sable.texts[0].text, /didn’t change for a text/);
+  const deniedReply = replyToText({ ...deniedMorning, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'sable', 'visit');
+  assert.match(deniedReply.state.women.sable.texts[0].answer, /didn’t change for the text/);
+  assert.doesNotMatch(deniedReply.state.women.sable.texts[0].answer, /I want the booth seen/);
   const dependentSable = {
     ...ended.state,
     women: {
@@ -1916,6 +1927,10 @@ test('the morning after a date names the night', () => {
   const dependentMorning = advanceDay({ ...dependentSable, ui: { mode: 'home', queue: [], scene: null, womanId: null } });
   assert.match(dependentMorning.women.sable.texts[0].text, /I guessed the hour and waited/);
   assert.match(dependentMorning.women.sable.texts[0].text, /The hungry booth was the part/);
+  const dependentReply = replyToText({ ...dependentMorning, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'sable', 'visit');
+  assert.match(dependentReply.state.women.sable.texts[0].answer, /I waited/);
+  assert.match(dependentReply.state.women.sable.texts[0].answer, /The hungry booth was the part/);
+  assert.doesNotMatch(dependentReply.state.women.sable.texts[0].answer, /I want the booth seen/);
   assert.match(text, /Black dress, gold at the throat|Satin that is losing|Reinforced black/);
   const replied = replyToText({ ...morning, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'sable', 'visit');
   assert.match(replied.state.women.sable.texts[0].answer, /I want the booth seen/);
