@@ -1934,7 +1934,9 @@ test('the morning after a date names the night', () => {
   assert.equal(reactionTag(juneMorning.women.june, WOMEN.find((def) => def.id === 'june')), 'defiance');
   const unmanaged = replyToText({ ...juneMorning, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'june', 'gentle');
   assert.match(unmanaged.state.women.june.texts[0].answer, /The food at the top was mine/);
+  assert.match(unmanaged.state.women.june.texts[0].answer, /The ridge was mine/);
   assert.doesNotMatch(unmanaged.state.women.june.texts[0].answer, /The food at the top can stay what it was/);
+  assert.doesNotMatch(unmanaged.state.women.june.texts[0].answer, /ridge can stay what it was/);
   const shyJune = {
     ...juneMorning,
     women: {
@@ -1945,5 +1947,7 @@ test('the morning after a date names the night', () => {
   assert.equal(reactionTag(shyJune.women.june, WOMEN.find((def) => def.id === 'june')), 'embarrassed');
   const shyJuneReply = replyToText({ ...shyJune, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'june', 'gentle');
   assert.match(shyJuneReply.state.women.june.texts[0].answer, /The food at the top can stay what it was/);
+  assert.match(shyJuneReply.state.women.june.texts[0].answer, /ridge can stay what it was/);
   assert.doesNotMatch(shyJuneReply.state.women.june.texts[0].answer, /The food at the top was mine/);
+  assert.doesNotMatch(shyJuneReply.state.women.june.texts[0].answer, /The ridge was mine/);
 });

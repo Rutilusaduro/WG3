@@ -3615,7 +3615,11 @@ export function replyChoices(def, woman, message) {
 
 function fillChoice(shape, bit) {
   const titled = bit.charAt(0).toUpperCase() + bit.slice(1);
-  return shape.replaceAll('{Choice}', titled).replaceAll('{choice}', bit);
+  return shape
+    .replaceAll('{Choice}', titled)
+    .replaceAll('{choice}', bit)
+    .replaceAll('{Night}', titled)
+    .replaceAll('{night}', bit);
 }
 
 function choiceReplyLine(def, about, node, kind, tag) {
@@ -3633,16 +3637,17 @@ function markReply(state, womanId, kind) {
   const woman = state.women[womanId];
   const message = woman.texts[0];
   const yours = replyChoices(def, woman, message).find((choice) => choice.kind === kind)?.label || 'You answered.';
-  const bend = (REPLY_BEND[def.id]?.[reactionTag(woman, def)] || '').replaceAll('{garment}', garmentName(woman) || 'what I have on');
+  const tag = reactionTag(woman, def);
+  const bend = (REPLY_BEND[def.id]?.[tag] || '').replaceAll('{garment}', garmentName(woman) || 'what I have on');
   const rivalKind = ['friend', 'go', 'ask'].find((key) => (woman.flags || []).includes(`rival-${key}`));
   const readingReply = message?.about && (woman.flags || []).includes('rival-told') && rivalKind
     ? MORNING_REPLY[message.about]?.[rivalKind]?.[kind]
     : '';
   const nightName = message?.about ? NIGHT_NAME[def.id]?.[message.about] : '';
-  const nightReply = !readingReply && nightName
-    ? (NIGHT_REPLY[def.id]?.[kind] || '').replaceAll('{night}', nightName)
-    : '';
-  const choiceReply = choiceReplyLine(def, message?.about, message?.node, kind, reactionTag(woman, def));
+  const nightKey = kind === 'gentle' && tag === 'defiance' ? 'defiance' : kind;
+  const nightShape = NIGHT_REPLY[def.id]?.[nightKey] || NIGHT_REPLY[def.id]?.[kind] || '';
+  const nightReply = !readingReply && nightName ? fillChoice(nightShape, nightName) : '';
+  const choiceReply = choiceReplyLine(def, message?.about, message?.node, kind, tag);
   const answer = [ANSWER[def.id]?.[kind] || '', bend, readingReply || nightReply, choiceReply].filter(Boolean).join(' ');
   const texts = [{ ...message, reply: kind, yours, answer }, ...woman.texts.slice(1)];
   return { ...state, women: { ...state.women, [womanId]: { ...woman, texts } } };
