@@ -8,7 +8,7 @@ export function Household({ state }) {
   return (
     <main className="panel-page">
       <p className="kicker">Household</p>
-      <h2>Who sleeps here.</h2>
+      <h2>Who lives here</h2>
       <p>Capacity {homeCapacity(state)}. {residents.length === 0 ? 'The rooms are still only yours.' : `${residents.length} here.`}</p>
       <div className="date-list">
         {residents.map((id) => {

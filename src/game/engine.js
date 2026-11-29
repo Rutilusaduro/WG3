@@ -3664,26 +3664,26 @@ export function advanceQueue(state) {
 export function replyChoices(def, woman, message) {
   if (message?.tone === 'invite' || message?.tone === 'plan') {
     return [
-      { kind: 'accept-date', label: message.tone === 'plan' ? 'Yes. That evening.' : 'Yes. Tonight, if you mean it.' },
-      { kind: 'raincheck', label: 'Not tonight. Ask me again.' },
+      { kind: 'accept-date', label: 'Yes' },
+      { kind: 'raincheck', label: 'Not tonight' },
     ];
   }
   if (woman.phase === 'pursuing') {
     return [
       { kind: 'visit', label: 'I’ll come by.' },
       { kind: 'listen', label: 'Tell me the rest.' },
-      { kind: 'gentle', label: 'No pressure. I’m here.' },
+      { kind: 'gentle', label: 'No pressure' },
     ];
   }
   const tag = reactionTag(woman, def);
   const size =
     tag === 'pride' || tag === 'hunger'
-      ? { kind: 'encourage', label: 'Eat. I like you like this.' }
-      : { kind: 'gentle', label: tag === 'defiance' ? 'I won’t manage you.' : 'You don’t have to shrink for me.' };
+      ? { kind: 'encourage', label: 'Eat with me' }
+      : { kind: 'gentle', label: 'No pressure' };
   return [
-    { kind: 'visit', label: woman.residence === 'player' ? 'I’ll be home.' : 'I miss you. I’m coming.' },
+    { kind: 'visit', label: woman.residence === 'player' ? 'I’ll be home' : 'I’ll come over' },
     size,
-    { kind: 'slow', label: 'We can slow down.' },
+    { kind: 'slow', label: 'Slow down' },
   ];
 }
 

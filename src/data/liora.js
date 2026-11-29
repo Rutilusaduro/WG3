@@ -551,15 +551,15 @@ export const liora = {
       id: 'lab-tour',
       title: 'After-hours lab',
       cost: 0,
-      blurb: 'A tour that becomes a confession with better lighting.',
+      blurb: 'She shows you the lab after hours.',
       start: 'a',
       locked: () => null,
       nodes: {
         a: {
           prose: ({ woman: w }) => `The lab after hours hums. {worn} Liora badges you in and pretends the tour is educational. ${w.stage >= 9 ? 'She is in the chair she specced, immense, and the tour is a circuit of her hand and her voice.' : w.stage >= 5 ? 'Her stomach leads her around the bench by a second.' : 'She is crisp and already soft at the waist, narrating machines so she doesn’t have to narrate the way she looks at you.'} “Ask a real question,” she says. “Or touch a real person. The machines are documented.”`,
           choices: [
-            { label: 'Ask about the work. Mean her.', next: 'b', effects: { trust: 3, affection: 2, acceptance: 1 } },
-            { label: 'Skip to the break fridge and the real person.', next: 'c', effects: { weight: 8, affection: 2, dependency: 1, acceptance: 1, hunger: -8 } },
+            { label: 'Ask about her work', next: 'b', effects: { trust: 3, affection: 2, acceptance: 1 } },
+            { label: 'Raid the fridge', next: 'c', effects: { weight: 8, affection: 2, dependency: 1, acceptance: 1, hunger: -8 } },
           ],
         },
         b: { end: true, prose: 'She answers as if you are the only peer she respects. Somewhere in the answer her hand finds yours. “Tour’s over,” she says. “Come home before I start measuring the evening.”' },
@@ -568,17 +568,17 @@ export const liora = {
     },
     {
       id: 'trial-dinner',
-      title: 'Controlled dinner',
+      title: 'Dinner',
       cost: 22,
-      blurb: 'A meal with a hypothesis she will abandon.',
+      blurb: 'Dinner. She brought a notebook.',
       start: 'a',
       locked: () => null,
       nodes: {
         a: {
           prose: ({ woman: w }) => `She arrives with a small notebook and the intention to log bites. ${w.stage >= 8 ? 'The notebook closes when the chair has to be rearranged around her belly. She laughs, caught.' : w.stage >= 4 ? 'The notebook lasts until the bread. Her stomach already presses the table.' : 'She logs two bites and then looks at your mouth and forgets the column headings.'} “This is a terrible study,” she says, hopeful.`,
           choices: [
-            { label: 'Ruin the study. Order more.', next: 'b', effects: { weight: 16, affection: 3, dependency: 2, acceptance: 2, hunger: -18 } },
-            { label: 'Close the notebook yourself.', next: 'c', effects: { trust: 3, affection: 3, weight: 6 } },
+            { label: 'Order more', next: 'b', effects: { weight: 16, affection: 3, dependency: 2, acceptance: 2, hunger: -18 } },
+            { label: 'Close the notebook', next: 'c', effects: { trust: 3, affection: 3, weight: 6 } },
           ],
         },
         b: { end: true, prose: 'More arrives. The hypothesis dies of joy. She eats until her eyes shine and the notebook is under her bag like a shameful small animal. “Take me home,” she says. “I’m an n of one and I want to be touched.”' },
@@ -587,19 +587,19 @@ export const liora = {
     },
     {
       id: 'overnight-obs',
-      title: 'Overnight observation',
+      title: 'Overnight',
       cost: 12,
-      blurb: 'Her phrase. Your bed or hers. The data is the staying.',
+      blurb: 'Stay the night.',
       start: 'a',
-      locked: (w) => (w.trust < 18 ? 'She wants more trust before an overnight. Eat with her. Let her keep the notebook if she needs it.' : null),
+      locked: (w) => (w.trust < 18 ? 'She wants more trust first.' : null),
       nodes: {
         a: {
           prose: ({ woman: w }) => w.stage >= 10
             ? 'Observation, she calls it, already on the platform, membrane loosened, watching you brush your teeth in her bathroom as if this is the improbable result. “Stay in the frame,” she says. “The frame is the bed. And the morning.”'
             : 'She has made the bed with unnecessary precision, a tell. “Overnight observation,” she says, clipping her hair up and then taking it down because you like it down. “If I get shy, feed me. If I get precise, kiss me.”',
           choices: [
-            { label: 'Stay the night and cook a reckless breakfast.', next: 'b', effects: { weight: 12, affection: 3, trust: 2, dependency: 2, acceptance: 1, hunger: -14 } },
-            { label: 'Stay, and make the night mostly quiet.', next: 'c', effects: { trust: 4, affection: 3, acceptance: 2 } },
+            { label: 'Cook breakfast', next: 'b', effects: { weight: 12, affection: 3, trust: 2, dependency: 2, acceptance: 1, hunger: -14 } },
+            { label: 'Keep it quiet', next: 'c', effects: { trust: 4, affection: 3, acceptance: 2 } },
           ],
         },
         b: { end: true, prose: 'Breakfast is reckless. She eats in your shirt or in nothing, depending on the year of her body, and logs nothing. “Observation complete,” she says, mouth full. “Finding: I sleep better when you’re the confound.”' },
@@ -608,17 +608,17 @@ export const liora = {
     },
     {
       id: 'apartment',
-      title: 'Data night at home',
+      title: 'Night at her place',
       cost: 0,
-      blurb: 'Screens off. The only instrument is attention.',
+      blurb: 'Screens off. Dinner at home.',
       start: 'a',
-      locked: (w) => (w.affection < 14 ? 'She is not ready to turn the screens off. Give the lab a little more time.' : null),
+      locked: (w) => (w.affection < 14 ? 'Not yet. She isn’t ready to turn the screens off.' : null),
       nodes: {
         a: {
           prose: ({ woman: w }) => `Her apartment smells like paper and orange oil. {worn} ${w.stage >= 9 ? 'You cook. She occupies the chair and directs salt with a finger she can still lift, magnificent and specific.' : w.stage >= 5 ? 'The curve of her is the brightest thing in the room.' : 'She pours wine and immediately forgets to drink it because you are in her kitchen.'} “No screens,” she says. “If I reach for one, pin my wrist kindly.”`,
           choices: [
-            { label: 'Cook too much. Pin nothing but her attention.', next: 'b', effects: { weight: 14, affection: 3, dependency: 2, acceptance: 2, hunger: -14 } },
-            { label: 'Cook, then read to her.', next: 'c', effects: { trust: 3, affection: 3, weight: 4 } },
+            { label: 'Cook too much', next: 'b', effects: { weight: 14, affection: 3, dependency: 2, acceptance: 2, hunger: -14 } },
+            { label: 'Cook, then read', next: 'c', effects: { trust: 3, affection: 3, weight: 4 } },
           ],
         },
         b: { end: true, prose: 'Too much is correct. She eats, then pulls you in, tasting like the sauce and the decision to leave the screen dark. “Kindness noted,” she says. “Replicate until I believe it.”' },
@@ -627,13 +627,13 @@ export const liora = {
     },
     {
       id: 'protocol',
-      title: 'Full protocol',
+      title: 'Protocol night',
       cost: 28,
-      blurb: 'A clinic night she designed and is finally willing to enter.',
+      blurb: 'The clinic night she designed.',
       start: 'a',
       locked: (w, state) => {
         if ((state.clinicTier || 0) < 2 && !w.flags.includes('waiver') && !w.flags.includes('subject_zero')) {
-          return 'She wants clearance or a signed waiver before she puts herself in the full protocol.';
+          return 'Needs clearance, or a signed waiver.';
         }
         return null;
       },
@@ -641,8 +641,8 @@ export const liora = {
         a: {
           prose: 'The clinic after hours is her cathedral and her dare. Liora has booked a room with a cradle and a bed and a lock. “Full protocol,” she says, and the voice is thinner than the phrase. “You administer. I retain the right to stop. I do not intend to stop. I intend to be brave with a witness.”',
           choices: [
-            { label: 'Administer. Stay the witness.', next: 'b', effects: { weight: 24, dependency: 3, affection: 3, acceptance: 3, trust: 2, flag: 'subject_zero', hunger: -18 } },
-            { label: 'Skip the cradle. Be the witness in the bed only.', next: 'c', effects: { trust: 4, affection: 4, acceptance: 2, weight: 8 } },
+            { label: 'Run the protocol', next: 'b', effects: { weight: 24, dependency: 3, affection: 3, acceptance: 3, trust: 2, flag: 'subject_zero', hunger: -18 } },
+            { label: 'Skip the machine', next: 'c', effects: { trust: 4, affection: 4, acceptance: 2, weight: 8 } },
           ],
         },
         b: { end: true, prose: 'The line runs. She holds your hand and eats and watches your face more than the monitors she insisted be on. At the end she is flushed, heavier, and smiling like a woman who survived her own idea. “Stop the log,” she says. “Start the part where you take me home.”' },
@@ -653,15 +653,15 @@ export const liora = {
       id: 'dictation',
       title: 'Dictation night',
       cost: 0,
-      blurb: 'Late-stage: she talks, you type, the evening feeds itself.',
+      blurb: 'She dictates. You type.',
       start: 'a',
-      locked: (w) => (w.stage < 8 ? 'She can still reach her own keyboard. Let her. The dictation nights are for later.' : null),
+      locked: (w) => (w.stage < 8 ? 'Not yet. She can still reach her own keyboard.' : null),
       nodes: {
         a: {
           prose: 'A microphone, a tray, her. “We will do the paragraph,” Liora says, “and we will do the meal, and you will not let either one turn me into a project. I am the author. You are the hands. Begin.”',
           choices: [
-            { label: 'Type, then feed her until the author is content.', next: 'b', effects: { weight: 16, affection: 3, dependency: 2, trust: 3, acceptance: 2, hunger: -16 } },
-            { label: 'Type, then close the machine and wash her hair.', next: 'c', effects: { trust: 4, affection: 4, acceptance: 3 } },
+            { label: 'Type, then feed her', next: 'b', effects: { weight: 16, affection: 3, dependency: 2, trust: 3, acceptance: 2, hunger: -16 } },
+            { label: 'Wash her hair', next: 'c', effects: { trust: 4, affection: 4, acceptance: 3 } },
           ],
         },
         b: { end: true, prose: 'The paragraph is saved. The author eats until content is a physical condition. She looks at you over the tray, immense and exact. “Good hands,” she says. “Tomorrow we do a longer section. And a longer meal. I am not tapering.”' },

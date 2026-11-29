@@ -14,7 +14,7 @@ export function Wardrobe({ state, onBuy, onEquip, onCommission, onBack }) {
   return (
     <main className="panel-page">
       <p className="kicker">Wardrobe</p>
-      <h2>Clothes are owned. They do not grow.</h2>
+      <h2>Clothes</h2>
       {known.length === 0 && <p>No one to dress yet.</p>}
       <div className="row wrap">
         {known.map((entry) => (

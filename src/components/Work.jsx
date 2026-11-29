@@ -16,7 +16,7 @@ export function Work({ state, onShift, onGrant, onBack }) {
   return (
     <main className="panel-page">
       <p className="kicker">Work</p>
-      <h2>The day pays when you spend it.</h2>
+      <h2>Work</h2>
       <article className="paper slim">
         <p className="kicker">Civilian</p>
         <h3>{civilianRow.name}</h3>

@@ -10,7 +10,7 @@ export function Clinic({ state, onBuy, onTour, onEnroll, onCancel, onTech, onDee
   return (
     <main className="panel-page">
       <p className="kicker">{tab === 'ordinance' ? 'Ordinance' : tab === 'market' ? 'Night market' : 'Helix dispensary'}</p>
-      <h2>{tab === 'ordinance' ? 'Tools, not a second shop' : tab === 'market' ? 'What the street will sell you' : 'What the badge will admit'}</h2>
+      <h2>{tab === 'ordinance' ? 'Ordinance' : tab === 'market' ? 'Market' : 'Dispensary'}</h2>
       <div className="row">
         <button type="button" className={tab === 'market' ? 'primary' : ''} onClick={() => setTab('market')}>Market</button>
         <button type="button" className={tab === 'clinic' ? 'primary' : ''} onClick={() => setTab('clinic')}>Dispensary</button>
@@ -48,7 +48,7 @@ export function Clinic({ state, onBuy, onTour, onEnroll, onCancel, onTech, onDee
       {tab === 'clinic' && state.clinicTier >= 1 && (
         <section>
           <p className="kicker">Ambulatory program · §75</p>
-          <p>A quiet contract. Her nights run hotter. You can take her off it later; the mass already kept does not leave with the paperwork.</p>
+          <p>A contract. Her nights add weight. You can take her off it later. Weight she already kept stays.</p>
           <div className="date-list">
             {WOMEN.map((def) => {
               const woman = state.women[def.id];

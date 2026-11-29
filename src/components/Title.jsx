@@ -8,7 +8,7 @@ export function Title({ hasContinue, onNew, onContinue }) {
       <p className="kicker">Helix Appetite Laboratories</p>
       <h1>Ordinance Seven</h1>
       <p className="lede">
-        Five women. One city. Appetite, written down and then allowed to keep going.
+        Five women in one city. You meet them, take them out, and feed them.
       </p>
       <form
         onSubmit={(event) => {
@@ -51,7 +51,7 @@ export function Intro({ name, onBegin }) {
           ))}
         </div>
         <button type="button" className="primary" data-testid="begin-week" onClick={onBegin}>
-          Step into the district
+          Start
         </button>
       </article>
     </main>

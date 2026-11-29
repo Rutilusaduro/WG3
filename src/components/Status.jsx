@@ -9,7 +9,7 @@ export function Status({ state }) {
   return (
     <main className="panel-page">
       <p className="kicker">Board</p>
-      <h2>The people you already know.</h2>
+      <h2>People you know</h2>
       <div className="board">
         {WOMEN.filter((def) => state.women[def.id].phase !== 'unknown').map((def) => {
           const woman = state.women[def.id];

@@ -12,9 +12,9 @@ export function Home({ state, onGo, onWork, onTable, onNewGame, onImport, onExpo
     <main className="home">
       <section className="lede-block">
         <p className="kicker">River district</p>
-        <h2>The day is yours. The names are not, yet.</h2>
+        <h2>Today</h2>
         <p>
-          Places are how you meet someone. The roster keeps only the women who have already said hello. Ending the day does not feed a stranger.
+          Go to Places to meet someone. This list is only people you already know. Ending the day does not feed a stranger.
         </p>
         <div className="slot-row">
           {['morning', 'afternoon', 'evening'].map((slot) => {
@@ -37,7 +37,7 @@ export function Home({ state, onGo, onWork, onTable, onNewGame, onImport, onExpo
         <div className="row wrap">
           <button type="button" data-testid="work" onClick={onWork}>Work</button>
           <button type="button" onClick={onTable} disabled={!!lock} data-testid="long-table">
-            The long table · §25
+            Cook dinner · §25
           </button>
         </div>
         {lock && <p className="reason">{lock}</p>}
@@ -81,7 +81,7 @@ export function Home({ state, onGo, onWork, onTable, onNewGame, onImport, onExpo
         <article className="paper slim">
           <p className="kicker">Roster</p>
           <h3>No one yet</h3>
-          <p>The district is doors. Places is how a name becomes a person.</p>
+          <p>Nobody yet. Open Places and walk into where someone works.</p>
         </article>
       )}
       <section className="system">

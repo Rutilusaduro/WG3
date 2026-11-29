@@ -10,7 +10,7 @@ export const CLOTHES_NOTE = {
   mira: {
     embarrassed: 'I put on {garment}. {fit} Don’t narrate it in the reply.',
     denial: '{garment} is just what was clean. {fit} I’m not a different size because I texted.',
-    pride: 'I want you to see {garment}. {fit} Come look.',
+    pride: 'I put on {garment}. {fit} Come see.',
     hunger: 'I’m hungry and I’m in {garment}. {fit} Food first.',
     dependency: 'I dressed before I wrote this. {garment}. {fit} Don’t tease the timing.',
     defiance: '{garment} was my choice. {fit} The evening isn’t a fitting.',

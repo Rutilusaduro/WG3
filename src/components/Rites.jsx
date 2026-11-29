@@ -12,8 +12,8 @@ export function Rites({ state, onCast, onBack }) {
   return (
     <main className="panel-page">
       <p className="kicker">Low rites</p>
-      <h2>Small magic. She can still refuse.</h2>
-      <p className="drift">One charm a day. A seam that has already burst is a purchase, not a spell. The civic field is a different tree.</p>
+      <h2>Rites</h2>
+      <p className="drift">One a day. She can say no. A burst seam is a clothing purchase, not a spell.</p>
       {people.length > 0 && (
         <div className="row wrap">
           {people.map((def) => (

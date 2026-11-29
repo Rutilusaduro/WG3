@@ -10,8 +10,8 @@ export function Inventory({ state, onUse }) {
   return (
     <main className="panel-page">
       <p className="kicker">Supplies</p>
-      <h2>What you are holding</h2>
-      {entries.length === 0 && <p>Your pockets are a theory. The market and the dispensary are not.</p>}
+      <h2>Supplies</h2>
+      {entries.length === 0 && <p>Nothing on you. Buy from the market or the dispensary.</p>}
       <div className="shop-list">
         {entries.map(([id, qty]) => {
           const known = ITEM_MAP[id];

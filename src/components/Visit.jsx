@@ -82,7 +82,7 @@ export function Visit({ state, onBack, onTalk, onCare, onIntimacy, onEvent, onDa
           <p className="fit">{stage.mobilityTag}. {mobility}</p>
           {rates.length > 0 && <p className="drift">{rates.join(' · ')}</p>}
           {woman.program && !hasTech(state, 'persistence-1') && <p className="drift">She is on the list. The regimen is not hot yet.</p>}
-          {woman.program && hasTech(state, 'persistence-1') && <p className="drift">Helix ambulatory program is writing her nights larger.</p>}
+          {woman.program && hasTech(state, 'persistence-1') && <p className="drift">She’s on the Helix program. Nights add weight.</p>}
         </div>
       </div>
       <div className="stat-grid">
@@ -101,17 +101,17 @@ export function Visit({ state, onBack, onTalk, onCare, onIntimacy, onEvent, onDa
         <article className="paper">
           <p className="kicker">From the doorway</p>
           <p>{mobility}</p>
-          <p className="reason">The rest is a look, if she lets you take one.</p>
+          <p className="reason">You can look closer if she lets you.</p>
         </article>
       )}
       <div className="action-grid">
         <button type="button" onClick={() => onTalk(womanId)} disabled={!!talkReason}>Talk</button>
         <button type="button" onClick={() => onFeed(womanId)} disabled={phase === 'unknown' || phase === 'estranged'}>Feed / give</button>
         <button type="button" onClick={() => onCare(womanId)} disabled={!!careReason}>Care</button>
-        <button type="button" onClick={() => onIntimacy(womanId)} disabled={!!intimacyReason}>Be close</button>
+        <button type="button" onClick={() => onIntimacy(womanId)} disabled={!!intimacyReason}>Sleep together</button>
         {phase === 'met' && <button type="button" onClick={() => onAsk(womanId)}>Ask her out</button>}
-        {phase === 'pursuing' && <button type="button" onClick={() => onDating(womanId)}>Make this something</button>}
-        {phase === 'dating' && <button type="button" onClick={() => onPartner(womanId)}>Be with me</button>}
+        {phase === 'pursuing' && <button type="button" onClick={() => onDating(womanId)}>Ask her to date you</button>}
+        {phase === 'dating' && <button type="button" onClick={() => onPartner(womanId)}>Ask to be exclusive</button>}
         {(phase === 'met' || phase === 'pursuing' || phase === 'dating' || phase === 'partner') && (
           <button type="button" onClick={() => onGift(womanId)} disabled={woman.gifted}>Give a gift</button>
         )}
@@ -134,8 +134,8 @@ export function Visit({ state, onBack, onTalk, onCare, onIntimacy, onEvent, onDa
           <p className="kicker">Courting</p>
           <p className="reason">
             {phase === 'met'
-              ? 'Two of these, done on different days, are enough to ask her out. Trust can do it too.'
-              : 'A third, or enough trust after the first date, is how this becomes something.'}
+              ? 'Do two of these on different days, then you can ask her out. Trust works too.'
+              : 'One more, or enough trust after the first date, and you can ask her to date you.'}
           </p>
           <div className="date-list">
             {(GESTURES[def.id] || []).map((gesture) => {

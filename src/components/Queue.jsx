@@ -13,7 +13,7 @@ export function Queue({ state, onContinue, onChoose }) {
       <main className="scene-screen">
         <article className="paper">
           <p className="kicker">Morning · Day {report.day}</p>
-          <h2>{report.lines.some((line) => line.gain > 0) ? 'While you slept, the city kept eating.' : 'Morning. Hunger moved. Weight did not, unless you arranged it.'}</h2>
+          <h2>{report.lines.some((line) => line.gain > 0) ? 'Someone gained weight overnight.' : 'Morning. No weight change.'}</h2>
           {report.income > 0 && <p className="lede">Stipend §{report.income}. You hold §{report.money}.</p>}
           {!report.income && <p className="lede">You hold §{report.money}.</p>}
           {report.weather && <p>{report.weather}</p>}
@@ -38,7 +38,7 @@ export function Queue({ state, onContinue, onChoose }) {
             })}
           </ul>
           <button type="button" className="primary" data-testid="morning-continue" onClick={onContinue}>
-            Continue the morning
+            Continue
           </button>
         </article>
       </main>

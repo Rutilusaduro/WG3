@@ -13,8 +13,8 @@ export function Map({ state, onPlace, onReturn, onFair }) {
   return (
     <main className="panel-page">
       <p className="kicker">Places</p>
-      <h2>The district is a set of doors.</h2>
-      <p className="lede">You do not start with anyone. A name begins when you walk into the room where she works.</p>
+      <h2>Places</h2>
+      <p className="lede">You don't know anyone until you walk in where they work.</p>
       <div className="place-grid">
         {PLACES.map((place) => {
           const woman = place.womanId ? state.women[place.womanId] : null;
@@ -35,7 +35,7 @@ export function Map({ state, onPlace, onReturn, onFair }) {
                   {byId[place.womanId].name} · {PHASE_LABEL[woman.phase] || woman.phase}
                 </em>
               )}
-              {!known && place.womanId && <em>Someone keeps this room.</em>}
+              {!known && place.womanId && <em>Someone works here.</em>}
               {place.id === 'signal' && <em>Nessa Quill, 34 · stage {district.town.anchor.stage}</em>}
               {place.id === 'tram' && <em>Petra Lang, 41 · stage {district.town.crowd}</em>}
             </button>
