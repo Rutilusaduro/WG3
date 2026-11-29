@@ -302,6 +302,38 @@ test('she asks for the first date on her own cadence', () => {
   assert.equal(next.women.sable.texts.length, 0);
 });
 
+test('a girlfriend date starts in the voice of the relationship', () => {
+  let state = newGame('Alex');
+  state.money = 200;
+  state.women.mira.phase = 'dating';
+  state.women.mira.acceptance = 8;
+  state.women.mira.trust = 6;
+  state.women.mira.hunger = 10;
+  const shy = openDate(state, 'mira', 'shelf');
+  const shyProse = resolveScene(shy.state).prose;
+  assert.match(shyProse, /girlfriend/i);
+  state.women.mira.acceptance = 90;
+  state.women.mira.trust = 40;
+  const proud = openDate(state, 'mira', 'shelf');
+  const proudProse = resolveScene(proud.state).prose;
+  assert.match(proudProse, /Look, then/);
+  assert.notEqual(shyProse.slice(0, 70), proudProse.slice(0, 70));
+});
+
+test('once you are dating she names the evening', () => {
+  let state = newGame('Alex');
+  state.money = 400;
+  state.women.mira.phase = 'dating';
+  state = { ...state, day: 4 };
+  const next = advanceDay(state);
+  const letter = next.women.mira.texts[0];
+  assert.equal(letter.tone, 'plan');
+  assert.ok(letter.dateId);
+  const replied = replyToText(next, 'mira', 'accept-date');
+  assert.equal(replied.error, undefined);
+  assert.equal(replied.state.ui.scene?.dateId, letter.dateId);
+});
+
 test('saying yes to her invitation opens the first date', () => {
   let state = newGame('Alex');
   state.women.mira.phase = 'pursuing';

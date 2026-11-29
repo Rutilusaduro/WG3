@@ -2,9 +2,9 @@ import { WOMEN } from '../data/index.js';
 import { reactionTag } from '../game/engine.js';
 
 function optionsFor(def, woman, message) {
-  if (message.tone === 'invite') {
+  if (message.tone === 'invite' || message.tone === 'plan') {
     return [
-      { kind: 'accept-date', label: 'Yes. Tonight, if you mean it.' },
+      { kind: 'accept-date', label: message.tone === 'plan' ? 'Yes. That evening.' : 'Yes. Tonight, if you mean it.' },
       { kind: 'raincheck', label: 'Not tonight. Ask me again.' },
     ];
   }

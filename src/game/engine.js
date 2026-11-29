@@ -1,6 +1,7 @@
 import { WOMEN, byId } from '../data/index.js';
 import { copy } from '../data/copy.js';
 import { INVITES } from '../data/authored/letters.js';
+import { DATE_OPENERS, SUGGESTIONS } from '../data/authored/afterYes.js';
 import { GESTURE_MAP } from '../data/authored/gestures.js';
 import {
   ADDED_MASS,
@@ -763,12 +764,34 @@ function firstDateDone(def, woman) {
   return !id || (woman.datesDone || []).includes(id);
 }
 
-function textForMorning(def, woman, nextDay, crossed, playerName) {
+function planDate(def, woman, day, state) {
+  if (woman.phase !== 'dating' && woman.phase !== 'partner') return null;
+  const candidates = def.dates.filter((date) => {
+    if (date.tier !== 'regular') return false;
+    const slot = dateSlot(def, date);
+    if (!scheduleAllows(def, day, slot, date)) return false;
+    try {
+      if (date.locked?.(woman, state)) return false;
+    } catch {
+      return false;
+    }
+    return true;
+  });
+  if (!candidates.length) return null;
+  return candidates[day % candidates.length];
+}
+
+function textForMorning(def, woman, nextDay, crossed, playerName, state) {
   if (!TEXTING.has(woman.phase)) return null;
   const stageNum = crossed.length ? crossed[crossed.length - 1] : woman.stage;
   const band = bandOf(stageNum);
   if (woman.phase === 'pursuing' && !crossed.length && !firstDateDone(def, woman) && nextDay % 4 === 0) {
-    return { text: INVITES[def.id], tone: 'invite' };
+    return { text: INVITES[def.id], tone: 'invite', dateId: firstDateId(def) };
+  }
+  if ((woman.phase === 'dating' || woman.phase === 'partner') && !crossed.length && nextDay % 5 === 0) {
+    const date = planDate(def, woman, nextDay, state);
+    const text = date && SUGGESTIONS[def.id]?.[date.id];
+    if (text) return { text, tone: 'plan', dateId: date.id };
   }
   if (woman.phase === 'pursuing' && nextDay % 3 !== 0 && !crossed.length) return null;
   let text = null;
@@ -810,9 +833,9 @@ export function advanceDay(state) {
       if (woman.stage >= 7 && woman.dependency >= 40 && nextDay % 2 === 0) {
         woman.acceptance = clamp(woman.acceptance + 1, 0, 100);
       }
-      const letter = textForMorning(def, woman, nextDay, gained.crossed, state.playerName);
+      const letter = textForMorning(def, woman, nextDay, gained.crossed, state.playerName, state);
       if (letter) {
-        woman.texts = [{ day: nextDay, text: letter.text, tone: letter.tone, reply: null }, ...(woman.texts || [])].slice(0, 6);
+        woman.texts = [{ day: nextDay, text: letter.text, tone: letter.tone, dateId: letter.dateId || null, reply: null }, ...(woman.texts || [])].slice(0, 6);
       }
     }
     if (woman.wardrobe?.borrowed && nextDay > woman.wardrobe.borrowed.untilDay) {
@@ -2335,7 +2358,11 @@ export function resolveScene(state) {
     const date = def.dates.find((entry) => entry.id === scene.dateId);
     const node = date.nodes[scene.nodeId];
     const choices = node.choices || [];
-    return { title: date.title, prose: resolveText(node.prose, ctx), choices, end: !!node.end || choices.length === 0, womanId: scene.womanId, kind: 'date' };
+    const preface = scene.nodeId === date.start && (woman.phase === 'dating' || woman.phase === 'partner')
+      ? DATE_OPENERS[def.id]?.[woman.phase]?.[reactionTag(woman, def)]
+      : '';
+    const prose = [preface, resolveText(node.prose, ctx)].filter(Boolean).join('\n\n');
+    return { title: date.title, prose, choices, end: !!node.end || choices.length === 0, womanId: scene.womanId, kind: 'date' };
   }
   if (scene.kind === 'talk') {
     const talk = stageField(def, woman.stage, 'talk');
@@ -2672,7 +2699,7 @@ export function replyToText(state, womanId, kind) {
   const texts = woman.texts || [];
   if (!texts.length || texts[0].reply) return { state, error: 'No message is waiting.' };
   if (kind === 'accept-date') {
-    const dateId = firstDateId(def);
+    const dateId = texts[0].dateId || firstDateId(def);
     if (!dateId) return { state, error: 'She did not name an evening.' };
     const opened = openDate(state, womanId, dateId);
     if (opened.error) return opened;
