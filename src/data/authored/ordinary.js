@@ -6,6 +6,49 @@ export const SECOND = {
   rosa: 'She tasted the fact that someone else got the news first. “Honey. I still want it from your mouth. Then we eat.”',
 };
 
+export const BETWEEN = {
+  mira: {
+    embarrassed: '“Don’t put us in one sentence. I heard the shift. I also heard the chair answer you. I’m glad you’re here. I’m not ready to be looked at beside that.”',
+    denial: '“It was a shift. You’re home. The room is the same size it was this morning.” She will not look at how much of the bench is already taken.',
+    pride: '“You worked, and you came back. You take the wide chair like it was built for you. I like the day and I like the chair. Don’t make me choose.”',
+    hunger: '“Eat before we review the hours. You saved the corner and I saved the rest. I’m hungry. The pot doesn’t care which of us needs more tonight.”',
+    dependency: '“I had the lamp on for the door, and for you already being in the kitchen. A plain shift is still the day I wait on. Don’t tease that I waited for both.”',
+    defiance: '“Your job ends at the door. So does the part where anyone arranges me next to you. I heard the hours. I’m glad. Don’t manage the rest of us.”',
+  },
+  sable: {
+    embarrassed: '“Darling, don’t make a poor day sound poor, and don’t make me the second measurement. You’re home. The gold is off. I’m pleased. That’s the whole admission.”',
+    denial: '“A paycheck. The night is the same. You still fit the story I tell about this kitchen. Sit. I’m not narrating the chair.”',
+    pride: '“You worked. I want that said to you, in this room. Not every glory needs a rope. Some of it is how much of the doorway you already are.”',
+    hunger: '“Eat. A dull shift still gets a plate, and you get the larger one because you asked with your whole body. I’m hungry. I’m not apologizing for either portion.”',
+    dependency: '“You’re on time. I watched the clock for the shift and for you already filling the kitchen. Don’t tease a day that mattered because the door opened on both of us.”',
+    defiance: '“Congratulations on being employed. The day is yours. The space my body takes in the night doesn’t get reorganized around a paycheck.”',
+  },
+  june: {
+    embarrassed: '“Shift’s done. Don’t fuss, and don’t line us up. I’m glad you’re not still out there. I’m glad I fit the chair I chose. That’s the whole report.”',
+    denial: '“Paycheck. Ridge didn’t change. You didn’t get hurt. The doorway is the same doorway. Pass the towel and don’t measure anybody.”',
+    pride: '“You did the hours. I like a person who comes back from a plain day. And I like that the room had to make space. Sit. You can look pleased. So can I.”',
+    hunger: '“Eat. Boring work on an empty stomach makes people mean. You take the bigger plate. I’m not hosting a polite little meal in a kitchen that already knows our size.”',
+    dependency: '“Didn’t want to eat without the door opening. You’re here. Don’t get weird. It was a normal day. I still waited, and the bench still had to be yours too.”',
+    defiance: '“Your desk can have the daylight. Home is not a second shift, and my body is not a chore on the list. Tell us the hours. Then be done.”',
+  },
+  liora: {
+    embarrassed: '“The shift concluded. I’m glad. Don’t annotate my face, and don’t annotate the comparison. I wanted both of you in the doorway. I am not ready for the margin notes.”',
+    denial: '“Hours, compensated. I am unchanged. The apartment is unchanged. You are home. Those sentences are sufficient, whatever the chair reports.”',
+    pride: '“A finished shift is a result. I want it in the room. I also want the fact that you occupy more of the bench than the lease imagined. Both are data I’m glad to have.”',
+    hunger: '“We are eating before the debrief. An ordinary day is not a reason to skip dinner, and your appetite is not a footnote. Sit where you actually fit.”',
+    dependency: '“I estimated your return, and I estimated you would already be in the kitchen taking the wide half. Don’t tease the estimate. I like being right that the house is full.”',
+    defiance: '“Your employment is noted. It doesn’t become a protocol for our evening, or for how much of the hall is yours. You may sit. That part is a yes.”',
+  },
+  rosa: {
+    embarrassed: '“Ordinary is good. Don’t make me proud out loud, and don’t make me say which of us the chair complained about. Eat before I get soft. I’m glad you’re in my kitchen.”',
+    denial: '“You worked. The pot worked. Nobody’s famous. The doorway did what a doorway does. Stir, then sit. I’m glad. That’s not a speech about anybody’s hips.”',
+    pride: '“You did the hours. I want the neighborhood to know I feed someone who comes home, and I want you to taste what I cooked for the size of this table. Look at the plate. Look at us.”',
+    hunger: '“Honey, the day can be boring and we can still be starving. You get the second bowl because I watched you want it. Don’t skip. I didn’t. The kitchen is allowed to be this full.”',
+    dependency: '“I kept it warm for the hour I guessed, and I set the side that actually fits you. A normal shift is still people I wait for. Don’t tease the clock or the chair.”',
+    defiance: '“Your job ends at the door. Home is my kitchen. Tell the day, then eat what I say, in the space your body already claimed. I’m not shrinking the meal to match a shy story.”',
+  },
+};
+
 export const ORDINARY = {
   mira: {
     embarrassed: 'You come back from an ordinary shift and Mira is already pretending she was reading. The cardigan is buttoned. “Don’t narrate the day. Tell me if it was fine. I can be glad without a scene.”',

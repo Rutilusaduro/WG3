@@ -6,7 +6,7 @@ import { FEELING, CONSENT, COOK } from '../data/authored/homeVoice.js';
 import { INTIMACY, STUCK_ASIDE } from '../data/authored/close.js';
 import { SHIFT, TABLE_SEAT } from '../data/authored/atWork.js';
 import { PROMOTE } from '../data/authored/promote.js';
-import { ORDINARY, SECOND } from '../data/authored/ordinary.js';
+import { BETWEEN, ORDINARY, SECOND } from '../data/authored/ordinary.js';
 import { GESTURE_MAP } from '../data/authored/gestures.js';
 import {
   ADDED_MASS,
@@ -1291,6 +1291,20 @@ function closestPartner(state) {
   return partnerIds(state)[0] || null;
 }
 
+function betweenProse(state, ids) {
+  const [first, second] = ids;
+  const gap = (state.women[first].stage || 1) - (state.women[second].stage || 1);
+  const arranged = Math.abs(gap) >= 2
+    ? ` The room has already arranged itself around ${byId[gap > 0 ? first : second].name}.`
+    : '';
+  const say = (id, otherId) => {
+    const tag = reactionTag(state.women[id], byId[id]);
+    const line = BETWEEN[id]?.[tag] || '';
+    return `${byId[id].name} turns toward ${byId[otherId].name}. ${line}`;
+  };
+  return `They are both home, so the day does not stay two private reports.${arranged}\n\n${say(first, second)}\n\n${say(second, first)}`;
+}
+
 export function promoteIfReady(state, track) {
   const career = state.career?.[track];
   if (!career) return { state, promoted: false };
@@ -1376,7 +1390,12 @@ export function takeShift(state, track = 'civilian', slot = 'morning', variantId
           womanId: hear[0],
           scene: null,
           resume: { mode: 'home', scene: null, womanId: null },
-          queue: hear.map((id, index) => ({ type: 'ordinary', womanId: id, afterAnother: index > 0 })),
+          queue: [
+            ...hear.map((id, index) => ({ type: 'ordinary', womanId: id, afterAnother: index > 0 })),
+            ...(hear.every((id) => next.women[id].residence === 'player')
+              ? [{ type: 'between', ids: hear }]
+              : []),
+          ],
         },
       },
     };
@@ -2674,6 +2693,17 @@ export function presentQueue(state) {
   if (head.type === 'household') {
     return resolveScene({ ...state, ui: { ...state.ui, scene: { kind: 'household', ...head } } });
   }
+  if (head.type === 'between') {
+    return {
+      type: 'between',
+      title: 'The same kitchen',
+      prose: betweenProse(state, head.ids),
+      choices: [
+        { label: 'Let them finish.', effects: { between: 'listen' }, reply: 'You stay quiet. They keep the day between them.' },
+        { label: 'Sit between them.', effects: { between: 'sit' }, reply: 'You sit where both of them can see you. The day becomes one table.' },
+      ],
+    };
+  }
   if (head.type === 'ordinary') {
     return resolveScene({
       ...state,
@@ -2736,6 +2766,24 @@ export function resolveQueueChoice(state, index) {
   const view = presentQueue(state);
   const choice = view?.choices?.[index];
   if (!choice) return { state, error: 'That choice has closed.' };
+  if (head.type === 'between') {
+    let next = state;
+    const bundle = choice.effects?.between === 'sit' ? { affection: 1, trust: 1 } : { affection: 1 };
+    for (const id of head.ids || []) {
+      next = applyOne(next, id, bundle, { queue: [] }).state;
+    }
+    const rest = next.ui.queue.slice(1);
+    return {
+      state: {
+        ...next,
+        ui: {
+          ...next.ui,
+          mode: 'queue',
+          queue: [{ type: 'result', title: view.title, prose: choice.reply }, ...rest],
+        },
+      },
+    };
+  }
   const housed = applyHouseholdEffects(state, head, choice.effects || {});
   state = housed.state;
   const wardrobed = applyWardrobeChoice(state, head.womanId, choice.effects || {});
