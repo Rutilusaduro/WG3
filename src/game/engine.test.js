@@ -22,6 +22,7 @@ import {
   normalize,
   openDate,
   openGesture,
+  openIntimacy,
   openLook,
   openMoveIn,
   presentQueue,
@@ -576,6 +577,35 @@ test('move-in ignores stage and keeps a full house honest', () => {
   morning.women.sable.phase = 'partner';
   const pair = advanceDay(morning);
   assert.equal(pair.ui.queue.some((item) => item.type === 'household'), true);
+});
+
+test('being close and being stuck know whether she can bear it', () => {
+  let state = newGame('Alex');
+  state.women.rosa.phase = 'dating';
+  state.women.rosa.affection = 40;
+  state.women.rosa.trust = 30;
+  state.women.rosa.acceptance = 8;
+  state.women.rosa.hunger = 10;
+  const shy = openIntimacy(state, 'rosa');
+  assert.equal(shy.error, undefined);
+  assert.match(resolveScene(shy.state).prose, /kitchen’s shadow/);
+  state.women.rosa.acceptance = 80;
+  state.women.rosa.trust = 40;
+  const proud = openIntimacy(state, 'rosa');
+  assert.match(resolveScene(proud.state).prose, /don’t apologize/);
+  assert.notEqual(resolveScene(shy.state).prose.slice(0, 60), resolveScene(proud.state).prose.slice(0, 60));
+  state.women.mira.phase = 'dating';
+  state.women.mira.stage = 10;
+  state.women.mira.acceptance = 8;
+  state.women.mira.trust = 6;
+  state.women.mira.hunger = 10;
+  state.ui = { mode: 'scene', womanId: 'mira', scene: { kind: 'stuck', womanId: 'mira', siteId: 'shelf-door', placeId: 'shelf' }, queue: [], resume: null };
+  const stuck = resolveScene(state);
+  assert.match(stuck.prose, /Don’t narrate the stuck part/);
+  state.women.mira.acceptance = 90;
+  state.women.mira.trust = 40;
+  const stuckProud = resolveScene(state);
+  assert.match(stuckProud.prose, /Don’t you dare be embarrassed for me/);
 });
 
 test('feeding the table touches everyone', () => {

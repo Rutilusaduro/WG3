@@ -3,6 +3,7 @@ import { copy } from '../data/copy.js';
 import { INVITES } from '../data/authored/letters.js';
 import { DATE_OPENERS, SUGGESTIONS } from '../data/authored/afterYes.js';
 import { FEELING, CONSENT, COOK } from '../data/authored/homeVoice.js';
+import { INTIMACY, STUCK_ASIDE } from '../data/authored/close.js';
 import { GESTURE_MAP } from '../data/authored/gestures.js';
 import {
   ADDED_MASS,
@@ -2287,9 +2288,10 @@ export function resolveScene(state) {
     if (hasTech(state, 'cover-press') && state.money >= 30) {
       choices.push({ label: 'Handle the room.', effects: { ...help, stuck: 'press', money: -30 }, reply: pack?.help || '' });
     }
+    const aside = STUCK_ASIDE[scene.womanId]?.[tag] || '';
     return {
       title: 'Stuck',
-      prose: [npcParagraph(state, scene.placeId, scene.womanId), pack?.setup].filter(Boolean).join('\n\n'),
+      prose: [npcParagraph(state, scene.placeId, scene.womanId), aside, pack?.setup].filter(Boolean).join('\n\n'),
       choices,
       end: false,
       womanId: scene.womanId,
@@ -2377,9 +2379,10 @@ export function resolveScene(state) {
   }
   if (scene.kind === 'intimacy') {
     const intimacy = stageField(def, woman.stage, 'intimacy');
+    const aside = INTIMACY[def.id]?.[reactionTag(woman, def)] || '';
     return {
       title: 'Close',
-      prose: resolveText(intimacy.opening, ctx),
+      prose: [aside, resolveText(intimacy.opening, ctx)].filter(Boolean).join('\n\n'),
       choices: intimacy.choices.map((choice) => ({ ...choice, reply: choice.reply || choice.result })),
       end: false,
       womanId: scene.womanId,
