@@ -1992,6 +1992,25 @@ test('the morning after a date names the night', () => {
   assert.match(proudSlow.state.women.sable.texts[0].answer, /I still want the hungry booth seen/);
   assert.doesNotMatch(proudSlow.state.women.sable.texts[0].answer, /still in me/);
   assert.doesNotMatch(proudSlow.state.women.sable.texts[0].answer, /Don’t unmake the hungry booth/);
+  const hungryTruth = chooseScene(hungryBooth.state, 1);
+  const truthEnding = resolveScene(hungryTruth.state).prose;
+  assert.ok(hungryTruth.state.women.sable.hunger >= 75);
+  assert.equal(hungryTruth.state.women.sable.lastDate.fed, undefined);
+  assert.match(truthEnding, /I’m hungry/);
+  assert.match(truthEnding, /so is the truth in the booth/);
+  assert.match(truthEnding, /Bring the plate/);
+  assert.doesNotMatch(truthEnding, /I want the truth in the booth seen/);
+  const truthHungryMorning = advanceDay({ ...hungryTruth.state, ui: { mode: 'home', queue: [], scene: null, womanId: null } });
+  assert.ok(truthHungryMorning.women.sable.hunger > hungryTruth.state.women.sable.hunger);
+  assert.equal(reactionTag(truthHungryMorning.women.sable, WOMEN.find((def) => def.id === 'sable')), 'hunger');
+  assert.match(truthHungryMorning.women.sable.texts[0].text, /I’m hungry/);
+  assert.match(truthHungryMorning.women.sable.texts[0].text, /so is the truth in the booth/);
+  assert.match(truthHungryMorning.women.sable.texts[0].text, /Bring the plate/);
+  assert.doesNotMatch(truthHungryMorning.women.sable.texts[0].text, /I want the truth in the booth seen/);
+  const truthHungryReply = replyToText({ ...truthHungryMorning, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'sable', 'visit');
+  assert.match(truthHungryReply.state.women.sable.texts[0].answer, /The truth in the booth is still in me/);
+  assert.match(truthHungryReply.state.women.sable.texts[0].answer, /Bring the plate/);
+  assert.doesNotMatch(truthHungryReply.state.women.sable.texts[0].answer, /I want the truth in the booth seen/);
   const deniedBooth = openDate({
     ...base,
     women: {
