@@ -2011,6 +2011,16 @@ test('the morning after a date names the night', () => {
   assert.match(truthHungryReply.state.women.sable.texts[0].answer, /The truth in the booth is still in me/);
   assert.match(truthHungryReply.state.women.sable.texts[0].answer, /Bring the plate/);
   assert.doesNotMatch(truthHungryReply.state.women.sable.texts[0].answer, /I want the truth in the booth seen/);
+  const truthHungryEat = replyToText({ ...truthHungryMorning, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'sable', 'encourage');
+  assert.match(truthHungryEat.state.women.sable.texts[0].answer, /The truth in the booth is not the meal/);
+  assert.match(truthHungryEat.state.women.sable.texts[0].answer, /Bring the meal/);
+  assert.match(truthHungryEat.state.women.sable.texts[0].answer, /The plate is not optional/);
+  assert.doesNotMatch(truthHungryEat.state.women.sable.texts[0].answer, /seen with the plate/);
+  const truthHungrySlow = replyToText({ ...truthHungryMorning, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'sable', 'slow');
+  assert.match(truthHungrySlow.state.women.sable.texts[0].answer, /The truth in the booth is still in me/);
+  assert.match(truthHungrySlow.state.women.sable.texts[0].answer, /Don’t skip the plate/);
+  assert.match(truthHungrySlow.state.women.sable.texts[0].answer, /I’m still hungry, and the booth is still in me/);
+  assert.doesNotMatch(truthHungrySlow.state.women.sable.texts[0].answer, /I still want the booth seen/);
   const deniedBooth = openDate({
     ...base,
     women: {
