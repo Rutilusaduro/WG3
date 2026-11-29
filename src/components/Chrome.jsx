@@ -1,4 +1,7 @@
+import { residentsOf } from '../game/engine.js';
+
 export function Chrome({ state, minimal = false, onGo, onEndDay }) {
+  const residents = residentsOf(state);
   return (
     <header className="chrome">
       <button type="button" className="brand" onClick={() => onGo && !minimal && onGo('home')}>
@@ -13,10 +16,14 @@ export function Chrome({ state, minimal = false, onGo, onEndDay }) {
       {!minimal && (
         <nav>
           <button type="button" onClick={() => onGo('home')}>District</button>
+          <button type="button" onClick={() => onGo('map')}>Places</button>
           <button type="button" onClick={() => onGo('phone')}>Phone</button>
           <button type="button" onClick={() => onGo('supplies')}>Supplies</button>
           <button type="button" onClick={() => onGo('clinic')}>Helix</button>
           <button type="button" onClick={() => onGo('status')}>Board</button>
+          {residents.length >= 1 && (
+            <button type="button" onClick={() => onGo('household')}>Household</button>
+          )}
           {onEndDay && (
             <button type="button" className="primary" data-testid="end-day" onClick={onEndDay}>
               End day

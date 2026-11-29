@@ -1,4 +1,4 @@
-import { stageName } from '../data/meta.js';
+import { STAGE_COUNT, stageName } from '../data/meta.js';
 import { massOf, progressToNext, stageLabel } from '../game/selectors.js';
 
 export function Meter({ label, value, tone = 'brass' }) {
@@ -19,7 +19,7 @@ export function Meter({ label, value, tone = 'brass' }) {
 export function StageTrack({ stage }) {
   return (
     <div className="pips" aria-label={stageLabel(stage)}>
-      {Array.from({ length: 12 }, (_, index) => (
+      {Array.from({ length: STAGE_COUNT }, (_, index) => (
         <i key={index} className={index < stage ? 'on' : ''} />
       ))}
     </div>
@@ -31,7 +31,7 @@ export function MassLine({ def, woman }) {
     <p className="mass-line">
       <strong>{massOf(def, woman)} lb</strong>
       <span>{stageLabel(woman.stage)}</span>
-      {woman.stage < 12 && <span>{Math.round(progressToNext(woman) * 100)}% to {stageName(woman.stage + 1)}</span>}
+      {woman.stage < STAGE_COUNT && <span>{Math.round(progressToNext(woman) * 100)}% to {stageName(woman.stage + 1)}</span>}
     </p>
   );
 }

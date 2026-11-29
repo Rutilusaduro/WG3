@@ -1,19 +1,36 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { STAGE_NAMES, stageName } from '../data/meta.js';
+import { garmentFit } from './wardrobe.js';
+import { TECH_MAP } from '../data/tech.js';
 import { validateContent } from '../data/validate.js';
 import { WOMEN } from '../data/index.js';
 import {
   advanceDay,
   applyEffects,
+  askOut,
   buyItem,
+  buyTech,
+  buyGarment,
+  canAskMoveIn,
+  chooseScene,
   computeGain,
+  equipGarment,
   gainWeight,
   newGame,
   normalize,
   openDate,
+  openLook,
+  openMoveIn,
   presentQueue,
+  reactionLine,
+  reactionTag,
+  resolveQueueChoice,
+  replyToText,
   resolveScene,
+  spendSlot,
   takeShift,
+  techPrice,
   useItem,
 } from './engine.js';
 
@@ -30,51 +47,112 @@ test('weight crosses one stage and then several', () => {
   const jump = gainWeight({ stage: 1, points: 0, totalGained: 0 }, 74);
   assert.ok(jump.woman.stage >= 3);
   assert.ok(jump.crossed.length >= 2);
-  const capped = gainWeight({ stage: 12, points: 180, totalGained: 0 }, 50);
-  assert.equal(capped.woman.stage, 12);
+  const capped = gainWeight({ stage: 16, points: 180, totalGained: 0 }, 50);
+  assert.equal(capped.woman.stage, 16);
   assert.equal(capped.crossed.length, 0);
   assert.equal(capped.woman.points, 200);
+  const arrived = gainWeight({ stage: 15, points: 0, totalGained: 0 }, 146 + 250);
+  assert.equal(arrived.woman.stage, 16);
+  assert.equal(arrived.woman.points, 200);
+  assert.equal(STAGE_NAMES.length, 16);
+  assert.equal(stageName(16), 'Immobile');
+  assert.equal(stageName(8), 'Heavy');
 });
 
-test('a day moves every woman and the calendar', () => {
+test('a new game knows nobody and nights do not feed strangers', () => {
   let state = newGame('Alex');
-  state = { ...state, ui: { ...state.ui, mode: 'home' } };
+  assert.equal(state.version, 2);
+  assert.equal(state.women.mira.phase, 'unknown');
+  for (const def of WOMEN) assert.equal(state.women[def.id].phase, 'unknown');
   const before = Object.fromEntries(WOMEN.map((def) => [def.id, state.women[def.id].totalGained]));
+  const hunger = Object.fromEntries(WOMEN.map((def) => [def.id, state.women[def.id].hunger]));
   state = advanceDay(state);
   assert.equal(state.day, 2);
   assert.equal(state.ui.queue[0].type, 'morning');
   for (const def of WOMEN) {
-    assert.ok(state.women[def.id].totalGained > before[def.id]);
-    assert.ok(state.women[def.id].texts.length >= 1);
+    assert.equal(state.women[def.id].totalGained, before[def.id]);
+    assert.equal(state.women[def.id].hunger, hunger[def.id]);
   }
-  assert.ok(state.money > 120);
+  state.women.mira.phase = 'met';
+  state.women.mira.hunger = 10;
+  const gained = state.women.mira.totalGained;
+  state = advanceDay(state);
+  assert.ok(state.women.mira.hunger > 10);
+  assert.equal(state.women.mira.totalGained, gained);
 });
 
-test('program and stillpoint change the nightly drift', () => {
+test('program weight waits on persistence and stillpoint still suppresses', () => {
   let state = newGame('Alex');
-  const base = computeGain(state, 'rosa').gain;
   state = {
     ...state,
+    money: 400,
     women: {
       ...state.women,
-      rosa: { ...state.women.rosa, program: true, rates: [{ name: 'Stillpoint', mult: 0.55, days: 3 }] },
+      rosa: { ...state.women.rosa, phase: 'dating', program: true },
     },
   };
-  const mixed = computeGain(state, 'rosa').gain;
-  assert.notEqual(mixed, base);
-  const spiked = computeGain(
+  assert.equal(computeGain(state, 'rosa').gain, 0);
+  assert.equal(buyTech(state, 'persistence-2').error, 'Missing a prerequisite.');
+  state.tech = { ...state.tech, unlocked: ['badge'] };
+  const bought = buyTech(state, 'persistence-1');
+  assert.equal(bought.error, undefined);
+  assert.equal(computeGain(bought.state, 'rosa').gain, 6);
+  const suppressed = computeGain(
     {
-      ...state,
-      women: { ...state.women, rosa: { ...state.women.rosa, program: true, rates: [{ name: 'Spike', mult: 1.55, days: 2 }] } },
+      ...bought.state,
+      women: {
+        ...bought.state.women,
+        rosa: { ...bought.state.women.rosa, rates: [{ name: 'Stillpoint', suppress: true, days: 3 }] },
+      },
     },
     'rosa',
   ).gain;
-  assert.ok(spiked > base);
+  assert.equal(suppressed, 0);
+  const spiked = computeGain(
+    {
+      ...bought.state,
+      women: {
+        ...bought.state.women,
+        rosa: {
+          ...bought.state.women.rosa,
+          program: true,
+          phase: 'dating',
+          rates: [{ name: 'Spike', flat: 3, mult: 1.55, days: 2 }],
+        },
+      },
+    },
+    'rosa',
+  ).gain;
+  assert.equal(spiked, 14);
+  assert.equal(computeGain(newGame('Alex'), 'rosa').gain, 0);
+  const priced = newGame('Alex');
+  priced.career.helix.rank = 2;
+  assert.equal(techPrice(priced, TECH_MAP['persistence-1']), 72);
+  priced.career.helix.rank = 1;
+  assert.equal(techPrice(priced, TECH_MAP['persistence-1']), 90);
+});
+
+test('an old enrollment keeps persistence and overtime stacks a second shift', () => {
+  let state = newGame('Alex');
+  assert.equal(state.tech.unlocked.includes('persistence-1'), false);
+  state.women.rosa.program = true;
+  state.tech.programGrantDone = false;
+  const loaded = normalize(JSON.parse(JSON.stringify(state)));
+  assert.ok(loaded.tech.unlocked.includes('persistence-1'));
+  const again = normalize(JSON.parse(JSON.stringify(loaded)));
+  assert.equal(again.tech.unlocked.filter((id) => id === 'persistence-1').length, 1);
+  state = newGame('Alex');
+  state.tech.unlocked = ['career-overtime'];
+  const first = takeShift(state, 'civilian', 'morning');
+  const second = takeShift(first.state, 'civilian', 'afternoon');
+  assert.equal(second.error, undefined);
+  assert.equal(second.state.money, state.money + 44);
 });
 
 test('shop, refusal, and a dose that can change a stage', () => {
   let state = newGame('Alex');
   state = { ...state, money: 800, clinicTier: 2, ui: { ...state.ui, mode: 'visit', womanId: 'mira' } };
+  state.women.mira.phase = 'dating';
   state = buyItem(state, 'bloom').state;
   assert.equal(state.inventory.bloom, 1);
   const refused = useItem(state, 'mira', 'bloom');
@@ -96,9 +174,13 @@ test('shop, refusal, and a dose that can change a stage', () => {
   assert.ok(presentQueue(dosed.state));
 });
 
-test('a date opens and resolves its first page', () => {
+test('dates wait until she has agreed', () => {
   let state = newGame('Alex');
   state = { ...state, money: 200, ui: { ...state.ui, mode: 'visit', womanId: 'rosa' } };
+  state.women.rosa.phase = 'pursuing';
+  const early = openDate(state, 'rosa', 'sunday');
+  assert.equal(early.error, 'Ask her to make this something first.');
+  state.women.rosa.phase = 'dating';
   const opened = openDate(state, 'rosa', 'sunday');
   assert.equal(opened.error, undefined);
   const view = resolveScene(opened.state);
@@ -107,21 +189,269 @@ test('a date opens and resolves its first page', () => {
   assert.ok(view.prose.length > 40);
 });
 
-test('shift pays once', () => {
+test('asking too early is a scene and the phase stays met', () => {
   let state = newGame('Alex');
-  const first = takeShift(state);
-  assert.equal(first.state.money, state.money + 28);
-  const second = takeShift(first.state);
-  assert.ok(second.error);
+  state.women.mira.phase = 'met';
+  const rejected = askOut(state, 'mira');
+  assert.equal(rejected.state.ui.scene.kind, 'court');
+  assert.equal(rejected.state.ui.scene.beat, 'reject');
+  assert.equal(rejected.state.women.mira.phase, 'met');
+  state.women.mira.affection = 14;
+  state.women.mira.trust = 12;
+  const accepted = askOut(state, 'mira');
+  assert.equal(accepted.state.ui.scene.beat, 'accept');
 });
 
-test('normalize repairs a partial save', () => {
+test('a pastry still lands the same day', () => {
+  let state = newGame('Alex');
+  state.women.mira.phase = 'dating';
+  state.women.mira.acceptance = 80;
+  const before = state.women.mira.totalGained;
+  const fed = useItem(state, 'mira', 'pastry');
+  assert.equal(fed.error, undefined);
+  assert.equal(fed.state.women.mira.totalGained, before + 10);
+});
+
+test('three slots fill the day and work pays by rank', () => {
+  let state = newGame('Alex');
+  state = spendSlot(state, 'morning', { kind: 'work', track: 'civilian' }).state;
+  state = spendSlot(state, 'afternoon', { kind: 'visit', womanId: 'mira' }).state;
+  state = spendSlot(state, 'evening', { kind: 'date', womanId: 'rosa' }).state;
+  assert.equal(spendSlot(state, 'morning', { kind: 'work' }).error, 'The day is full.');
+  state = newGame('Alex');
+  const first = takeShift(state, 'civilian', 'morning');
+  assert.equal(first.state.money, state.money + 22);
+  assert.equal(first.state.daily.slots.morning.kind, 'work');
+  assert.equal(takeShift(first.state, 'civilian', 'afternoon').error, 'You already worked that job today.');
+  assert.equal(takeShift(state, 'helix', 'afternoon').error, 'Helix will not pay you until the badge is live.');
+  let working = newGame('Alex');
+  working = takeShift(working, 'civilian', 'morning').state;
+  working = advanceDay(working);
+  working = takeShift(working, 'civilian', 'morning').state;
+  working = advanceDay(working);
+  const third = takeShift(working, 'civilian', 'morning');
+  assert.equal(third.state.career.civilian.rank, 1);
+  assert.equal(third.state.ui.scene.kind, 'career');
+});
+
+test('nights pay nothing and a missed visit is a grievance', () => {
+  let state = newGame('Alex');
+  const next = advanceDay(state);
+  assert.equal(next.money, state.money);
+  assert.equal(next.journal.join(' ').includes('Stipend'), false);
+  state = newGame('Alex');
+  state.women.mira.phase = 'pursuing';
+  state.women.mira.affection = 20;
+  state.women.mira.lastSeen = 0;
+  state.women.mira.texts = [{ day: 1, text: 'Come by the shelf.', reply: null }];
+  const replied = replyToText(state, 'mira', 'visit');
+  assert.equal(replied.state.women.mira.pendingVisit, true);
+  const affection = replied.state.women.mira.affection;
+  const ended = advanceDay(replied.state);
+  assert.ok(ended.women.mira.grievances.includes('stood-up'));
+  assert.equal(ended.women.mira.affection, affection - 3);
+});
+
+test('schedules refuse a date while she is working', () => {
+  let state = newGame('Alex');
+  state.women.rosa.phase = 'dating';
+  state.money = 200;
+  state = { ...state, day: 4 };
+  assert.equal(openDate(state, 'rosa', 'sunday').error, 'She is working then.');
+  state = { ...state, day: 1 };
+  assert.equal(openDate(state, 'rosa', 'sunday').error, undefined);
+  state = spendSlot(state, 'morning', { kind: 'work' }).state;
+  state = spendSlot(state, 'afternoon', { kind: 'visit' }).state;
+  state = spendSlot(state, 'evening', { kind: 'date' }).state;
+  assert.equal(openDate(state, 'rosa', 'market').error, 'The day is full.');
+});
+
+test('normalize repairs a partial save and accepts version 2', () => {
   const state = newGame('Alex');
   state.women.june.stage = 99;
   const fixed = normalize(JSON.parse(JSON.stringify(state)));
-  assert.equal(fixed.women.june.stage, 12);
+  assert.equal(fixed.women.june.stage, 16);
   assert.ok(fixed.women.sable);
-  assert.equal(normalize({ version: 2 }), null);
+  assert.equal(fixed.version, 2);
+  assert.equal(normalize({ version: 3 }), null);
+  const round = normalize(JSON.parse(JSON.stringify(newGame('Alex'))));
+  assert.equal(round.version, 2);
+  assert.equal(round.women.mira.phase, 'unknown');
+  const migrated = normalize({
+    version: 1,
+    playerName: 'Alex',
+    day: 3,
+    money: 50,
+    women: { mira: { stage: 8, points: 10, totalGained: 40 } },
+    daily: { shift: true },
+  });
+  assert.equal(migrated.version, 2);
+  assert.equal(migrated.stageScale, 16);
+  assert.equal(migrated.women.mira.stage, 9);
+  assert.equal(stageName(migrated.women.mira.stage), 'Massive');
+  assert.equal(migrated.women.mira.totalGained, 40);
+  assert.equal(migrated.women.mira.phase, 'dating');
+  assert.ok(migrated.women.mira.wardrobe.wearing);
+  const scaled = normalize({
+    version: 2,
+    stageScale: 12,
+    playerName: 'Alex',
+    day: 4,
+    money: 20,
+    women: {
+      mira: {
+        stage: 12,
+        points: 10,
+        totalGained: 50,
+        phase: 'dating',
+        wardrobe: { owned: [{ id: 'mira-12', ruined: false }], wearing: 'mira-12', borrowed: null, strainSeen: {}, outBurst: {} },
+      },
+    },
+  });
+  assert.equal(scaled.women.mira.stage, 16);
+  assert.equal(scaled.women.mira.totalGained, 50);
+  assert.equal(garmentFit(scaled.women.mira.wardrobe.owned.find((row) => row.id === 'mira-12'), 16), 'fits');
+  assert.equal(WOMEN.find((def) => def.id === 'mira').stages[15].event.title, 'The platform');
+  assert.ok(WOMEN.find((def) => def.id === 'mira').stages[0].body.includes('wrists the café watch keeps sliding down'));
+  for (const id of ['sable', 'june', 'liora', 'rosa']) assert.equal(migrated.women[id].phase, 'dating');
+});
+
+test('look, reaction tags, and a stuck truck', () => {
+  const state = newGame('Alex');
+  const def = Object.fromEntries(WOMEN.map((woman) => [woman.id, woman]));
+  assert.equal(reactionTag(state.women.mira, def.mira), 'embarrassed');
+  assert.equal(reactionTag(state.women.sable, def.sable), 'pride');
+  assert.equal(reactionTag(state.women.june, def.june), 'defiance');
+  assert.equal(reactionTag(state.women.liora, def.liora), 'denial');
+  assert.equal(reactionTag(state.women.rosa, def.rosa), 'pride');
+  const proud = { ...state.women.mira, acceptance: 80, trust: 40, hunger: 0, dependency: 0 };
+  assert.equal(reactionTag(proud, def.mira), 'pride');
+  assert.notEqual(reactionLine(def.mira, state.women.mira), reactionLine(def.mira, proud));
+  state.women.mira.phase = 'met';
+  const look = openLook(state, 'mira');
+  assert.equal(look.error, undefined);
+  const looked = resolveScene(look.state).prose;
+  assert.ok(looked.includes(def.mira.stages[0].commentary || def.mira.commentary.early));
+  const atFive = reactionLine(def.mira, { ...state.women.mira, stage: 5, hunger: 0, dependency: 0, acceptance: 10, trust: 40 });
+  const atSix = reactionLine(def.mira, { ...state.women.mira, stage: 6, hunger: 0, dependency: 0, acceptance: 10, trust: 40 });
+  assert.notEqual(atFive, atSix);
+  const midEmbarrassed = reactionLine(def.mira, { ...state.women.mira, stage: 6, hunger: 0, dependency: 0, acceptance: 10, trust: 40 });
+  const midHungry = reactionLine(def.mira, { ...state.women.mira, stage: 6, hunger: 80, dependency: 0, acceptance: 10, trust: 40 });
+  const sableLine = reactionLine(def.sable, { ...state.women.sable, stage: 6, hunger: 0, dependency: 0, acceptance: 10, trust: 40 });
+  assert.notEqual(midEmbarrassed, midHungry);
+  assert.notEqual(midEmbarrassed, sableLine);
+  assert.notEqual(midHungry, sableLine);
+  let june = newGame('Alex');
+  june.women.june = {
+    ...june.women.june,
+    phase: 'dating',
+    stage: 9,
+    acceptance: 5,
+    trust: 20,
+    hunger: 0,
+    dependency: 0,
+    wardrobe: { owned: [{ id: 'june-10', ruined: false }], wearing: 'june-10', borrowed: null, strainSeen: {}, outBurst: {} },
+  };
+  june.money = 100;
+  const opened = openDate(june, 'june', 'supply');
+  assert.equal(opened.error, undefined);
+  assert.equal(opened.state.ui.queue[0].type, 'stuck');
+  assert.equal(opened.state.ui.queue[0].siteId, 'truck');
+  assert.equal(opened.state.ui.queue[1].type, 'date');
+  const trust = opened.state.women.june.trust;
+  assert.equal(resolveQueueChoice(opened.state, 0).state.women.june.trust, trust + 3);
+  assert.equal(resolveQueueChoice(opened.state, 1).state.women.june.trust, trust - 3);
+});
+
+test('clothes strain, burst, and stay the size you bought', () => {
+  let state = newGame('Alex');
+  assert.equal(state.women.mira.wardrobe.wearing, 'mira-2');
+  const owned = state.women.mira.wardrobe.owned.find((row) => row.id === 'mira-2');
+  assert.equal(garmentFit(owned, 1), 'fits');
+  state.women.mira.phase = 'dating';
+  const strained = applyEffects(state, 'mira', { weight: 70 });
+  assert.equal(strained.error, undefined);
+  assert.ok(strained.state.ui.queue.some((item) => item.type === 'strain'));
+  assert.equal(strained.state.women.mira.wardrobe.owned.find((row) => row.id === 'mira-2').ruined, false);
+  state = newGame('Alex');
+  state.women.mira.phase = 'dating';
+  state.women.mira.stage = 3;
+  state.money = 200;
+  const burst = openDate(state, 'mira', 'shelf');
+  assert.equal(burst.error, undefined);
+  assert.equal(burst.state.ui.scene.kind, 'burst');
+  assert.equal(burst.state.ui.scene.where, 'out');
+  const ruined = chooseScene(burst.state, 0);
+  assert.equal(ruined.state.women.mira.wardrobe.owned.find((row) => row.id === 'mira-2').ruined, true);
+  const later = advanceDay(ruined.state);
+  assert.equal(openDate(later, 'mira', 'shelf').error, 'She has nothing she can wear out the door.');
+  state = newGame('Alex');
+  state.women.mira.phase = 'dating';
+  state.women.mira.stage = 4;
+  const couch = openDate(state, 'mira', 'couch');
+  assert.equal(couch.error, undefined);
+  assert.equal(couch.state.ui.scene.kind, 'date');
+  const wearing = state.women.mira.wardrobe.wearing;
+  const through = garmentFit(state.women.mira.wardrobe.owned.find((row) => row.id === wearing), state.women.mira.stage);
+  const slept = advanceDay(state);
+  assert.equal(slept.women.mira.wardrobe.wearing, wearing);
+  assert.equal(garmentFit(slept.women.mira.wardrobe.owned.find((row) => row.id === wearing), state.women.mira.stage), through);
+  const bought = buyGarment(state, 'mira', 'mira-6');
+  const equipped = equipGarment(bought.state, 'mira', 'mira-6');
+  assert.equal(equipped.error, undefined);
+  const freed = openDate(equipped.state, 'mira', 'shelf');
+  assert.equal(freed.error, undefined);
+  assert.equal(freed.state.ui.scene.kind, 'date');
+});
+
+test('move-in ignores stage and keeps a full house honest', () => {
+  let state = newGame('Alex');
+  state.women.mira.phase = 'dating';
+  state.women.mira.stage = 16;
+  state.women.mira.affection = 90;
+  state.women.mira.trust = 90;
+  const refused = openMoveIn(state, 'mira');
+  assert.equal(refused.error, 'She has not said she is yours to live with.');
+  assert.equal(refused.state.women.mira.residence, 'own');
+  state.women.mira.phase = 'partner';
+  state.women.mira.stage = 1;
+  const asked = openMoveIn(state, 'mira');
+  assert.equal(asked.error, undefined);
+  const moved = chooseScene(asked.state, 0);
+  assert.equal(moved.state.women.mira.residence, 'player');
+  state.women.sable.phase = 'partner';
+  state.women.sable.affection = 90;
+  state.women.sable.trust = 90;
+  state.women.sable.stage = 1;
+  const crowded = openMoveIn(moved.state, 'sable');
+  assert.equal(crowded.state.ui.scene.beat, 'need-room');
+  assert.equal(crowded.state.women.sable.residence, 'own');
+  const housed = { ...moved.state, tech: { ...moved.state.tech, unlocked: ['second-room'] } };
+  housed.women.mira.affection = 40;
+  const consent = openMoveIn(housed, 'sable');
+  assert.equal(consent.state.ui.scene.beat, 'consent');
+  const welcomed = chooseScene(consent.state, 0);
+  const arrival = welcomed.state.ui.scene?.beat === 'arrival' ? welcomed.state : welcomed.state;
+  const lived = chooseScene(arrival, 0);
+  assert.equal(lived.state.women.sable.residence, 'player');
+  housed.women.mira.affection = 10;
+  const objection = openMoveIn(housed, 'sable');
+  assert.equal(objection.state.ui.scene.tone, 'objection');
+  const waited = chooseScene(objection.state, 0);
+  assert.equal(waited.state.women.sable.residence, 'own');
+  const low = { ...state.women.mira, phase: 'partner', stage: 1, affection: 90, trust: 90, residence: 'own' };
+  const high = { ...low, stage: 16 };
+  assert.equal(canAskMoveIn(WOMEN[0], low).ok, canAskMoveIn(WOMEN[0], high).ok);
+  let morning = newGame('Alex');
+  morning.women.mira.residence = 'player';
+  morning.women.mira.phase = 'partner';
+  morning.day = 1;
+  const alone = advanceDay(morning);
+  assert.equal(alone.ui.queue.some((item) => item.type === 'household'), false);
+  morning.women.sable.residence = 'player';
+  morning.women.sable.phase = 'partner';
+  const pair = advanceDay(morning);
+  assert.equal(pair.ui.queue.some((item) => item.type === 'household'), true);
 });
 
 test('feeding the table touches everyone', () => {

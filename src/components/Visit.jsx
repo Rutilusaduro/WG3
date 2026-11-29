@@ -1,19 +1,41 @@
 import { byId } from '../data/index.js';
-import { intimacyBlock, seenStage } from '../game/engine.js';
+import { PHASE_LABEL } from '../game/constants.js';
+import { dateBlock, eventOwner, hasTech, intimacyBlock, seenStage, talkBlock } from '../game/engine.js';
 import { fitOf, rateNames } from '../game/selectors.js';
 import { Portrait } from './Portrait.jsx';
 import { MassLine, Meter, StageTrack } from './Bars.jsx';
 import { Prose } from './Prose.jsx';
 
-export function Visit({ state, onBack, onTalk, onCare, onIntimacy, onEvent, onDate, onFeed }) {
+export function Visit({ state, onBack, onTalk, onCare, onIntimacy, onEvent, onDate, onFeed, onAsk, onDating, onPartner, onBreak, onGift, onLook, onMoveIn, onWardrobe }) {
   const womanId = state.ui.womanId;
   const def = byId[womanId];
   const woman = state.women[womanId];
   if (!def || !woman) return <main className="panel-page"><p>Choose someone from the district.</p></main>;
   const stage = def.stages[woman.stage - 1];
-  const block = intimacyBlock(def, woman);
-  const intimacyReason = state.daily.intimacy[womanId] ? 'Already, today.' : block;
+  const phase = woman.phase;
+  const talkReason = talkBlock(state, womanId);
+  const careReason = phase === 'unknown'
+    ? 'You have not met her.'
+    : phase === 'estranged'
+      ? 'She asked for space.'
+      : phase !== 'dating' && phase !== 'partner'
+        ? 'That kind of help comes after she has said yes.'
+        : state.daily.care[womanId]
+          ? `You already took care of ${def.name} today.`
+          : null;
+  const intimacyReason = phase === 'unknown'
+    ? 'You have not met her.'
+    : phase === 'estranged'
+      ? 'She asked for space.'
+      : phase !== 'dating' && phase !== 'partner'
+        ? 'You are not there yet.'
+        : state.daily.intimacy[womanId]
+          ? 'Already, today.'
+          : intimacyBlock(def, woman);
+  const owner = eventOwner(def, woman.stage);
+  const eventStage = def.stages[owner - 1];
   const rates = rateNames(state, woman);
+  const reasons = [talkReason, careReason, intimacyReason].filter(Boolean);
 
   return (
     <main className="visit">
@@ -22,13 +44,15 @@ export function Visit({ state, onBack, onTalk, onCare, onIntimacy, onEvent, onDa
         <div>
           <p className="kicker">{def.role}</p>
           <h2>{def.name}</h2>
+          <p className="phase">{PHASE_LABEL[phase] || phase}</p>
           <p className="bio">{def.bio}</p>
           <MassLine def={def} woman={woman} />
           <StageTrack stage={woman.stage} />
-          <p className="fit">{stage.outfitName}. {fitOf(woman)}</p>
+          <p className="fit">{fitOf(woman)}</p>
           <p className="fit">{stage.mobilityTag}. {stage.mobility}</p>
           {rates.length > 0 && <p className="drift">{rates.join(' · ')}</p>}
-          {woman.program && <p className="drift">Helix ambulatory program is writing her nights larger.</p>}
+          {woman.program && !hasTech(state, 'persistence-1') && <p className="drift">She is on the list. The regimen is not hot yet.</p>}
+          {woman.program && hasTech(state, 'persistence-1') && <p className="drift">Helix ambulatory program is writing her nights larger.</p>}
         </div>
       </div>
       <div className="stat-grid">
@@ -38,29 +62,51 @@ export function Visit({ state, onBack, onTalk, onCare, onIntimacy, onEvent, onDa
         <Meter label="Acceptance" value={woman.acceptance} tone="good" />
         <Meter label="Hunger" value={woman.hunger} tone="rose" />
       </div>
-      <article className="paper">
-        <p className="kicker">Body</p>
-        <Prose text={`${stage.body}\n\n${stage.clothing}`} />
-      </article>
+      {phase === 'dating' || phase === 'partner' ? (
+        <article className="paper">
+          <p className="kicker">Body</p>
+          <Prose text={stage.body} />
+        </article>
+      ) : (
+        <article className="paper">
+          <p className="kicker">From the doorway</p>
+          <p>{stage.mobility}</p>
+          <p className="reason">The rest is a look, if she lets you take one.</p>
+        </article>
+      )}
       <div className="action-grid">
-        <button type="button" onClick={() => onTalk(womanId)} disabled={!!state.daily.talk[womanId]}>Talk</button>
-        <button type="button" onClick={() => onFeed(womanId)}>Feed / give</button>
-        <button type="button" onClick={() => onCare(womanId)} disabled={!!state.daily.care[womanId]}>Care</button>
+        <button type="button" onClick={() => onTalk(womanId)} disabled={!!talkReason}>Talk</button>
+        <button type="button" onClick={() => onFeed(womanId)} disabled={phase === 'unknown' || phase === 'estranged'}>Feed / give</button>
+        <button type="button" onClick={() => onCare(womanId)} disabled={!!careReason}>Care</button>
         <button type="button" onClick={() => onIntimacy(womanId)} disabled={!!intimacyReason}>Be close</button>
-        {!seenStage(woman) && (
+        {phase === 'met' && <button type="button" onClick={() => onAsk(womanId)}>Ask her out</button>}
+        {phase === 'pursuing' && <button type="button" onClick={() => onDating(womanId)}>Make this something</button>}
+        {phase === 'dating' && <button type="button" onClick={() => onPartner(womanId)}>Be with me</button>}
+        {(phase === 'met' || phase === 'pursuing' || phase === 'dating' || phase === 'partner') && (
+          <button type="button" onClick={() => onGift(womanId)} disabled={woman.gifted}>Give a gift</button>
+        )}
+        {(phase === 'dating' || phase === 'partner') && <button type="button" onClick={() => onBreak(womanId)}>End it</button>}
+        {onLook && <button type="button" data-testid="look" onClick={() => onLook(womanId)}>Look</button>}
+        {onMoveIn && <button type="button" data-testid="move-in" onClick={() => onMoveIn(womanId)}>Ask her to live here</button>}
+        {onWardrobe && <button type="button" data-testid="wardrobe" onClick={() => onWardrobe(womanId)}>Wardrobe</button>}
+        {eventStage?.event && !seenStage(woman, owner) && (phase === 'dating' || phase === 'partner') && (
           <button type="button" className="primary" onClick={() => onEvent(womanId)}>
-            {stage.event.title}
+            {eventStage.event.title}
           </button>
         )}
         <button type="button" onClick={onBack}>Back</button>
       </div>
-      {state.daily.talk[womanId] && <p className="reason">You already talked at length today.</p>}
-      {intimacyReason && <p className="reason">{intimacyReason}</p>}
+      {reasons.map((reason) => (
+        <p className="reason" key={reason}>{reason}</p>
+      ))}
       <section>
         <p className="kicker">Evenings</p>
         <div className="date-list">
           {def.dates.map((date) => {
-            const lock = date.locked?.(woman, state) || (state.daily.dates[womanId] ? 'Already out together today.' : null) || (state.money < date.cost ? 'Too expensive tonight.' : null);
+            const lock = dateBlock(state, womanId, date)
+              || date.locked?.(woman, state)
+              || (state.daily.dates[womanId] ? 'Already out together today.' : null)
+              || (state.money < date.cost ? 'Too expensive tonight.' : null);
             return (
               <button type="button" key={date.id} disabled={!!lock} onClick={() => onDate(womanId, date.id)}>
                 <strong>{date.title}</strong>

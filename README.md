@@ -6,11 +6,15 @@ Everyone in the story is an adult.
 
 ## Play
 
-- **Talk, feed, care, date, be close.** Each woman can refuse a strong or extreme compound until trust, acceptance, or dependency catches up.
-- **End the day.** Hunger, habit, and anything still active — Spike, Keel, the ambulatory program, Room bloom — move all five women overnight.
-- **Twelve stages,** from Slender to Immobile Blob. Clothes tighten, fail, and get replaced. Each stage has its own body, conversation, event, and intimacy.
-- **Helix.** Activate the badge, then buy Nectar-9, Spike, Keel, the Cradle, Bloom serum, Loom clothes, and the sling. The night market sells food and Stillpoint if you want to slow someone down.
-- Saves live in this browser. Export a copy from the district screen if you want a file.
+You start knowing nobody. **Places** are how a name becomes a person. Courtship runs from met, to pursuing, to dating, to partner. She can refuse, and a third refusal asks for space.
+
+A day has three slots. **Work** pays the bills: odd jobs up through district lead, and Helix once the badge is live. Ending the day does not add weight by itself. Hunger still moves. Overnight gain is a tech-tree unlock (the persistence nodes) or something you left running, like Spike.
+
+- **Look, dates, getting stuck, other people.** Size shows up in scenes. Clothes are owned. They strain, then burst, and stay that way until you buy the next size.
+- **Sixteen stages,** from Slender to Immobile. Each stage has its own reaction, and it changes with embarrassment, denial, pride, hunger, dependency, or defiance.
+- **Move in.** A partner can live with you. A second woman needs another room. If more than one lives there, they talk to each other in the morning.
+- **Helix.** The Ordinance tab is a tree, not a second shop. Compounds can still be refused.
+- Saves live in this browser. An older save loads as a life where you are already dating. Export a copy from the district screen if you want a file.
 
 ## Local
 

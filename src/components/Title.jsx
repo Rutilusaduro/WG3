@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { copy } from '../data/copy.js';
 
 export function Title({ hasContinue, onNew, onContinue }) {
   const [name, setName] = useState('Alex');
@@ -45,15 +46,9 @@ export function Intro({ name, onBegin }) {
         <p className="kicker">Day 1 · River district</p>
         <h2>{name}, thirty-two</h2>
         <div className="prose">
-          <p>
-            Ordinance Seven is not a weapon program. That is what the unclassified page says. The classified page calls it metabolic persistence: the art of convincing a body that every calorie is a blessing it should keep.
-          </p>
-          <p>
-            You are the liaison between Helix Appetite Laboratories and the people it would rather call participants than lovers. You are not objective. You came back because five women live here, and because you have always wanted to see what happens if the city feeds them and you do not say stop.
-          </p>
-          <p>
-            They know you. They do not know how far the badge can go. Time will thicken the truth. You can help it along — or simply end the day, and let the night do a quieter version of the same work.
-          </p>
+          {copy.PARAGRAPHS.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </div>
         <button type="button" className="primary" data-testid="begin-week" onClick={onBegin}>
           Step into the district

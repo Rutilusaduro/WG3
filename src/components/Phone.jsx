@@ -6,7 +6,7 @@ export function Phone({ state, onReply }) {
       <p className="kicker">Phone</p>
       <h2>They write whether you open it or not.</h2>
       <div className="threads">
-        {WOMEN.map((def) => {
+        {WOMEN.filter((def) => ['pursuing', 'dating', 'partner'].includes(state.women[def.id].phase)).map((def) => {
           const texts = state.women[def.id].texts || [];
           const latest = texts[0];
           return (

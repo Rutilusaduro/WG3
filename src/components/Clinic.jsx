@@ -2,19 +2,23 @@ import { useState } from 'react';
 import { WOMEN } from '../data/index.js';
 import { ITEMS } from '../data/items.js';
 import { itemLocked, shopPrice } from '../game/selectors.js';
+import { TechTree } from './TechTree.jsx';
 
-export function Clinic({ state, onBuy, onTour, onEnroll, onCancel }) {
+export function Clinic({ state, onBuy, onTour, onEnroll, onCancel, onTech, onDeep, onWardrobe }) {
   const [tab, setTab] = useState(() => (state.clinicTier < 1 ? 'clinic' : 'market'));
   const items = ITEMS.filter((item) => item.shop === (tab === 'market' ? 'market' : 'clinic'));
   return (
     <main className="panel-page">
-      <p className="kicker">{tab === 'market' ? 'Night market' : 'Helix dispensary'}</p>
-      <h2>{tab === 'market' ? 'What the street will sell you' : 'What the badge will admit'}</h2>
+      <p className="kicker">{tab === 'ordinance' ? 'Ordinance' : tab === 'market' ? 'Night market' : 'Helix dispensary'}</p>
+      <h2>{tab === 'ordinance' ? 'Tools, not a second shop' : tab === 'market' ? 'What the street will sell you' : 'What the badge will admit'}</h2>
       <div className="row">
         <button type="button" className={tab === 'market' ? 'primary' : ''} onClick={() => setTab('market')}>Market</button>
         <button type="button" className={tab === 'clinic' ? 'primary' : ''} onClick={() => setTab('clinic')}>Dispensary</button>
+        <button type="button" className={tab === 'ordinance' ? 'primary' : ''} onClick={() => setTab('ordinance')}>Ordinance</button>
+        <button type="button" data-testid="wardrobe" onClick={onWardrobe}>Wardrobe</button>
       </div>
-      {tab === 'clinic' && state.clinicTier < 1 && (
+      {tab === 'ordinance' && <TechTree state={state} onBuy={onTech} onDeep={onDeep} />}
+      {tab !== 'ordinance' && tab === 'clinic' && state.clinicTier < 1 && (
         <article className="paper slim">
           <p>Your liaison badge is printed and not yet live. The dispensary will not open a drawer for a rumor.</p>
           <button type="button" className="primary" data-testid="activate-badge" onClick={onTour}>
@@ -22,6 +26,7 @@ export function Clinic({ state, onBuy, onTour, onEnroll, onCancel }) {
           </button>
         </article>
       )}
+      {tab !== 'ordinance' && (
       <div className="shop-list">
         {items.map((item) => {
           const lock = itemLocked(state, item);
@@ -39,6 +44,7 @@ export function Clinic({ state, onBuy, onTour, onEnroll, onCancel }) {
           );
         })}
       </div>
+      )}
       {tab === 'clinic' && state.clinicTier >= 1 && (
         <section>
           <p className="kicker">Ambulatory program · §75</p>
