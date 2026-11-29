@@ -33,4 +33,4 @@ npm run preview
 
 ## GitHub Pages
 
-Pushes to `main` and to `cursor/ordinance-seven-6426` run `.github/workflows/pages.yml`, which tests, builds, and deploys with GitHub Actions. In the repository settings, set Pages to **GitHub Actions**. The site is served from the project path with relative asset URLs.
+Pushes to `main` and to `cursor/ordinance-seven-6426` run the tests and the production build. Only `main` publishes, because the Pages environment accepts deployments from that branch alone. The live site is https://rutilusaduro.github.io/WG3/ once that publish succeeds.
