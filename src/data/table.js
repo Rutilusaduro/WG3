@@ -1,4 +1,5 @@
 import { WOMEN } from './index.js';
+import { garmentName, inTheseClothes } from '../game/clothesText.js';
 
 export const TABLE = {
   title: 'The long table',
@@ -8,7 +9,10 @@ export const TABLE = {
       const phase = ctx.state.women?.[def.id]?.phase;
       return phase === 'dating' || phase === 'partner';
     });
-    const lines = guests.map((def) => def.tableLine(ctx.state.women[def.id]));
+    const lines = guests.map((def) => {
+      const woman = ctx.state.women[def.id];
+      return inTheseClothes(def.tableLine(woman), garmentName(woman));
+    });
     return [
       `Rosa keeps a room at Cazuela that isn’t on the public book. Tonight the long table is set for the women who are actually seeing you, and you, {you}.`,
       'They arrive in the bodies the week actually made, not the bodies you remember from the first night.',

@@ -926,8 +926,15 @@ test('a shift and the long table know if she can stand to be seen', () => {
   state.women.mira.hunger = 10;
   state.ui.scene = { kind: 'table' };
   const table = resolveScene(state);
-  assert.match(table.prose, /cardigan is a failed plan/);
+  assert.match(table.prose, /Ivory cardigan and high-waisted jeans is a failed plan/);
   assert.match(table.prose, /Don’t joke/);
+  const dressed = equipGarment(buyGarment(state, 'mira', 'mira-6', { silent: true }).state, 'mira', 'mira-6', { silent: true });
+  dressed.state.ui.scene = { kind: 'table' };
+  const knit = resolveScene(dressed.state);
+  assert.match(knit.prose, /Knit dress is a failed plan/);
+  assert.match(knit.prose, /Her Knit dress is buttoned/);
+  assert.doesNotMatch(knit.prose, /cardigan is a failed plan/);
+  assert.doesNotMatch(knit.prose, /Her cardigan is buttoned/);
 });
 
 test('the fair says whether she wanted the crowd to look', () => {

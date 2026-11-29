@@ -44,6 +44,7 @@ import {
   weekdayIndex,
 } from './constants.js';
 import { checkWardrobe, emptyWardrobe, garmentFit, grantFittedOutfit, isStuckIn, recommendSize, wornRecord } from './wardrobe.js';
+import { garmentName, inTheseClothes } from './clothesText.js';
 import { GARMENT_MAP, ensureCustom } from '../data/wardrobe.js';
 
 export { tableLock, tableGuests };
@@ -1582,24 +1583,8 @@ export function openLook(state, womanId) {
   return { state: { ...next, ui: { ...next.ui, mode: 'scene', womanId, scene: { kind: 'look', womanId } } } };
 }
 
-function garmentName(woman) {
-  const worn = wornRecord(woman);
-  const garment = worn ? GARMENT_MAP[worn.id] : null;
-  return garment?.name || '';
-}
-
 function dressSpeech(text, woman, ctx) {
   return inTheseClothes(resolveText(text, ctx), garmentName(woman));
-}
-
-function inTheseClothes(text, garmentName) {
-  if (!text) return '';
-  const name = garmentName || 'what she has on';
-  const token = '\u0000GARMENT\u0000';
-  return String(text)
-    .replace(/\bdress hem\b/gi, `hem of the ${token}`)
-    .replace(/\b(waistband|cardigan|jeans|apron|coat|belt|dress|shirt|tee|skirt|robe|flannel|satin|blouse|pants|gown)\b/gi, token)
-    .replaceAll(token, name);
 }
 
 export function composeLook(state, womanId) {
@@ -2462,7 +2447,10 @@ export function resolveScene(state) {
       if (line) prose = `${prose}\n\n${line}`;
     }
     const seats = guests
-      .map((id) => TABLE_SEAT[id]?.[reactionTag(state.women[id], byId[id])])
+      .map((id) => {
+        const line = TABLE_SEAT[id]?.[reactionTag(state.women[id], byId[id])];
+        return line ? inTheseClothes(line, garmentName(state.women[id])) : '';
+      })
       .filter(Boolean);
     if (seats.length) prose = `${prose}\n\n${seats.join('\n\n')}`;
     return { title: TABLE.title, prose, choices: TABLE.choices, end: false, womanId: null, kind: 'table' };
