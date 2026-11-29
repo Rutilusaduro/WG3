@@ -26,6 +26,7 @@ import {
   openIntimacy,
   openLook,
   openMoveIn,
+  openTalk,
   presentQueue,
   reactionLine,
   reactionTag,
@@ -365,6 +366,32 @@ test('looking names the clothes she has on', () => {
   };
   const proud = resolveScene(proudState).prose;
   assert.notEqual(prose, proud);
+});
+
+test('a conversation and a night name the clothes she has on', () => {
+  let state = newGame('Alex');
+  state.women.mira.phase = 'dating';
+  state.women.mira.affection = 40;
+  state.women.mira.trust = 30;
+  state.women.mira.acceptance = 8;
+  state.women.mira.hunger = 10;
+  const sized = {
+    ...state,
+    women: { ...state.women, mira: { ...state.women.mira, stage: 4 } },
+  };
+  const owned = buyGarment(sized, 'mira', 'mira-6', { silent: true });
+  const dressed = equipGarment(owned.state, 'mira', 'mira-6', { silent: true });
+  const talk = openTalk(dressed.state, 'mira');
+  assert.equal(talk.error, undefined);
+  const spoken = resolveScene(talk.state);
+  assert.match(spoken.prose, /I wore a Knit dress/);
+  assert.doesNotMatch(spoken.prose, /I wore a dress /);
+  assert.match(spoken.choices[1].reply, /The Knit dress creases/);
+  const night = openIntimacy(dressed.state, 'mira');
+  assert.equal(night.error, undefined);
+  const close = resolveScene(night.state).prose;
+  assert.match(close, /The Knit dress comes off/);
+  assert.doesNotMatch(close, /The dress comes off/);
 });
 
 test('a date names the clothes she put on', () => {

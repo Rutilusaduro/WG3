@@ -1582,6 +1582,16 @@ export function openLook(state, womanId) {
   return { state: { ...next, ui: { ...next.ui, mode: 'scene', womanId, scene: { kind: 'look', womanId } } } };
 }
 
+function garmentName(woman) {
+  const worn = wornRecord(woman);
+  const garment = worn ? GARMENT_MAP[worn.id] : null;
+  return garment?.name || '';
+}
+
+function dressSpeech(text, woman, ctx) {
+  return inTheseClothes(resolveText(text, ctx), garmentName(woman));
+}
+
 function inTheseClothes(text, garmentName) {
   if (!text) return '';
   const name = garmentName || 'what she has on';
@@ -2668,15 +2678,29 @@ export function resolveScene(state) {
   }
   if (scene.kind === 'talk') {
     const talk = stageField(def, woman.stage, 'talk');
-    return { title: 'Conversation', prose: resolveText(talk.line, ctx), choices: talk.choices, end: false, womanId: scene.womanId, kind: 'talk' };
+    return {
+      title: 'Conversation',
+      prose: dressSpeech(talk.line, woman, ctx),
+      choices: (talk.choices || []).map((choice) => ({
+        ...choice,
+        reply: choice.reply ? dressSpeech(choice.reply, woman, ctx) : choice.reply,
+      })),
+      end: false,
+      womanId: scene.womanId,
+      kind: 'talk',
+    };
   }
   if (scene.kind === 'intimacy') {
     const intimacy = stageField(def, woman.stage, 'intimacy');
     const aside = INTIMACY[def.id]?.[reactionTag(woman, def)] || '';
+    const name = garmentName(woman);
     return {
       title: 'Close',
-      prose: [aside, resolveText(intimacy.opening, ctx)].filter(Boolean).join('\n\n'),
-      choices: intimacy.choices.map((choice) => ({ ...choice, reply: choice.reply || choice.result })),
+      prose: [inTheseClothes(aside, name), dressSpeech(intimacy.opening, woman, ctx)].filter(Boolean).join('\n\n'),
+      choices: intimacy.choices.map((choice) => ({
+        ...choice,
+        reply: dressSpeech(choice.reply || choice.result, woman, ctx),
+      })),
       end: false,
       womanId: scene.womanId,
       kind: 'intimacy',
