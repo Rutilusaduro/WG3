@@ -436,6 +436,7 @@ export const NIGHT_NAME = {
 export const NIGHT_REPLY = {
   mira: {
     visit: 'Then come. Last night was {night}. I want the day to know it too.',
+    visitDefiance: 'Then come. {Night} stays. Don’t edit it on the way.',
     encourage: 'Eat. {night} already happened. Hunger is allowed to be simple.',
     gentle: 'All right. {night} can stay a night. You don’t have to recap it.',
     defiance: 'Don’t manage it. {Night} stays. You don’t get to edit the night.',
@@ -444,6 +445,7 @@ export const NIGHT_REPLY = {
   },
   sable: {
     visit: 'Come. Last night was {night}. I am not performing the wanting this morning.',
+    visitDefiance: 'Come. {Night} was the show. Don’t manage the wanting.',
     encourage: 'Eat, then. {night} already happened. Hunger is the new room.',
     gentle: 'All right. {night} can stay a night. You don’t have to recap it.',
     defiance: 'Don’t manage the room. {Night} was the show. Leave the edit.',
@@ -452,6 +454,7 @@ export const NIGHT_REPLY = {
   },
   june: {
     visit: 'Then come. Last night was {night}. That’s the whole invitation.',
+    visitDefiance: 'Then come. {Night} was mine. Don’t manage the invitation.',
     encourage: 'Eat. {night} is done. Food isn’t a speech.',
     gentle: 'Okay. {night} can stay what it was. No fuss.',
     defiance: 'Don’t manage the night. {Night} was mine. Leave the recap.',
@@ -460,6 +463,7 @@ export const NIGHT_REPLY = {
   },
   liora: {
     visit: 'Then come. Last night was {night}. I would like the fact repeated, not analyzed.',
+    visitDefiance: 'Then come. {Night} stands. Do not analyze the invitation.',
     encourage: 'Then eat. {night} is not a result. Hunger can be ordinary.',
     gentle: 'Noted. {night} can remain a night. Thank you for not filing it.',
     defiance: 'Do not manage the record. {Night} stands. I did not ask for a correction.',
@@ -468,6 +472,7 @@ export const NIGHT_REPLY = {
   },
   rosa: {
     visit: 'Then come hungry, honey. Last night was {night}. I’ll be the one with the spoon.',
+    visitDefiance: 'Then come hungry, honey. {Night} already happened. Don’t manage the spoon.',
     encourage: 'Good. {night} happened and I liked the size of it. Sit down and mean it.',
     gentle: 'Soft is fine. {night} doesn’t need a smaller retelling.',
     defiance: 'Don’t manage the night, honey. {Night} already happened. The spoon stays mine.',

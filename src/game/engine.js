@@ -3644,7 +3644,11 @@ function markReply(state, womanId, kind) {
     ? MORNING_REPLY[message.about]?.[rivalKind]?.[kind]
     : '';
   const nightName = message?.about ? NIGHT_NAME[def.id]?.[message.about] : '';
-  const nightKey = kind === 'gentle' && tag === 'defiance' ? 'defiance' : kind;
+  const nightKey = tag === 'defiance' && kind === 'gentle'
+    ? 'defiance'
+    : tag === 'defiance' && kind === 'visit'
+      ? 'visitDefiance'
+      : kind;
   const nightShape = NIGHT_REPLY[def.id]?.[nightKey] || NIGHT_REPLY[def.id]?.[kind] || '';
   const nightReply = !readingReply && nightName ? fillChoice(nightShape, nightName) : '';
   const choiceReply = choiceReplyLine(def, message?.about, message?.node, kind, tag);
