@@ -1070,7 +1070,10 @@ test('move-in ignores stage and keeps a full house honest', () => {
   morning.women.mira.phase = 'partner';
   morning.day = 1;
   const alone = advanceDay(morning);
-  assert.equal(alone.ui.queue.some((item) => item.type === 'household'), false);
+  const aloneItem = alone.ui.queue.find((item) => item.type === 'household');
+  assert.equal(aloneItem.beat, 'solo');
+  assert.match(aloneItem.prose, /Ivory cardigan and high-waisted jeans/);
+  assert.match(aloneItem.prose, /It still closes/);
   morning.women.sable.residence = 'player';
   morning.women.sable.phase = 'partner';
   const pair = advanceDay(morning);
@@ -1334,6 +1337,8 @@ test('breakfast names the clothes they actually put on', () => {
     },
   });
   assert.equal(alone.beat, 'solo');
+  const skippedDay = householdBeat({ ...dressed.state, day: 2, women: { ...dressed.state.women, sable: { ...dressed.state.women.sable, residence: 'own' } } });
+  assert.equal(skippedDay.beat, 'solo');
   assert.match(alone.prose, /Mira Chen is in Knit dress/);
   assert.match(alone.prose, /It still closes/);
   assert.match(alone.prose, /Don’t put the eggs and Knit dress/);

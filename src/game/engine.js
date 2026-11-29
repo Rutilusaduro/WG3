@@ -2097,7 +2097,6 @@ export function householdBeat(state, women = state.women, day = state.day) {
   const residents = WOMEN.filter((def) => women[def.id].residence === 'player');
   if (!residents.length) return null;
   if (residents.length === 1) {
-    if (day % 3 !== 0) return null;
     const def = residents[0];
     const worn = breakfastTable(women, [def.id]);
     const prose = `${inTheseClothes(def.household.solo[bandOf(women[def.id].stage)], garmentName(women[def.id]))}\n\n${worn}`;
