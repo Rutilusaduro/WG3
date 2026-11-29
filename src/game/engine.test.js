@@ -1926,4 +1926,24 @@ test('the morning after a date names the night', () => {
   assert.match(stacks.women.mira.texts[0].text, /carrel was the night/);
   assert.match(stacks.women.mira.texts[0].text, /helped with the chapter/);
   assert.doesNotMatch(stacks.women.mira.texts[0].text, /annex/);
+  const june = { ...base.women.june, phase: 'dating', acceptance: 20, trust: 20, hunger: 10 };
+  const ridge = openDate({ ...base, women: { ...base.women, june } }, 'june', 'ridge');
+  assert.equal(ridge.error, undefined);
+  const climbed = chooseScene(ridge.state, 0);
+  const juneMorning = advanceDay({ ...climbed.state, ui: { mode: 'home', queue: [], scene: null, womanId: null } });
+  assert.equal(reactionTag(juneMorning.women.june, WOMEN.find((def) => def.id === 'june')), 'defiance');
+  const unmanaged = replyToText({ ...juneMorning, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'june', 'gentle');
+  assert.match(unmanaged.state.women.june.texts[0].answer, /The food at the top was mine/);
+  assert.doesNotMatch(unmanaged.state.women.june.texts[0].answer, /The food at the top can stay what it was/);
+  const shyJune = {
+    ...juneMorning,
+    women: {
+      ...juneMorning.women,
+      june: { ...juneMorning.women.june, acceptance: 4, trust: 40, hunger: 10 },
+    },
+  };
+  assert.equal(reactionTag(shyJune.women.june, WOMEN.find((def) => def.id === 'june')), 'embarrassed');
+  const shyJuneReply = replyToText({ ...shyJune, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'june', 'gentle');
+  assert.match(shyJuneReply.state.women.june.texts[0].answer, /The food at the top can stay what it was/);
+  assert.doesNotMatch(shyJuneReply.state.women.june.texts[0].answer, /The food at the top was mine/);
 });

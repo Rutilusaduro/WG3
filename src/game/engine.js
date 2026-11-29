@@ -3618,11 +3618,12 @@ function fillChoice(shape, bit) {
   return shape.replaceAll('{Choice}', titled).replaceAll('{choice}', bit);
 }
 
-function choiceReplyLine(def, about, node, kind) {
+function choiceReplyLine(def, about, node, kind, tag) {
   const plain = about && node ? CHOICE_REPLY[def.id]?.[about]?.[node] || '' : '';
   if (!about || !node || kind === 'visit' || kind === 'accept-date') return plain;
   const bit = CHOICE_BIT[def.id]?.[about]?.[node];
-  const shape = CHOICE_SHAPE[def.id]?.[kind];
+  const shapeKey = kind === 'gentle' && tag === 'defiance' ? 'defiance' : kind;
+  const shape = CHOICE_SHAPE[def.id]?.[shapeKey] || CHOICE_SHAPE[def.id]?.[kind];
   if (!bit || !shape) return plain;
   return fillChoice(shape, bit);
 }
@@ -3641,7 +3642,7 @@ function markReply(state, womanId, kind) {
   const nightReply = !readingReply && nightName
     ? (NIGHT_REPLY[def.id]?.[kind] || '').replaceAll('{night}', nightName)
     : '';
-  const choiceReply = choiceReplyLine(def, message?.about, message?.node, kind);
+  const choiceReply = choiceReplyLine(def, message?.about, message?.node, kind, reactionTag(woman, def));
   const answer = [ANSWER[def.id]?.[kind] || '', bend, readingReply || nightReply, choiceReply].filter(Boolean).join(' ');
   const texts = [{ ...message, reply: kind, yours, answer }, ...woman.texts.slice(1)];
   return { ...state, women: { ...state.women, [womanId]: { ...woman, texts } } };
