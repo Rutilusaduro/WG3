@@ -640,7 +640,7 @@ export const june = {
             ? 'You help her out to the porch chair, a transfer with weather in it. She settles, massive, green fleece open, and looks at the trees like an equal. “Sit. The other chair’s for you. I checked.”'
             : 'The porch boards complain in a friendly way. June takes the wide chair, plump or fat or heading there, and nods at the empty one. “That’s yours. I don’t do balconies. I do this.”',
           choices: [
-            { label: 'Sit and share a heavy snack.', next: 'b', effects: { weight: 10, affection: 3, acceptance: 2, dependency: 1 } },
+            { label: 'Sit and share a heavy snack.', next: 'b', effects: { weight: 10, affection: 3, acceptance: 2, dependency: 1, hunger: -14 } },
             { label: 'Sit and let the quiet be the date.', next: 'c', effects: { trust: 3, affection: 3 } },
           ],
         },
@@ -659,7 +659,7 @@ export const june = {
         a: {
           prose: 'No outing. June is in the chair or the bed, and the date is whether you can be in the room without making it a clinic. She watches you hang your coat. “Water, food, the left fold, and a story about outside, in whatever order you can do without fuss.”',
           choices: [
-            { label: 'All four, food heaviest.', next: 'b', effects: { weight: 16, affection: 3, dependency: 3, acceptance: 3, trust: 2 } },
+            { label: 'All four, food heaviest.', next: 'b', effects: { weight: 16, affection: 3, dependency: 3, acceptance: 3, trust: 2, hunger: -18 } },
             { label: 'All four, care heaviest.', next: 'c', effects: { trust: 4, affection: 4, acceptance: 3, dependency: 2 } },
           ],
         },

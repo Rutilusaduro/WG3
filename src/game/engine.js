@@ -3602,6 +3602,29 @@ export function resolveQueueChoice(state, index) {
     const rest = state.ui.queue.slice(1);
     const headNext = { ...head, nodeId: choice.next };
     let { state: next } = applyEffects(state, head.womanId, expanded.effects);
+    const def = byId[head.womanId];
+    const date = def?.dates.find((entry) => entry.id === head.dateId);
+    if (date?.nodes?.[choice.next]?.end) {
+      const woman = next.women[head.womanId];
+      const done = new Set(woman.datesDone || []);
+      done.add(head.dateId);
+      next = {
+        ...next,
+        women: {
+          ...next.women,
+          [head.womanId]: {
+            ...woman,
+            datesDone: [...done],
+            lastDate: {
+              id: head.dateId,
+              day: state.day,
+              node: choice.next,
+              ...(typeof choice.effects?.hunger === 'number' && choice.effects.hunger < 0 ? { fed: true } : {}),
+            },
+          },
+        },
+      };
+    }
     return { state: { ...next, ui: { ...next.ui, mode: 'queue', queue: [headNext, ...rest] } } };
   }
   let { state: next, extraQueue, queuedItems = [] } = applyEffects(state, head.womanId, expanded.effects);
