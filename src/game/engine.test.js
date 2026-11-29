@@ -315,7 +315,46 @@ test('a pursuing text can be answered without feeding her', () => {
   assert.equal(replied.error, undefined);
   assert.equal(replied.state.women.mira.totalGained, before);
   assert.equal(replied.state.women.mira.texts[0].reply, 'listen');
+  assert.equal(replied.state.women.mira.texts[0].yours, 'Tell me the rest.');
+  assert.match(replied.state.women.mira.texts[0].answer, /saved you the corner/);
   assert.equal(replied.state.women.mira.pendingVisit, false);
+});
+
+test('her text back names the clothes and changes with how she feels', () => {
+  let state = newGame('Alex');
+  state.money = 200;
+  state.women.mira.phase = 'dating';
+  state.women.mira.acceptance = 8;
+  state.women.mira.trust = 20;
+  state.women.mira.hunger = 10;
+  state.women.mira.stage = 4;
+  const owned = buyGarment(state, 'mira', 'mira-6', { silent: true });
+  const dressed = equipGarment(owned.state, 'mira', 'mira-6', { silent: true });
+  dressed.state.women.mira.texts = [{ day: 1, text: 'The bell.', tone: 'note', reply: null }];
+  const shy = replyToText(dressed.state, 'mira', 'gentle');
+  const shyLetter = shy.state.women.mira.texts[0];
+  assert.equal(shyLetter.reply, 'gentle');
+  assert.equal(shyLetter.yours, 'You don’t have to shrink for me.');
+  assert.match(shyLetter.answer, /No thesis/);
+  assert.match(shyLetter.answer, /Don’t narrate Knit dress/);
+  const proudState = {
+    ...dressed.state,
+    women: {
+      ...dressed.state.women,
+      mira: {
+        ...dressed.state.women.mira,
+        acceptance: 80,
+        trust: 40,
+        texts: [{ day: 1, text: 'The bell.', tone: 'note', reply: null }],
+      },
+    },
+  };
+  const proud = replyToText(proudState, 'mira', 'encourage');
+  const proudLetter = proud.state.women.mira.texts[0];
+  assert.equal(proudLetter.yours, 'Eat. I like you like this.');
+  assert.match(proudLetter.answer, /skip the poem/);
+  assert.match(proudLetter.answer, /looking at Knit dress/);
+  assert.notEqual(shyLetter.answer, proudLetter.answer);
 });
 
 test('she asks for the first date on her own cadence', () => {

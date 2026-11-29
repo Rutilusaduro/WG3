@@ -1,6 +1,6 @@
 import { WOMEN, byId } from '../data/index.js';
 import { copy } from '../data/copy.js';
-import { INVITES, CLOTHES_NOTE } from '../data/authored/letters.js';
+import { ANSWER, CLOTHES_NOTE, INVITES, REPLY_BEND } from '../data/authored/letters.js';
 import { DATE_OPENERS, SUGGESTIONS } from '../data/authored/afterYes.js';
 import { FEELING, CONSENT, COOK } from '../data/authored/homeVoice.js';
 import { INTIMACY, STUCK_ASIDE } from '../data/authored/close.js';
@@ -3120,9 +3120,40 @@ export function advanceQueue(state) {
   };
 }
 
+export function replyChoices(def, woman, message) {
+  if (message?.tone === 'invite' || message?.tone === 'plan') {
+    return [
+      { kind: 'accept-date', label: message.tone === 'plan' ? 'Yes. That evening.' : 'Yes. Tonight, if you mean it.' },
+      { kind: 'raincheck', label: 'Not tonight. Ask me again.' },
+    ];
+  }
+  if (woman.phase === 'pursuing') {
+    return [
+      { kind: 'visit', label: 'I’ll come by.' },
+      { kind: 'listen', label: 'Tell me the rest.' },
+      { kind: 'gentle', label: 'No pressure. I’m here.' },
+    ];
+  }
+  const tag = reactionTag(woman, def);
+  const size =
+    tag === 'pride' || tag === 'hunger'
+      ? { kind: 'encourage', label: 'Eat. I like you like this.' }
+      : { kind: 'gentle', label: tag === 'defiance' ? 'I won’t manage you.' : 'You don’t have to shrink for me.' };
+  return [
+    { kind: 'visit', label: woman.residence === 'player' ? 'I’ll be home.' : 'I miss you. I’m coming.' },
+    size,
+    { kind: 'slow', label: 'We can slow down.' },
+  ];
+}
+
 function markReply(state, womanId, kind) {
+  const def = byId[womanId];
   const woman = state.women[womanId];
-  const texts = [{ ...woman.texts[0], reply: kind }, ...woman.texts.slice(1)];
+  const message = woman.texts[0];
+  const yours = replyChoices(def, woman, message).find((choice) => choice.kind === kind)?.label || 'You answered.';
+  const bend = (REPLY_BEND[def.id]?.[reactionTag(woman, def)] || '').replaceAll('{garment}', garmentName(woman) || 'what I have on');
+  const answer = [ANSWER[def.id]?.[kind] || '', bend].filter(Boolean).join(' ');
+  const texts = [{ ...message, reply: kind, yours, answer }, ...woman.texts.slice(1)];
   return { ...state, women: { ...state.women, [womanId]: { ...woman, texts } } };
 }
 
@@ -3149,9 +3180,11 @@ export function replyToText(state, womanId, kind) {
             ? { trust: kind === 'gentle' ? 2 : 1, acceptance: kind === 'gentle' ? 1 : 0, seen: false }
             : { affection: 3, trust: 1, seen: false };
   let { state: next, crossings } = applyEffects(state, womanId, effects);
-  const updated = { ...next.women[womanId], pendingVisit: kind === 'visit' ? true : next.women[womanId].pendingVisit };
-  updated.texts = [{ ...updated.texts[0], reply: kind }, ...updated.texts.slice(1)];
-  next = { ...next, women: { ...next.women, [womanId]: updated } };
+  if (kind === 'visit') {
+    const womanNow = next.women[womanId];
+    next = { ...next, women: { ...next.women, [womanId]: { ...womanNow, pendingVisit: true } } };
+  }
+  next = markReply(next, womanId, kind);
   if (crossings.length && next.ui.mode === 'queue') {
     next = { ...next, ui: { ...next.ui, resume: { mode: 'phone', womanId, scene: null } } };
   }
