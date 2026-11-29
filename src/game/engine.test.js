@@ -678,6 +678,26 @@ test('a promotion knows the woman the work was for', () => {
   assert.match(resolveScene(beside.state).prose, /cardigan slip/);
 });
 
+test('an ordinary shift still comes home to her', () => {
+  let state = newGame('Alex');
+  state.women.mira.phase = 'dating';
+  state.women.mira.acceptance = 8;
+  state.women.mira.trust = 6;
+  state.women.mira.hunger = 10;
+  const shy = takeShift(state, 'civilian', 'morning');
+  assert.equal(shy.error, undefined);
+  assert.equal(shy.state.ui.scene.ordinary, 'mira');
+  assert.equal(shy.state.career.civilian.rank, 0);
+  const shyProse = resolveScene(shy.state).prose;
+  assert.match(shyProse, /cardigan is buttoned/);
+  state.women.mira.acceptance = 90;
+  state.women.mira.trust = 40;
+  const proud = takeShift(state, 'civilian', 'afternoon');
+  const proudProse = resolveScene(proud.state).prose;
+  assert.match(proudProse, /Don’t shrink a Tuesday/);
+  assert.notEqual(shyProse, proudProse);
+});
+
 test('feeding the table touches everyone', () => {
   let state = newGame('Alex');
   const before = WOMEN.map((def) => state.women[def.id].totalGained);

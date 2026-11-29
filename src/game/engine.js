@@ -6,6 +6,7 @@ import { FEELING, CONSENT, COOK } from '../data/authored/homeVoice.js';
 import { INTIMACY, STUCK_ASIDE } from '../data/authored/close.js';
 import { SHIFT, TABLE_SEAT } from '../data/authored/atWork.js';
 import { PROMOTE } from '../data/authored/promote.js';
+import { ORDINARY } from '../data/authored/ordinary.js';
 import { GESTURE_MAP } from '../data/authored/gestures.js';
 import {
   ADDED_MASS,
@@ -1355,6 +1356,15 @@ export function takeShift(state, track = 'civilian', slot = 'morning', variantId
       },
     };
   }
+  const hear = closestPartner(next);
+  if (hear) {
+    return {
+      state: {
+        ...withDerived(next),
+        ui: { ...next.ui, mode: 'scene', womanId: hear, scene: { kind: 'career', ordinary: hear, returnTo: 'home' } },
+      },
+    };
+  }
   return { state: withDerived(next) };
 }
 
@@ -2365,6 +2375,11 @@ export function resolveScene(state) {
     return { title: 'Persistence', prose: scene.prose, choices: [], end: true, womanId: scene.womanId, kind: 'tech' };
   }
   if (scene.kind === 'career') {
+    if (scene.ordinary) {
+      const woman = state.women[scene.ordinary];
+      const line = woman ? ORDINARY[scene.ordinary]?.[reactionTag(woman, byId[scene.ordinary])] : '';
+      return { title: 'After the shift', prose: line || 'The shift is over.', choices: [], end: true, womanId: scene.ordinary, kind: 'career' };
+    }
     if (scene.variant && copy.WORKPLACES[scene.variant]) {
       const block = copy.WORKPLACES[scene.variant];
       const womanId = WORKPLACES.find((entry) => entry.id === scene.variant)?.womanId;
