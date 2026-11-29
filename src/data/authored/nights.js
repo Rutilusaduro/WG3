@@ -1,0 +1,123 @@
+export const NIGHT_AFTER = {
+  mira: {
+    shelf: 'Last night was the café after close. I still taste the tart. Don’t make it a thesis.',
+    library: 'The carrel was the night. I wrote better with your ankle against mine. Don’t quote me.',
+    bakery: 'I am still warm from the proofing room. Last night was butter and you. I’m not sorry.',
+    fitting: 'The mirror happened. You stayed in the room. That is the morning I wanted.',
+    couch: 'The film lost. You didn’t. I’m counting that as the night.',
+    'platform-night': 'You brought the city here. I slept. That is the whole report until you answer.',
+  },
+  sable: {
+    vip: 'The booth was a night, not an interview. I let you sit. Don’t get dull about it this morning.',
+    dance: 'The floor saw us. I wanted it to. Come back before I decide the song was the brave part.',
+    penthouse: 'Upstairs was the truth. The rope can have the performance. I wanted you where it was quiet.',
+    shoot: 'The camera has the pictures. I have the morning, and I am not smaller. Don’t start the day by asking me to be.',
+    immersion: 'I kept you for the long set. The dark still feels like you were in it. That is not a small text.',
+    court: 'You came to me. I did not cross a room to be fetched. I liked the night. Say so plainly.',
+  },
+  june: {
+    ridge: 'The ridge was the date. I didn’t call it that out loud. I’m saying it now, once.',
+    lake: 'The lake loop was short and I still wanted you on it. That’s the morning. No fuss.',
+    cabin: 'The fire is out. You were here. Don’t make me write a longer sentence than that.',
+    supply: 'The run is done. I liked the company. Don’t tell the crew I texted that.',
+    porch: 'Coffee’s gone. The other chair remembers you. Come back or say you can’t. Either is an answer.',
+    transfer: 'You came to me. I didn’t have to be portable. I slept. That’s the good part.',
+  },
+  liora: {
+    'lab-tour': 'The tour was a person showing you a room, not a clearance. I am glad I allowed it. Please do not file it.',
+    'trial-dinner': 'Dinner was the method. You were the variable I wanted. I am not reducing that to a result.',
+    'overnight-obs': 'The lab was quiet and you were in it. I consented. I am not taking the consent back this morning.',
+    apartment: 'No badge on the table. That was the condition and you met it. I would like the evening repeated.',
+    protocol: 'We read the page, then we ate. The order held. So did I. Thank you for not reversing them.',
+    dictation: 'I spoke and you wrote the night down. I heard myself want you. That is the accurate record.',
+  },
+  rosa: {
+    market: 'The market was young work and I still wanted you in the aisle. Come eat what I wouldn’t sell.',
+    lesson: 'You got the spoon. That’s girlfriend, honey, not a class. The mole is better because you stayed.',
+    tasting: 'The pass was true and so was wanting you there. Don’t separate them this morning.',
+    sunday: 'The pot is gone. The cooks know your name. I’m happy and I’m texting you about a Sunday. Sit with that.',
+    catering: 'The van was the date. You weren’t staff. I liked my own rule. Come get fed.',
+    throne: 'I didn’t move and you stayed. That’s a night, honey. I’m not apologizing for the size of it.',
+  },
+};
+
+export const NIGHT_NAME = {
+  mira: {
+    shelf: 'the café',
+    library: 'the carrel',
+    bakery: 'the proofing room',
+    fitting: 'the mirror',
+    couch: 'the film',
+    'platform-night': 'the platform',
+  },
+  sable: {
+    vip: 'the booth',
+    dance: 'the floor',
+    penthouse: 'upstairs',
+    shoot: 'the camera',
+    immersion: 'the long set',
+    court: 'you coming to me',
+  },
+  june: {
+    ridge: 'the ridge',
+    lake: 'the lake',
+    cabin: 'the fire',
+    supply: 'the run',
+    porch: 'the porch',
+    transfer: 'you coming to me',
+  },
+  liora: {
+    'lab-tour': 'the tour',
+    'trial-dinner': 'dinner',
+    'overnight-obs': 'the quiet lab',
+    apartment: 'the apartment',
+    protocol: 'the page and the dinner',
+    dictation: 'the dictation',
+  },
+  rosa: {
+    market: 'the market',
+    lesson: 'the spoon',
+    tasting: 'the pass',
+    sunday: 'Sunday',
+    catering: 'the van',
+    throne: 'the night I didn’t move',
+  },
+};
+
+export const NIGHT_REPLY = {
+  mira: {
+    visit: 'Then come. Last night was {night}. I want the day to know it too.',
+    encourage: 'Eat. {night} already happened. Hunger is allowed to be simple.',
+    gentle: 'All right. {night} can stay a night. You don’t have to recap it.',
+    slow: 'Slow is fine. Don’t unmake {night} to prove you can.',
+    listen: 'The rest is {night}. Come hear the part I didn’t text.',
+  },
+  sable: {
+    visit: 'Come. Last night was {night}. I am not performing the wanting this morning.',
+    encourage: 'Eat, then. {night} already happened. Hunger is the new room.',
+    gentle: 'All right. {night} can stay a night. You don’t have to recap it.',
+    slow: 'Slow is fine. Don’t unmake {night} to prove you can.',
+    listen: 'The rest is {night}. I already said the public part.',
+  },
+  june: {
+    visit: 'Then come. Last night was {night}. That’s the whole invitation.',
+    encourage: 'Eat. {night} is done. Food isn’t a speech.',
+    gentle: 'Okay. {night} can stay what it was. No fuss.',
+    slow: 'Slow is fine. Don’t undo {night}.',
+    listen: 'The rest is {night}. I won’t say it twice if you show up.',
+  },
+  liora: {
+    visit: 'Then come. Last night was {night}. I would like the fact repeated, not analyzed.',
+    encourage: 'Then eat. {night} is not a result. Hunger can be ordinary.',
+    gentle: 'Noted. {night} can remain a night. Thank you for not filing it.',
+    slow: 'A slower morning is acceptable. Do not rename {night} a mistake.',
+    listen: 'The rest is {night}. I already measured the sentence. Come hear the unmeasured part.',
+  },
+  rosa: {
+    visit: 'Then come hungry, honey. Last night was {night}. I’ll be the one with the spoon.',
+    encourage: 'Good. {night} happened and I liked the size of it. Sit down and mean it.',
+    gentle: 'Soft is fine. {night} doesn’t need a smaller retelling.',
+    slow: 'We can go slower. {night} already counted. Don’t take it back.',
+    listen: 'The rest is {night}. Come taste what I didn’t put in the text.',
+  },
+};

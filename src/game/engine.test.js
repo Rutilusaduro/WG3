@@ -1869,3 +1869,32 @@ test('once the café stairs retire her, the night at home keeps the reading', ()
   assert.match(fed.state.women.mira.texts[0].answer, /agrees with breakfast/);
   assert.match(fed.state.women.mira.texts[0].answer, /Loom membrane/);
 });
+
+test('the morning after a date names the night', () => {
+  const base = newGame();
+  base.money = 200;
+  const sable = { ...base.women.sable, phase: 'dating', acceptance: 40, trust: 20, hunger: 10 };
+  const booth = openDate({ ...base, women: { ...base.women, sable } }, 'sable', 'vip');
+  assert.equal(booth.error, undefined);
+  const ended = chooseScene(booth.state, 0);
+  assert.equal(ended.state.women.sable.lastDate.id, 'vip');
+  const morning = advanceDay({ ...ended.state, ui: { mode: 'home', queue: [], scene: null, womanId: null } });
+  const text = morning.women.sable.texts[0].text;
+  assert.match(text, /booth was a night, not an interview/);
+  assert.match(text, /Black dress, gold at the throat|Satin that is losing|Reinforced black/);
+  const replied = replyToText({ ...morning, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'sable', 'visit');
+  assert.match(replied.state.women.sable.texts[0].answer, /Last night was the booth/);
+  const rosa = { ...base.women.rosa, phase: 'dating', acceptance: 40, trust: 20, hunger: 10 };
+  const market = openDate({ ...base, women: { ...base.women, rosa } }, 'rosa', 'market');
+  assert.equal(market.error, undefined);
+  const shopped = chooseScene(market.state, 0);
+  const rosaMorning = advanceDay({ ...shopped.state, ui: { mode: 'home', queue: [], scene: null, womanId: null } });
+  assert.match(rosaMorning.women.rosa.texts[0].text, /wanted you in the aisle/);
+  const mira = { ...base.women.mira, phase: 'dating', acceptance: 20, trust: 20, hunger: 10, flags: [] };
+  const library = openDate({ ...base, women: { ...base.women, mira } }, 'mira', 'library');
+  assert.equal(library.error, undefined);
+  const read = chooseScene(library.state, 0);
+  const stacks = advanceDay({ ...read.state, ui: { mode: 'home', queue: [], scene: null, womanId: null } });
+  assert.match(stacks.women.mira.texts[0].text, /carrel was the night/);
+  assert.doesNotMatch(stacks.women.mira.texts[0].text, /annex/);
+});
