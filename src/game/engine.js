@@ -1312,7 +1312,7 @@ function witness(woman, def) {
     else clothes = `${garment.name} still closes. The size you paid for is the size she is wearing.`;
   }
   const tag = reactionTag(woman, def);
-  return [clothes, firstSentence(row.mobility), firstSentence(row.clothing), row.reactions?.[tag]].filter(Boolean).join(' ');
+  return [clothes, firstSentence(row.mobility), row.reactions?.[tag]].filter(Boolean).join(' ');
 }
 
 function kitchenIds(state, hear) {
@@ -2076,7 +2076,7 @@ function fittingProse(state, scene) {
   const old = wornRecord(woman);
   const oldGarment = old && old.id !== scene.garmentId ? GARMENT_MAP[old.id] : null;
   const tag = reactionTag(woman, def);
-  const body = [firstSentence(row.mobility), firstSentence(row.clothing)].filter(Boolean).join(' ');
+  const body = firstSentence(row.mobility);
   const opener = scene.price == null
     ? `She takes ${garment?.name || 'something she already owns'} down from the closet. No money changes hands. She tries it on in front of you.`
     : `You spent §${scene.price} on ${garment?.name || 'the new clothes'}. She tries them on before they can disappear into a closet.`;
@@ -2111,7 +2111,7 @@ function dateClothes(state, womanId) {
   const stage = woman.stage || 1;
   const row = def.stages[stage - 1] || {};
   const fact = garment ? clothFact(worn, stage, garment) : 'Nothing you bought her is on her body.';
-  const body = [firstSentence(row.mobility), firstSentence(row.clothing)].filter(Boolean).join(' ');
+  const body = firstSentence(row.mobility);
   return [said, `What she wore out: ${fact}`, body].filter(Boolean).join('\n\n');
 }
 
