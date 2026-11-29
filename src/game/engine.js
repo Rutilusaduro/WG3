@@ -6,7 +6,7 @@ import { FEELING, CONSENT, COOK } from '../data/authored/homeVoice.js';
 import { INTIMACY, STUCK_ASIDE } from '../data/authored/close.js';
 import { SHIFT, TABLE_SEAT } from '../data/authored/atWork.js';
 import { PROMOTE } from '../data/authored/promote.js';
-import { ORDINARY } from '../data/authored/ordinary.js';
+import { ORDINARY, SECOND } from '../data/authored/ordinary.js';
 import { GESTURE_MAP } from '../data/authored/gestures.js';
 import {
   ADDED_MASS,
@@ -1276,10 +1276,19 @@ function ensureVisitSlot(state, womanId) {
   return spendSlot(state, open, { kind: 'visit', womanId });
 }
 
+function partnerIds(state) {
+  const exclusive = state.bonds?.exclusiveId;
+  if (exclusive) {
+    const phase = state.women[exclusive]?.phase;
+    return phase === 'dating' || phase === 'partner' ? [exclusive] : [];
+  }
+  return Object.keys(state.women)
+    .filter((id) => state.women[id].phase === 'dating' || state.women[id].phase === 'partner')
+    .sort((a, b) => (state.women[b].affection || 0) - (state.women[a].affection || 0) || a.localeCompare(b));
+}
+
 function closestPartner(state) {
-  const ids = Object.keys(state.women).filter((id) => state.women[id].phase === 'dating' || state.women[id].phase === 'partner');
-  if (!ids.length) return null;
-  return ids.sort((a, b) => (state.women[b].affection || 0) - (state.women[a].affection || 0) || a.localeCompare(b))[0];
+  return partnerIds(state)[0] || null;
 }
 
 export function promoteIfReady(state, track) {
@@ -1356,12 +1365,27 @@ export function takeShift(state, track = 'civilian', slot = 'morning', variantId
       },
     };
   }
-  const hear = closestPartner(next);
-  if (hear) {
+  const hear = partnerIds(next).slice(0, 2);
+  if (hear.length >= 2) {
     return {
       state: {
         ...withDerived(next),
-        ui: { ...next.ui, mode: 'scene', womanId: hear, scene: { kind: 'career', ordinary: hear, returnTo: 'home' } },
+        ui: {
+          ...next.ui,
+          mode: 'queue',
+          womanId: hear[0],
+          scene: null,
+          resume: { mode: 'home', scene: null, womanId: null },
+          queue: hear.map((id, index) => ({ type: 'ordinary', womanId: id, afterAnother: index > 0 })),
+        },
+      },
+    };
+  }
+  if (hear.length === 1) {
+    return {
+      state: {
+        ...withDerived(next),
+        ui: { ...next.ui, mode: 'scene', womanId: hear[0], scene: { kind: 'career', ordinary: hear[0], returnTo: 'home' } },
       },
     };
   }
@@ -2378,7 +2402,15 @@ export function resolveScene(state) {
     if (scene.ordinary) {
       const woman = state.women[scene.ordinary];
       const line = woman ? ORDINARY[scene.ordinary]?.[reactionTag(woman, byId[scene.ordinary])] : '';
-      return { title: 'After the shift', prose: line || 'The shift is over.', choices: [], end: true, womanId: scene.ordinary, kind: 'career' };
+      const second = scene.afterAnother ? SECOND[scene.ordinary] : '';
+      return {
+        title: 'After the shift',
+        prose: [second, line].filter(Boolean).join('\n\n') || 'The shift is over.',
+        choices: [],
+        end: true,
+        womanId: scene.ordinary,
+        kind: 'career',
+      };
     }
     if (scene.variant && copy.WORKPLACES[scene.variant]) {
       const block = copy.WORKPLACES[scene.variant];
@@ -2641,6 +2673,12 @@ export function presentQueue(state) {
   if (head.type === 'result') return { type: 'result', title: head.title, prose: head.prose, womanId: head.womanId, choices: [] };
   if (head.type === 'household') {
     return resolveScene({ ...state, ui: { ...state.ui, scene: { kind: 'household', ...head } } });
+  }
+  if (head.type === 'ordinary') {
+    return resolveScene({
+      ...state,
+      ui: { ...state.ui, scene: { kind: 'career', ordinary: head.womanId, afterAnother: head.afterAnother } },
+    });
   }
   if (head.type === 'fair') {
     return resolveScene({ ...state, ui: { ...state.ui, scene: { kind: 'fair', attendees: head.attendees } } });

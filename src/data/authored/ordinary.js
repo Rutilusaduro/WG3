@@ -1,3 +1,11 @@
+export const SECOND = {
+  mira: 'She has already heard another voice in the kitchen. “Don’t narrate the order you told it in. Tell me the day anyway.”',
+  sable: 'She knows she was not first. The gold stays off. “Darling, I don’t do being the second room. Say it again, to me.”',
+  june: 'She heard the door once already. “I’m not a second report. Say it plain, then you’re done.”',
+  liora: 'She counted the first conversation through the wall. “I would like my own account. Not a summary of hers.”',
+  rosa: 'She tasted the fact that someone else got the news first. “Honey. I still want it from your mouth. Then we eat.”',
+};
+
 export const ORDINARY = {
   mira: {
     embarrassed: 'You come back from an ordinary shift and Mira is already pretending she was reading. The cardigan is buttoned. “Don’t narrate the day. Tell me if it was fine. I can be glad without a scene.”',

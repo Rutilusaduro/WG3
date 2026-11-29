@@ -7,6 +7,7 @@ import { validateContent } from '../data/validate.js';
 import { WOMEN } from '../data/index.js';
 import {
   advanceDay,
+  advanceQueue,
   applyEffects,
   askOut,
   buyItem,
@@ -696,6 +697,19 @@ test('an ordinary shift still comes home to her', () => {
   const proudProse = resolveScene(proud.state).prose;
   assert.match(proudProse, /Don’t shrink a Tuesday/);
   assert.notEqual(shyProse, proudProse);
+  state.women.sable.phase = 'dating';
+  state.women.sable.affection = 20;
+  state.women.sable.acceptance = 80;
+  state.women.sable.trust = 40;
+  state.women.sable.hunger = 10;
+  state.women.mira.affection = 40;
+  const both = takeShift(state, 'civilian', 'evening');
+  assert.equal(both.state.ui.queue[0].womanId, 'mira');
+  assert.equal(both.state.ui.queue[1].womanId, 'sable');
+  assert.equal(both.state.ui.queue[1].afterAnother, true);
+  assert.match(presentQueue(both.state).prose, /cardigan is buttoned|Don’t shrink a Tuesday/);
+  const second = advanceQueue(both.state);
+  assert.match(presentQueue(second).prose, /not the first|Say it again/);
 });
 
 test('feeding the table touches everyone', () => {
