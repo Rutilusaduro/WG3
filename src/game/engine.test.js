@@ -2337,6 +2337,18 @@ test('the morning after a date names the night', () => {
   assert.match(afterRacks.women.mira.texts[0].text, /The proofing room can stay what it was/);
   assert.match(afterRacks.women.mira.texts[0].text, /So can the racks/);
   assert.doesNotMatch(afterRacks.women.mira.texts[0].text, /Food first/);
+  const racksReply = replyToText({ ...afterRacks, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'mira', 'visit');
+  assert.match(racksReply.state.women.mira.texts[0].answer, /Last night was the proofing room/);
+  assert.match(racksReply.state.women.mira.texts[0].answer, /We stayed for the racks/);
+  assert.doesNotMatch(racksReply.state.women.mira.texts[0].answer, /Food first/);
+  const racksGentle = replyToText({ ...afterRacks, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'mira', 'gentle');
+  assert.match(racksGentle.state.women.mira.texts[0].answer, /the proofing room can stay a night/);
+  assert.match(racksGentle.state.women.mira.texts[0].answer, /The racks can stay a night/);
+  assert.doesNotMatch(racksGentle.state.women.mira.texts[0].answer, /Bring the meal/);
+  const racksSlow = replyToText({ ...afterRacks, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'mira', 'slow');
+  assert.match(racksSlow.state.women.mira.texts[0].answer, /Don’t unmake the proofing room/);
+  assert.match(racksSlow.state.women.mira.texts[0].answer, /Don’t unmake the racks/);
+  assert.doesNotMatch(racksSlow.state.women.mira.texts[0].answer, /Don’t skip the plate/);
   const shelf = openDate({ ...base, women: { ...base.women, mira: hungryMira } }, 'mira', 'shelf');
   assert.equal(shelf.error, undefined);
   const closed = chooseScene(shelf.state, 1);
