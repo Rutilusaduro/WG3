@@ -11,7 +11,7 @@ import { DOOR, FITTING } from '../data/authored/fitting.js';
 import { FIT_SEEN, HEARD, ROOM, WORN } from '../data/authored/worn.js';
 import { GESTURE_MAP } from '../data/authored/gestures.js';
 import { HOME_AFTER, HOME_END, MORNING_AFTER, MORNING_REPLY, RIVAL_AFTER, SHELF_AFTER, SHELF_END } from '../data/authored/rivalAfter.js';
-import { CHOICE_AFTER, CHOICE_BIT, CHOICE_REPLY, CHOICE_SHAPE, NIGHT_AFTER, NIGHT_NAME, NIGHT_REPLY } from '../data/authored/nights.js';
+import { CHOICE_AFTER, CHOICE_BIT, CHOICE_REPLY, CHOICE_SHAPE, MORNING_FEELING, NIGHT_AFTER, NIGHT_NAME, NIGHT_REPLY } from '../data/authored/nights.js';
 import {
   ADDED_MASS,
   FINAL_POINTS_CAP,
@@ -890,13 +890,25 @@ function choiceAfter(def, woman, nextDay) {
   return CHOICE_AFTER[def.id]?.[last.id]?.[last.node] || '';
 }
 
+function feltMorning(def, woman, nextDay) {
+  const last = woman.lastDate;
+  if (!last || last.day + 1 !== nextDay) return '';
+  const shape = MORNING_FEELING[def.id]?.[reactionTag(woman, def)];
+  const night = NIGHT_NAME[def.id]?.[last.id];
+  const bit = CHOICE_BIT[def.id]?.[last.id]?.[last.node];
+  if (!shape || !night || !bit) return '';
+  const titled = bit.charAt(0).toUpperCase() + bit.slice(1);
+  return fillChoice(shape, night).replaceAll('{Bit}', titled).replaceAll('{bit}', bit);
+}
+
 function finishLetter(state, def, woman, nextDay, text, tone, extra = {}) {
   const aside = readingMorning(def, woman, nextDay);
-  const night = aside ? '' : nightAfter(def, woman, nextDay);
-  const choice = choiceAfter(def, woman, nextDay);
-  const body = [text, aside || night, choice].filter(Boolean).join(' ');
+  const felt = aside ? '' : feltMorning(def, woman, nextDay);
+  const night = aside || felt ? '' : nightAfter(def, woman, nextDay);
+  const choice = felt ? '' : choiceAfter(def, woman, nextDay);
+  const body = [text, aside, felt, night, choice].filter(Boolean).join(' ');
   if (!body) return null;
-  const about = aside || night || choice ? woman.lastDate?.id : null;
+  const about = aside || felt || night || choice ? woman.lastDate?.id : null;
   const node = about && woman.lastDate?.node ? woman.lastDate.node : null;
   return { text: sealLetter(state, def, woman, nextDay, body), tone, ...(about ? { about } : {}), ...(node ? { node } : {}), ...extra };
 }

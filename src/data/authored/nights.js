@@ -1,3 +1,26 @@
+export const MORNING_FEELING = {
+  mira: {
+    embarrassed: '{Night} can stay what it was. So can {bit}. Don’t make me rank either.',
+    defiance: '{Night} was mine. So was {bit}. Don’t manage the morning.',
+  },
+  sable: {
+    embarrassed: '{Night} can stay a night. So can {bit}. Don’t recap it for the room.',
+    defiance: '{Night} was the show. So was {bit}. Don’t manage the morning.',
+  },
+  june: {
+    embarrassed: '{Night} can stay what it was. So can {bit}. No fuss.',
+    defiance: '{Night} was mine. So was {bit}. Don’t manage the morning.',
+  },
+  liora: {
+    embarrassed: '{Night} can remain what it was. So can {bit}. Please do not file it.',
+    defiance: '{Night} stands. So does {bit}. Do not manage the morning.',
+  },
+  rosa: {
+    embarrassed: '{Night} doesn’t need a smaller retelling. Neither does {bit}.',
+    defiance: '{Night} already happened. So did {bit}. Don’t manage the morning, honey.',
+  },
+};
+
 export const NIGHT_AFTER = {
   mira: {
     shelf: 'Last night was the café after close. I still taste the tart. Don’t make it a thesis.',
