@@ -1311,6 +1311,11 @@ test('breakfast names the clothes they actually put on', () => {
   assert.match(presentQueue(shared.state).prose, /Don’t narrate the eggs/);
   assert.match(presentQueue(shared.state).prose, /Mira Chen is in Knit dress/);
   assert.match(presentQueue(shared.state).prose, /Sable Voss is in Satin that is losing/);
+  const scaled = { ...scene, tech: { ...scene.tech, unlocked: [...(scene.tech?.unlocked || []), 'kitchen-scale'] } };
+  const pot = chooseScene(scaled, 2);
+  assert.match(presentQueue(pot.state).prose, /large pot/);
+  assert.match(presentQueue(pot.state).prose, /Mira Chen is in Knit dress/);
+  assert.match(presentQueue(pot.state).prose, /It will not close/);
 });
 
 test('feeding the table touches everyone', () => {

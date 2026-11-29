@@ -2192,7 +2192,13 @@ function householdChoices(state, scene) {
       { label: 'Share it.', effects: { household: 'share' }, reply: `${byId[cook].name} says "${line}"\n\n${table}` },
       { label: 'Let her feed you.', effects: { household: 'feed-you' }, reply: `${byId[cook].name} holds the spoon out. "${line}"\n\n${table}` },
     ];
-    if (hasTech(state, 'kitchen-scale')) choices.push({ label: 'Cook the large pot.', effects: { household: 'pot' }, reply: `${byId[cook].name} starts the large pot without asking permission twice.` });
+    if (hasTech(state, 'kitchen-scale')) {
+      choices.push({
+        label: 'Cook the large pot.',
+        effects: { household: 'pot' },
+        reply: `${byId[cook].name} starts the large pot without asking permission twice.\n\n${table}`,
+      });
+    }
     return choices;
   }
   if (scene.beat === 'introduce') {
