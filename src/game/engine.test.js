@@ -635,6 +635,22 @@ test('a shift and the long table know if she can stand to be seen', () => {
   assert.match(table.prose, /Don’t joke/);
 });
 
+test('the fair says whether she wanted the crowd to look', () => {
+  let state = newGame('Alex');
+  state.women.mira.phase = 'dating';
+  state.women.mira.acceptance = 8;
+  state.women.mira.trust = 6;
+  state.women.mira.hunger = 10;
+  state.ui = { mode: 'scene', scene: { kind: 'fair', attendees: ['mira'] }, queue: [], resume: null, womanId: null };
+  const shy = resolveScene(state);
+  assert.match(shy.prose, /I didn’t want the looking/);
+  state.women.mira.acceptance = 90;
+  state.women.mira.trust = 40;
+  const proud = resolveScene(state);
+  assert.match(proud.prose, /Let them look/);
+  assert.notEqual(shy.prose, proud.prose);
+});
+
 test('feeding the table touches everyone', () => {
   let state = newGame('Alex');
   const before = WOMEN.map((def) => state.women[def.id].totalGained);

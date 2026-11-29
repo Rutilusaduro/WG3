@@ -6,7 +6,7 @@ import { POLY as AUTHORED_POLY, COURT as AUTHORED_COURT } from './authored/court
 import { PROMOTIONS, WORKPLACES, JUNE_WEATHER } from './authored/career.js';
 import { GARMENT_COPY } from './authored/wardrobe.js';
 import { REACTION_LINES, COMMENTARY, LOOK_REPLIES, STUCK, ON_HER, NPC } from './authored/witness.js';
-import { setup as FAIR_SETUP, lines as FAIR_LINES, replies as FAIR_REPLIES } from './authored/fair.js';
+import { setup as FAIR_SETUP, lines as FAIR_LINES, replies as FAIR_REPLIES, MOOD as FAIR_MOOD } from './authored/fair.js';
 import { HOUSE, PAIRS as AUTHORED_PAIRS, BREAKFAST, QUIET } from './authored/household.js';
 import { BRIDGES, STAGE_LINES } from './authored/stages.js';
 
@@ -112,7 +112,7 @@ export const copy = {
   STUCK,
   ON_HER,
   NPC,
-  FAIR: { setup: FAIR_SETUP, lines: FAIR_LINES, replies: FAIR_REPLIES },
+  FAIR: { setup: FAIR_SETUP, lines: FAIR_LINES, replies: FAIR_REPLIES, mood: FAIR_MOOD },
   HOUSE,
   PAIRS,
   BREAKFAST,

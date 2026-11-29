@@ -2257,7 +2257,12 @@ export function resolveScene(state) {
     };
   }
   if (scene.kind === 'fair') {
-    const lines = (scene.attendees || []).map((id) => copy.FAIR.lines[id]?.[bandOf(state.women[id].stage)]).filter(Boolean);
+    const lines = (scene.attendees || []).map((id) => {
+      const woman = state.women[id];
+      const bandLine = copy.FAIR.lines[id]?.[bandOf(woman.stage)];
+      const mood = copy.FAIR.mood?.[id]?.[reactionTag(woman, byId[id])];
+      return [bandLine, mood].filter(Boolean).join(' ');
+    }).filter(Boolean);
     return {
       title: 'River fair',
       prose: [copy.FAIR.setup, ...lines].filter(Boolean).join('\n\n'),
