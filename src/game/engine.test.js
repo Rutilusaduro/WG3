@@ -2007,6 +2007,18 @@ test('the morning after a date names the night', () => {
   assert.match(defiantOpening, /The booth is the show/);
   assert.match(defiantOpening, /Don’t manage it/);
   assert.doesNotMatch(defiantOpening, /can stay a night/);
+  const shyEnd = chooseScene(shyBooth.state, 0);
+  const shyEnding = resolveScene(shyEnd.state).prose;
+  assert.match(shyEnding, /The booth can stay a night/);
+  assert.match(shyEnding, /So can the hungry booth/);
+  assert.match(shyEnding, /Don’t recap it for the room/);
+  assert.doesNotMatch(shyEnding, /The booth is the show/);
+  const defiantEnd = chooseScene(defiantBooth.state, 0);
+  const defiantEnding = resolveScene(defiantEnd.state).prose;
+  assert.match(defiantEnding, /The booth was the show/);
+  assert.match(defiantEnding, /So was the hungry booth/);
+  assert.match(defiantEnding, /Don’t manage the morning/);
+  assert.doesNotMatch(defiantEnding, /can stay a night/);
   const ended = chooseScene(booth.state, 0);
   assert.equal(ended.state.women.sable.lastDate.id, 'vip');
   assert.match(resolveScene(ended.state).prose, /I want the hungry booth seen/);
