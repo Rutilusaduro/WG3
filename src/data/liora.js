@@ -559,7 +559,7 @@ export const liora = {
           prose: ({ woman: w }) => `The lab after hours hums. {worn} Liora badges you in and pretends the tour is educational. ${w.stage >= 9 ? 'She is in the chair she specced, immense, and the tour is a circuit of her hand and her voice.' : w.stage >= 5 ? 'Her stomach leads her around the bench by a second.' : 'She is crisp and already soft at the waist, narrating machines so she doesn’t have to narrate the way she looks at you.'} “Ask a real question,” she says. “Or touch a real person. The machines are documented.”`,
           choices: [
             { label: 'Ask about the work. Mean her.', next: 'b', effects: { trust: 3, affection: 2, acceptance: 1 } },
-            { label: 'Skip to the break fridge and the real person.', next: 'c', effects: { weight: 8, affection: 2, dependency: 1, acceptance: 1 } },
+            { label: 'Skip to the break fridge and the real person.', next: 'c', effects: { weight: 8, affection: 2, dependency: 1, acceptance: 1, hunger: -8 } },
           ],
         },
         b: { end: true, prose: 'She answers as if you are the only peer she respects. Somewhere in the answer her hand finds yours. “Tour’s over,” she says. “Come home before I start measuring the evening.”' },
@@ -598,7 +598,7 @@ export const liora = {
             ? 'Observation, she calls it, already on the platform, membrane loosened, watching you brush your teeth in her bathroom as if this is the improbable result. “Stay in the frame,” she says. “The frame is the bed. And the morning.”'
             : 'She has made the bed with unnecessary precision, a tell. “Overnight observation,” she says, clipping her hair up and then taking it down because you like it down. “If I get shy, feed me. If I get precise, kiss me.”',
           choices: [
-            { label: 'Stay the night and cook a reckless breakfast.', next: 'b', effects: { weight: 12, affection: 3, trust: 2, dependency: 2, acceptance: 1 } },
+            { label: 'Stay the night and cook a reckless breakfast.', next: 'b', effects: { weight: 12, affection: 3, trust: 2, dependency: 2, acceptance: 1, hunger: -14 } },
             { label: 'Stay, and make the night mostly quiet.', next: 'c', effects: { trust: 4, affection: 3, acceptance: 2 } },
           ],
         },
@@ -617,7 +617,7 @@ export const liora = {
         a: {
           prose: ({ woman: w }) => `Her apartment smells like paper and orange oil. {worn} ${w.stage >= 9 ? 'You cook. She occupies the chair and directs salt with a finger she can still lift, magnificent and specific.' : w.stage >= 5 ? 'The curve of her is the brightest thing in the room.' : 'She pours wine and immediately forgets to drink it because you are in her kitchen.'} “No screens,” she says. “If I reach for one, pin my wrist kindly.”`,
           choices: [
-            { label: 'Cook too much. Pin nothing but her attention.', next: 'b', effects: { weight: 14, affection: 3, dependency: 2, acceptance: 2 } },
+            { label: 'Cook too much. Pin nothing but her attention.', next: 'b', effects: { weight: 14, affection: 3, dependency: 2, acceptance: 2, hunger: -14 } },
             { label: 'Cook, then read to her.', next: 'c', effects: { trust: 3, affection: 3, weight: 4 } },
           ],
         },
@@ -641,7 +641,7 @@ export const liora = {
         a: {
           prose: 'The clinic after hours is her cathedral and her dare. Liora has booked a room with a cradle and a bed and a lock. “Full protocol,” she says, and the voice is thinner than the phrase. “You administer. I retain the right to stop. I do not intend to stop. I intend to be brave with a witness.”',
           choices: [
-            { label: 'Administer. Stay the witness.', next: 'b', effects: { weight: 24, dependency: 3, affection: 3, acceptance: 3, trust: 2, flag: 'subject_zero' } },
+            { label: 'Administer. Stay the witness.', next: 'b', effects: { weight: 24, dependency: 3, affection: 3, acceptance: 3, trust: 2, flag: 'subject_zero', hunger: -18 } },
             { label: 'Skip the cradle. Be the witness in the bed only.', next: 'c', effects: { trust: 4, affection: 4, acceptance: 2, weight: 8 } },
           ],
         },
@@ -660,7 +660,7 @@ export const liora = {
         a: {
           prose: 'A microphone, a tray, her. “We will do the paragraph,” Liora says, “and we will do the meal, and you will not let either one turn me into a project. I am the author. You are the hands. Begin.”',
           choices: [
-            { label: 'Type, then feed her until the author is content.', next: 'b', effects: { weight: 16, affection: 3, dependency: 2, trust: 3, acceptance: 2 } },
+            { label: 'Type, then feed her until the author is content.', next: 'b', effects: { weight: 16, affection: 3, dependency: 2, trust: 3, acceptance: 2, hunger: -16 } },
             { label: 'Type, then close the machine and wash her hair.', next: 'c', effects: { trust: 4, affection: 4, acceptance: 3 } },
           ],
         },
