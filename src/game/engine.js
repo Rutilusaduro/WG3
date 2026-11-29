@@ -961,7 +961,8 @@ export function advanceDay(state) {
       woman.pendingVisit = false;
     }
     if (woman.phase !== 'unknown') {
-      let hunger = woman.hunger + 14 + (woman.dependency >= 55 ? 6 : 0) + (woman.stage >= LATE_AT ? 4 : 0);
+      const fedLastNight = woman.lastDate?.fed && woman.lastDate.day + 1 === nextDay;
+      let hunger = woman.hunger + (fedLastNight ? 0 : 14) + (woman.dependency >= 55 ? 6 : 0) + (woman.stage >= LATE_AT ? 4 : 0);
       if (preview.meal) hunger -= 18;
       woman.hunger = clamp(hunger, 0, 100);
       if (preview.absence) woman.affection = clamp(woman.affection - 1, 0, 100);
@@ -3410,7 +3411,12 @@ function applyChoice(state, view, choice, scene) {
           [scene.womanId]: {
             ...woman,
             datesDone: [...done],
-            lastDate: { id: scene.dateId, day: state.day, node: choice.next || null },
+            lastDate: {
+              id: scene.dateId,
+              day: state.day,
+              node: choice.next || null,
+              ...(typeof choice.effects?.hunger === 'number' && choice.effects.hunger < 0 ? { fed: true } : {}),
+            },
           },
         },
       };

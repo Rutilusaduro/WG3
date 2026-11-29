@@ -1971,6 +1971,13 @@ test('the morning after a date names the night', () => {
   assert.match(hungryEnding, /The booth is still in me, and so is the hungry booth/);
   assert.match(hungryEnding, /Bring the plate/);
   assert.doesNotMatch(hungryEnding, /I want the hungry booth seen/);
+  const afterMeal = advanceDay({ ...hungryEnd.state, ui: { mode: 'home', queue: [], scene: null, womanId: null } });
+  assert.ok(afterMeal.women.sable.hunger < 75);
+  assert.equal(reactionTag(afterMeal.women.sable, WOMEN.find((def) => def.id === 'sable')), 'pride');
+  assert.match(afterMeal.women.sable.texts[0].text, /I want the booth seen/);
+  assert.match(afterMeal.women.sable.texts[0].text, /I want the hungry booth seen/);
+  assert.doesNotMatch(afterMeal.women.sable.texts[0].text, /Bring the plate/);
+  assert.doesNotMatch(afterMeal.women.sable.texts[0].text, /still in me/);
   const deniedBooth = openDate({
     ...base,
     women: {
