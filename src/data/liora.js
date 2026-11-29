@@ -556,7 +556,7 @@ export const liora = {
       locked: () => null,
       nodes: {
         a: {
-          prose: ({ woman: w }) => `The lab after hours hums. Liora badges you in and pretends the tour is educational. ${w.stage >= 9 ? 'She is in the chair she specced, immense, and the tour is a circuit of her hand and her voice.' : w.stage >= 5 ? 'The coat is a cape or a memory. Her stomach leads her around the bench by a second.' : 'She is crisp and already soft at the waist, narrating machines so she doesn’t have to narrate the way she looks at you.'} “Ask a real question,” she says. “Or touch a real person. The machines are documented.”`,
+          prose: ({ woman: w }) => `The lab after hours hums. {worn} Liora badges you in and pretends the tour is educational. ${w.stage >= 9 ? 'She is in the chair she specced, immense, and the tour is a circuit of her hand and her voice.' : w.stage >= 5 ? 'Her stomach leads her around the bench by a second.' : 'She is crisp and already soft at the waist, narrating machines so she doesn’t have to narrate the way she looks at you.'} “Ask a real question,” she says. “Or touch a real person. The machines are documented.”`,
           choices: [
             { label: 'Ask about the work. Mean her.', next: 'b', effects: { trust: 3, affection: 2, acceptance: 1 } },
             { label: 'Skip to the break fridge and the real person.', next: 'c', effects: { weight: 8, affection: 2, dependency: 1, acceptance: 1 } },
@@ -615,7 +615,7 @@ export const liora = {
       locked: (w) => (w.affection < 14 ? 'She is not ready to turn the screens off. Give the lab a little more time.' : null),
       nodes: {
         a: {
-          prose: ({ woman: w }) => `Her apartment smells like paper and orange oil. ${w.stage >= 9 ? 'You cook. She occupies the chair and directs salt with a finger she can still lift, magnificent and specific.' : w.stage >= 5 ? 'She has already failed to keep the coat on. The curve of her is the brightest thing in the room.' : 'She pours wine and immediately forgets to drink it because you are in her kitchen.'} “No screens,” she says. “If I reach for one, pin my wrist kindly.”`,
+          prose: ({ woman: w }) => `Her apartment smells like paper and orange oil. {worn} ${w.stage >= 9 ? 'You cook. She occupies the chair and directs salt with a finger she can still lift, magnificent and specific.' : w.stage >= 5 ? 'The curve of her is the brightest thing in the room.' : 'She pours wine and immediately forgets to drink it because you are in her kitchen.'} “No screens,” she says. “If I reach for one, pin my wrist kindly.”`,
           choices: [
             { label: 'Cook too much. Pin nothing but her attention.', next: 'b', effects: { weight: 14, affection: 3, dependency: 2, acceptance: 2 } },
             { label: 'Cook, then read to her.', next: 'c', effects: { trust: 3, affection: 3, weight: 4 } },

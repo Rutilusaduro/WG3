@@ -634,7 +634,7 @@ export const rosa = {
       locked: (w) => (w.stage > 7 ? 'She sends the crew. Her body stays with the restaurant, and with you.' : null),
       nodes: {
         a: {
-          prose: ({ woman: w }) => `The catering kitchen is hot and temporary. Rosa is in charge and also, between trays, a woman with a fork. ${w.stage >= 5 ? 'She sits on a cooler that complains and eats the end of the meat like a secret she’s done keeping.' : 'She moves fast, softer than the apron, stealing a bite and your attention.'} “Don’t look at the client,” she says. “Look at me. I’m the one who needs a partner in crime.”`,
+          prose: ({ woman: w }) => `The catering kitchen is hot and temporary. {worn} Rosa is in charge and also, between trays, a woman with a fork. ${w.stage >= 5 ? 'She sits on a cooler that complains and eats the end of the meat like a secret she’s done keeping.' : 'She moves fast, stealing a bite and your attention.'} “Don’t look at the client,” she says. “Look at me. I’m the one who needs a partner in crime.”`,
           choices: [
             { label: 'Be the partner. Eat the evidence.', next: 'b', effects: { weight: 12, affection: 3, dependency: 2, acceptance: 1 } },
             { label: 'Run the trays so she can sit.', next: 'c', effects: { trust: 3, affection: 3, weight: 6 } },

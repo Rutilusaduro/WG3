@@ -759,6 +759,7 @@ export function makeCtx(state, womanId) {
     woman,
     playerName: state.playerName,
     stageName: woman ? stageName(woman.stage) : '',
+    worn: woman ? outfitClause(woman) : '',
   };
 }
 
@@ -2087,6 +2088,16 @@ function fittingProse(state, scene) {
     `${def.name} says it to the cloth. ${FITTING[scene.womanId]?.[tag] || ''}`,
     fittingDoor(state, scene.womanId),
   ].filter(Boolean).join('\n\n');
+}
+
+function outfitClause(woman) {
+  const worn = wornRecord(woman);
+  const garment = worn ? GARMENT_MAP[worn.id] : null;
+  if (!garment) return 'She is in nothing you bought her.';
+  const fit = worn.ruined ? 'bursts' : garmentFit(worn, woman.stage || 1);
+  if (fit === 'bursts') return `${garment.name} has already failed on her.`;
+  if (fit === 'strains') return `${garment.name} is holding, and only just.`;
+  return `${garment.name} still closes on her.`;
 }
 
 function dateClothes(state, womanId) {

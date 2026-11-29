@@ -556,7 +556,7 @@ export const sable = {
       locked: (w) => (w.stage >= 12 ? 'She receives in the back room. The booth has been retired with honors.' : null),
       nodes: {
         a: {
-          prose: ({ woman: w }) => `Low Orbit is all bass and amber. Sable installs you at her right. ${w.stage >= 9 ? 'She overflows the reinforced booth, gold hardware ticking when she breathes, and the table has been cut into a crescent so her belly has a bay.' : w.stage >= 5 ? 'Satin is losing a polite war with her stomach and hips, and she looks thrilled about the casualties.' : 'The black dress still reads as a weapon, and her knee finds yours like a signature.'} “Be interesting,” she says. “Or be hungry. Ideally both.”`,
+          prose: ({ woman: w }) => `Low Orbit is all bass and amber. {worn} Sable installs you at her right. ${w.stage >= 9 ? 'She overflows the reinforced booth, and the table has been cut into a crescent so her belly has a bay.' : w.stage >= 5 ? 'She looks thrilled about the room she is taking.' : 'Her knee finds yours like a signature.'} “Be interesting,” she says. “Or be hungry. Ideally both.”`,
           choices: [
             { label: 'Be hungry with her.', next: 'b', effects: { weight: 14, affection: 2, dependency: 2, hunger: -18 } },
             { label: 'Be interesting: tell the truth about her.', next: 'c', effects: { affection: 3, acceptance: 3, trust: 1 } },

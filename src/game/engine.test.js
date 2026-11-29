@@ -347,6 +347,10 @@ test('a date names the clothes she put on', () => {
   assert.match(prose, /The closer, counting the last cups/);
   assert.match(prose, /They can see that it still closes/);
   assert.match(prose, /Don’t agree with them/);
+  assert.match(prose, /orange peel/);
+  assert.match(prose, /Knit dress still closes on her/);
+  assert.doesNotMatch(prose, /apron is pinned/);
+  assert.doesNotMatch(prose, /dress creases/);
   const early = openDate(state, 'mira', 'shelf');
   const earlyProse = resolveScene(early.state).prose;
   assert.match(earlyProse, /Ivory cardigan and high-waisted jeans/);

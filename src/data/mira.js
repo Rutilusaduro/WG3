@@ -558,12 +558,12 @@ export const mira = {
         a: {
           prose: ({ woman }) => {
             const s = woman.stage;
-            const body = s >= 7
-              ? 'She meets you already in the stretch tee, apron abandoned, belly resting on the prep table when she leans to count cups. The lean is a commitment.'
+            const sit = s >= 7
+              ? 'She meets you at the prep table. Her belly rests on it when she leans to count cups. The lean is a commitment.'
               : s >= 4
-              ? 'The apron is pinned at her side and her dress creases under the belly when she hops up to sit on the prep table, which she does with a bounce and a wince.'
-              : 'She is a flick of cardigan and ink, locking the door with her hip, already sliding you the tray of what the day didn’t sell.';
-            return `Second Shelf after close smells like orange peel and warm metal. ${body} “Legally abandoned,” Mira says. “Morally a trap. Sit.”`;
+              ? 'She hops up to sit on the prep table, a bounce and a wince.'
+              : 'She locks the door with her hip and slides you the tray of what the day didn’t sell.';
+            return `Second Shelf after close smells like orange peel and warm metal. {worn} ${sit} “Legally abandoned,” Mira says. “Morally a trap. Sit.”`;
           },
           choices: [
             { label: 'Eat the abandoned tray with her.', next: 'b', effects: { weight: 12, affection: 2, dependency: 2, hunger: -20 } },
@@ -587,7 +587,7 @@ export const mira = {
           end: true,
           prose: ({ woman }) => woman.stage >= 7
             ? 'The kiss becomes her pressed between you and the counter, the give of her belly and breasts overwhelming the space. She laughs into your mouth when a cup tips. “Take me home,” she says, flushed, “before I try to be impressive on a prep table that has opinions.”'
-            : 'She tastes like sugar and nerves. The kiss is brief and then not. She hops down, straightens a cardigan or a dress that is doing its best, and says, “Okay. That was data. I need more data. And possibly the last eclair.”',
+            : 'She tastes like sugar and nerves. The kiss is brief and then not. She hops down, straightens what she wore, and says, “Okay. That was data. I need more data. And possibly the last eclair.”',
         },
       },
     },
@@ -605,9 +605,9 @@ export const mira = {
             const sit = s >= 5
               ? 'She lowers herself into the carrel chair with care and still overflows the sides a little, notebook balanced on the shelf of her stomach.'
               : s >= 3
-              ? 'She sits sideways so the button of her jeans doesn’t argue with the desk, one knee against yours.'
+              ? 'She sits sideways so the desk doesn’t argue with her, one knee against yours.'
               : 'She tucks into the carrel like a footnote, all elbows and whisper.';
-            return `The library at nine is a held breath. ${sit} “If we get caught,” she whispers, “I’m blaming your face.”`;
+            return `The library at nine is a held breath. {worn} ${sit} “If we get caught,” she whispers, “I’m blaming your face.”`;
           },
           choices: [
             { label: 'Actually help with the chapter.', next: 'b', effects: { trust: 3, affection: 2 } },
@@ -640,9 +640,9 @@ export const mira = {
             const heat = s >= 8
               ? 'Heat finds every fold. She stands, then sits on a flour sack that complains, belly glistening, and fans herself with a tray liner.'
               : s >= 4
-              ? 'The warmth makes her dress cling. She is pink to the throat and visibly pleased about the trays.'
-              : 'She darts between racks, delighted, a slim thief in a good coat.';
-            return `The proofing room is yeast and butter and a secret. ${heat} “They’ll throw these out,” she says. “I refuse the waste. I’m a humanitarian.”`;
+              ? 'The warmth pinks her to the throat. She is visibly pleased about the trays.'
+              : 'She darts between racks, delighted, a thief with a purpose.';
+            return `The proofing room is yeast and butter and a secret. {worn} ${heat} “They’ll throw these out,” she says. “I refuse the waste. I’m a humanitarian.”`;
           },
           choices: [
             { label: 'Be humanitarians together.', next: 'b', effects: { weight: 16, affection: 3, dependency: 2, hunger: -24, acceptance: 1 } },
@@ -674,7 +674,7 @@ export const mira = {
       },
       nodes: {
         a: {
-          prose: ({ woman }) => `The shop is all warm bulbs and curtains. Mira eyes the mirror like it owes her money. Stage sits on her whether she names it or not: ${woman.stage >= 8 ? 'she needs the wide bench and still overflows it, breathing, waiting for you to choose a drape that won’t lose.' : woman.stage >= 5 ? 'the plus rack is the honest rack, and she touches a knit with reluctant want.' : 'she is between sizes, a red mark at the waist, daring the mirror to blink first.'} “If you laugh I become a ghost,” she says. “A well-read ghost.”`,
+          prose: ({ woman }) => `The shop is all warm bulbs and curtains. {worn} Mira eyes the mirror like it owes her money. Stage sits on her whether she names it or not: ${woman.stage >= 8 ? 'she needs the wide bench and still overflows it, breathing, waiting for you to choose a drape that won’t lose.' : woman.stage >= 5 ? 'the plus rack is the honest rack, and she touches a knit with reluctant want.' : 'she is between sizes, a red mark at the waist, daring the mirror to blink first.'} “If you laugh I become a ghost,” she says. “A well-read ghost.”`,
           choices: [
             { label: 'Choose the thing that fits the body she has.', next: 'b', effects: { acceptance: 6, affection: 3, trust: 2, money: -10 } },
             { label: 'Choose the thing that almost fits, on purpose.', next: 'c', effects: { acceptance: 1, dependency: 3, affection: 1, weight: 4, trust: -1 } },
@@ -708,7 +708,7 @@ export const mira = {
               : s >= 4
               ? 'She claims the middle cushion and then some. The blanket does heroic work over a belly that insists on being in the scene.'
               : 'She tucks under your arm with room to spare, cold feet, a bowl of something sweet balanced on a stomach that barely makes a hill.';
-            return `Her apartment smells like paper and orange cleaner. ${room} “If it’s bad we’ll talk,” she says. “If it’s good we’ll also talk. I’m a problem.”`;
+            return `Her apartment smells like paper and orange cleaner. {worn} ${room} “If it’s bad we’ll talk,” she says. “If it’s good we’ll also talk. I’m a problem.”`;
           },
           choices: [
             { label: 'Ignore the film and feed her bites.', next: 'b', effects: { weight: 8, affection: 3, dependency: 2, hunger: -10 } },

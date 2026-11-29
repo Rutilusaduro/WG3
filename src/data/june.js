@@ -556,7 +556,7 @@ export const june = {
       locked: (w) => (w.stage > 5 ? 'The ridge is a closure she feels in her knees. Ask her for the flat path or the porch.' : null),
       nodes: {
         a: {
-          prose: ({ woman: w }) => `The trailhead smells like wet cedar. June hands you the spare water. ${w.stage >= 4 ? 'She is thicker in the greens, a belly starting under the belt, and she sets a pace that admits it without comment.' : w.stage >= 2 ? 'The belt is on a newer notch and she walks like she can outrun the fact.' : 'She is all stride and sun, already ten feet ahead and pretending not to check that you followed.'} “Keep up,” she says. “Or don’t. The view doesn’t need you. I might.”`,
+          prose: ({ woman: w }) => `The trailhead smells like wet cedar. {worn} June hands you the spare water. ${w.stage >= 4 ? 'She sets a pace that admits the body she brought, without comment.' : w.stage >= 2 ? 'She walks like she can outrun the fact of the last month.' : 'She is all stride and sun, already ten feet ahead and pretending not to check that you followed.'} “Keep up,” she says. “Or don’t. The view doesn’t need you. I might.”`,
           choices: [
             { label: 'Keep up and share your food at the top.', next: 'b', effects: { weight: 6, affection: 2, trust: 2 } },
             { label: 'Ask to turn around when her breath goes.', next: 'c', effects: { trust: 3, affection: 2, acceptance: 1 } },
@@ -617,7 +617,7 @@ export const june = {
       locked: (w) => (w.stage > 9 ? 'The store is aisles and standing. She sends a list. You can still cook it at her place.' : null),
       nodes: {
         a: {
-          prose: ({ woman: w }) => `Fluorescent light, a cart. June drives it like a truck. ${w.stage >= 7 ? 'She leans on it more than she steers it, breath even, belly brushing the handle, daring the aisle to comment.' : w.stage >= 4 ? 'The greens are tight and she keeps the cart close, a shield and a support.' : 'She moves fast, annoyed at displays, throwing in more food than the list.'} “If I want it, it’s on the list,” she says. “The list is oral.”`,
+          prose: ({ woman: w }) => `Fluorescent light, a cart. {worn} June drives it like a truck. ${w.stage >= 7 ? 'She leans on it more than she steers it, breath even, belly brushing the handle, daring the aisle to comment.' : w.stage >= 4 ? 'She keeps the cart close, a shield and a support.' : 'She moves fast, annoyed at displays, throwing in more food than the list.'} “If I want it, it’s on the list,” she says. “The list is oral.”`,
           choices: [
             { label: 'Follow the oral list without commentary.', next: 'b', effects: { weight: 8, trust: 2, affection: 2, dependency: 1 } },
             { label: 'Add treats and take the lecture.', next: 'c', effects: { weight: 12, affection: 2, acceptance: 2, dependency: 2 } },

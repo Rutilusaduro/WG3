@@ -4,7 +4,8 @@ export function resolveText(value, ctx) {
   return String(raw)
     .replaceAll('{you}', ctx.playerName || 'you')
     .replaceAll('{name}', ctx.def?.name || '')
-    .replaceAll('{stage}', ctx.stageName || '');
+    .replaceAll('{stage}', ctx.stageName || '')
+    .replaceAll('{worn}', ctx.worn || '');
 }
 
 export function paragraphs(text) {
