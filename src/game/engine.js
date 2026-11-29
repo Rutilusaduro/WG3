@@ -10,7 +10,7 @@ import { BETWEEN, ORDINARY, SECOND } from '../data/authored/ordinary.js';
 import { DOOR, FITTING } from '../data/authored/fitting.js';
 import { FIT_SEEN, HEARD, ROOM, WORN } from '../data/authored/worn.js';
 import { GESTURE_MAP } from '../data/authored/gestures.js';
-import { HOME_AFTER, HOME_END, MORNING_AFTER, MORNING_REPLY, RIVAL_AFTER, SHELF_AFTER, SHELF_END } from '../data/authored/rivalAfter.js';
+import { HOME_AFTER, HOME_END, MORNING_AFTER, MORNING_REPLY, READING_FEELING, RIVAL_AFTER, SHELF_AFTER, SHELF_END } from '../data/authored/rivalAfter.js';
 import { CHOICE_AFTER, CHOICE_BIT, CHOICE_REPLY, CHOICE_SHAPE, MORNING_FEELING, NIGHT_AFTER, NIGHT_NAME, NIGHT_REPLY } from '../data/authored/nights.js';
 import {
   ADDED_MASS,
@@ -3668,12 +3668,13 @@ function markReply(state, womanId, kind) {
   const readingReply = message?.about && (woman.flags || []).includes('rival-told') && rivalKind
     ? MORNING_REPLY[message.about]?.[rivalKind]?.[kind]
     : '';
+  const readingFeel = readingReply ? (READING_FEELING[tag] || '') : '';
   const nightName = message?.about ? NIGHT_NAME[def.id]?.[message.about] : '';
   const nightKey = feelingKey(kind, tag);
   const nightShape = NIGHT_REPLY[def.id]?.[nightKey] || NIGHT_REPLY[def.id]?.[kind] || '';
   const nightReply = !readingReply && nightName ? fillChoice(nightShape, nightName) : '';
   const choiceReply = choiceReplyLine(def, message?.about, message?.node, kind, tag);
-  const answer = [ANSWER[def.id]?.[kind] || '', bend, readingReply || nightReply, choiceReply].filter(Boolean).join(' ');
+  const answer = [ANSWER[def.id]?.[kind] || '', bend, readingReply || nightReply, readingFeel, choiceReply].filter(Boolean).join(' ');
   const texts = [{ ...message, reply: kind, yours, answer }, ...woman.texts.slice(1)];
   return { ...state, women: { ...state.women, [womanId]: { ...woman, texts } } };
 }

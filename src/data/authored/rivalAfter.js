@@ -25,6 +25,15 @@ export const SHELF_AFTER = {
   },
 };
 
+export const READING_FEELING = {
+  embarrassed: 'Don’t recap the reading harder than I did.',
+  denial: 'The reading did not change my size.',
+  pride: 'I want the reading seen the way I told it.',
+  hunger: 'I’m hungry. The reading is not the meal.',
+  dependency: 'I waited to hear you on this, not only on the reading.',
+  defiance: 'Don’t manage the reading. I already said what it was.',
+};
+
 export const MORNING_REPLY = {
   shelf: {
     friend: {

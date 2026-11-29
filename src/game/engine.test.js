@@ -1849,6 +1849,36 @@ test('once the café stairs retire her, the night at home keeps the reading', ()
   const answered = replyToText({ ...afterFilm, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'mira', 'visit');
   assert.match(answered.state.women.mira.texts[0].answer, /film was an excuse/);
   assert.match(answered.state.women.mira.texts[0].answer, /fed me and let the film lose/);
+  assert.match(answered.state.women.mira.texts[0].answer, /Don’t recap the reading harder than I did/);
+  const hungryFilm = {
+    ...afterFilm,
+    women: {
+      ...afterFilm.women,
+      mira: { ...afterFilm.women.mira, hunger: 80 },
+    },
+  };
+  const hungryReading = replyToText({ ...hungryFilm, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'mira', 'visit');
+  assert.match(hungryReading.state.women.mira.texts[0].answer, /film was an excuse/);
+  assert.match(hungryReading.state.women.mira.texts[0].answer, /The reading is not the meal/);
+  assert.doesNotMatch(hungryReading.state.women.mira.texts[0].answer, /Don’t recap the reading harder/);
+  const deniedFilm = {
+    ...afterFilm,
+    women: {
+      ...afterFilm.women,
+      mira: { ...afterFilm.women.mira, acceptance: 36, trust: 40, hunger: 10, dependency: 0 },
+    },
+  };
+  const deniedReading = replyToText({ ...deniedFilm, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'mira', 'visit');
+  assert.match(deniedReading.state.women.mira.texts[0].answer, /did not change my size/);
+  const waitedFilm = {
+    ...afterFilm,
+    women: {
+      ...afterFilm.women,
+      mira: { ...afterFilm.women.mira, acceptance: 80, trust: 40, hunger: 10, dependency: 80 },
+    },
+  };
+  const waitedReading = replyToText({ ...waitedFilm, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'mira', 'visit');
+  assert.match(waitedReading.state.women.mira.texts[0].answer, /waited to hear you on this/);
   assert.match(answered.state.women.mira.texts[0].answer, /Loom membrane/);
   const softened = replyToText({ ...afterFilm, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'mira', 'gentle');
   assert.match(softened.state.women.mira.texts[0].answer, /You stayed/);
