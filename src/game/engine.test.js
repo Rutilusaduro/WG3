@@ -1938,7 +1938,9 @@ test('the morning after a date names the night', () => {
   const come = replyToText({ ...juneMorning, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'june', 'visit');
   assert.match(come.state.women.june.texts[0].answer, /The ridge was mine/);
   assert.match(come.state.women.june.texts[0].answer, /Don’t manage the invitation/);
+  assert.match(come.state.women.june.texts[0].answer, /Come for the food at the top/);
   assert.doesNotMatch(come.state.women.june.texts[0].answer, /Last night was the ridge/);
+  assert.doesNotMatch(come.state.women.june.texts[0].answer, /You kept up and shared the food/);
   assert.doesNotMatch(unmanaged.state.women.june.texts[0].answer, /The food at the top can stay what it was/);
   assert.doesNotMatch(unmanaged.state.women.june.texts[0].answer, /ridge can stay what it was/);
   const shyJune = {
@@ -1954,7 +1956,9 @@ test('the morning after a date names the night', () => {
   assert.match(shyJuneReply.state.women.june.texts[0].answer, /ridge can stay what it was/);
   const shyCome = replyToText({ ...shyJune, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'june', 'visit');
   assert.match(shyCome.state.women.june.texts[0].answer, /Last night was the ridge/);
+  assert.match(shyCome.state.women.june.texts[0].answer, /You kept up and shared the food/);
   assert.doesNotMatch(shyCome.state.women.june.texts[0].answer, /Don’t manage the invitation/);
+  assert.doesNotMatch(shyCome.state.women.june.texts[0].answer, /Come for the food at the top/);
   assert.doesNotMatch(shyJuneReply.state.women.june.texts[0].answer, /The food at the top was mine/);
   assert.doesNotMatch(shyJuneReply.state.women.june.texts[0].answer, /The ridge was mine/);
 });

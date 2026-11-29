@@ -3624,9 +3624,14 @@ function fillChoice(shape, bit) {
 
 function choiceReplyLine(def, about, node, kind, tag) {
   const plain = about && node ? CHOICE_REPLY[def.id]?.[about]?.[node] || '' : '';
-  if (!about || !node || kind === 'visit' || kind === 'accept-date') return plain;
+  if (!about || !node || kind === 'accept-date') return plain;
+  if (kind === 'visit' && tag !== 'defiance') return plain;
   const bit = CHOICE_BIT[def.id]?.[about]?.[node];
-  const shapeKey = kind === 'gentle' && tag === 'defiance' ? 'defiance' : kind;
+  const shapeKey = kind === 'visit' && tag === 'defiance'
+    ? 'visitDefiance'
+    : kind === 'gentle' && tag === 'defiance'
+      ? 'defiance'
+      : kind;
   const shape = CHOICE_SHAPE[def.id]?.[shapeKey] || CHOICE_SHAPE[def.id]?.[kind];
   if (!bit || !shape) return plain;
   return fillChoice(shape, bit);
