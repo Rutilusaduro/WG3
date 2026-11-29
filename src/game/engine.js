@@ -8,7 +8,7 @@ import { SHIFT, TABLE_SEAT } from '../data/authored/atWork.js';
 import { PROMOTE } from '../data/authored/promote.js';
 import { BETWEEN, ORDINARY, SECOND } from '../data/authored/ordinary.js';
 import { DOOR, FITTING } from '../data/authored/fitting.js';
-import { WORN } from '../data/authored/worn.js';
+import { FIT_SEEN, HEARD, ROOM, WORN } from '../data/authored/worn.js';
 import { GESTURE_MAP } from '../data/authored/gestures.js';
 import {
   ADDED_MASS,
@@ -2104,6 +2104,39 @@ function dateClothes(state, womanId) {
   return [said, `What she wore out: ${fact}`, body].filter(Boolean).join('\n\n');
 }
 
+function roomAside(state, womanId, date) {
+  const woman = state.women[womanId];
+  const def = byId[womanId];
+  const worn = wornRecord(woman);
+  const garment = worn ? GARMENT_MAP[worn.id] : null;
+  const name = garment?.name || 'nothing you bought';
+  const fit = !garment ? 'none' : worn.ruined ? 'bursts' : garmentFit(worn, woman.stage);
+  const tag = reactionTag(woman, def);
+  const answer = (HEARD[womanId]?.[tag] || '').replaceAll('{garment}', name);
+  const seen = FIT_SEEN[fit] || FIT_SEEN.none;
+  let remark = '';
+  if (date.home) {
+    if (woman.residence !== 'player' && !residentsOf(state).length) return '';
+    const ids = residentsOf(state).filter((id) => {
+      if (id === womanId) return false;
+      const phase = state.women[id].phase;
+      return phase === 'dating' || phase === 'partner';
+    });
+    if (!ids.length) return '';
+    remark = ids
+      .map((id) => {
+        const mood = reactionTag(state.women[id], byId[id]);
+        return `${byId[id].name} sees ${name}. ${DOOR[id]?.[mood] || ''} ${seen}`;
+      })
+      .join('\n\n');
+  } else {
+    const line = ROOM[date.place]?.[bandOf(woman.stage)];
+    if (!line) return '';
+    remark = `${line.replaceAll('{garment}', name)} ${seen}`;
+  }
+  return [remark, answer].filter(Boolean).join('\n\n');
+}
+
 export function equipGarment(state, womanId, garmentId, options = {}) {
   const woman = state.women[womanId];
   const owned = (woman.wardrobe?.owned || []).find((row) => row.id === garmentId);
@@ -2600,10 +2633,11 @@ export function resolveScene(state) {
     const node = date.nodes[scene.nodeId];
     const choices = node.choices || [];
     const clothes = scene.nodeId === date.start ? dateClothes(state, scene.womanId) : '';
+    const room = scene.nodeId === date.start ? roomAside(state, scene.womanId, date) : '';
     const preface = scene.nodeId === date.start && (woman.phase === 'dating' || woman.phase === 'partner')
       ? DATE_OPENERS[def.id]?.[woman.phase]?.[reactionTag(woman, def)]
       : '';
-    const prose = [clothes, preface, resolveText(node.prose, ctx)].filter(Boolean).join('\n\n');
+    const prose = [clothes, preface, resolveText(node.prose, ctx), room].filter(Boolean).join('\n\n');
     return { title: date.title, prose, choices, end: !!node.end || choices.length === 0, womanId: scene.womanId, kind: 'date' };
   }
   if (scene.kind === 'talk') {

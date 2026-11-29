@@ -344,6 +344,9 @@ test('a date names the clothes she put on', () => {
   assert.match(prose, /What she wore out: Knit dress still closes/);
   assert.match(prose, /extra second to stand/);
   assert.match(prose, /girlfriend/i);
+  assert.match(prose, /The closer, counting the last cups/);
+  assert.match(prose, /They can see that it still closes/);
+  assert.match(prose, /Don’t agree with them/);
   const early = openDate(state, 'mira', 'shelf');
   const earlyProse = resolveScene(early.state).prose;
   assert.match(earlyProse, /Ivory cardigan and high-waisted jeans/);
@@ -360,7 +363,31 @@ test('a date names the clothes she put on', () => {
   assert.match(later, /I dressed for the size I am/);
   assert.match(later, /does not stand/);
   assert.match(later, /Knit dress has already failed/);
+  assert.match(later, /The closer does not offer the stairs/);
+  assert.match(later, /They can see that it has already failed/);
+  assert.match(later, /They saw Knit dress and they saw me/);
   assert.doesNotMatch(later, /extra second to stand/);
+  assert.doesNotMatch(later, /counting the last cups/);
+  const homeState = newGame('Alex');
+  homeState.money = 200;
+  homeState.women.mira.phase = 'dating';
+  homeState.women.mira.acceptance = 8;
+  homeState.women.mira.trust = 20;
+  homeState.women.mira.hunger = 10;
+  homeState.women.mira.residence = 'player';
+  homeState.women.sable.phase = 'partner';
+  homeState.women.sable.residence = 'player';
+  homeState.women.sable.acceptance = 8;
+  homeState.women.sable.trust = 20;
+  homeState.women.sable.hunger = 10;
+  const homeOwned = buyGarment(homeState, 'mira', 'mira-6', { silent: true });
+  const homeDressed = equipGarment(homeOwned.state, 'mira', 'mira-6', { silent: true });
+  const home = openDate(homeDressed.state, 'mira', 'couch');
+  assert.equal(home.error, undefined);
+  const homeProse = resolveScene(home.state).prose;
+  assert.match(homeProse, /Sable Voss sees Knit dress/);
+  assert.match(homeProse, /second measurement/);
+  assert.match(homeProse, /They can see that it still closes/);
 });
 
 test('once you are dating she names the evening', () => {
