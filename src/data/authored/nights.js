@@ -359,7 +359,10 @@ export const CHOICE_SHAPE = {
     defiance: 'Don’t manage the night. {Choice} stays. You don’t get to edit it.',
     visitDefiance: 'Come for {choice}. It stays. Don’t edit it on the way.',
     slow: 'Slow is fine. Don’t unmake {choice}.',
+    slowDefiance: 'Slow if you want. {Choice} stays. Don’t manage the pace.',
     listen: 'The rest is {choice}.',
+    listenDefiance: 'The rest is {choice}. It stays. Don’t manage the telling.',
+    encourageDefiance: 'Eat if you are hungry. {Choice} stays. Don’t manage the plate.',
   },
   sable: {
     encourage: 'Eat. {Choice} already happened, and hunger is the new room.',
@@ -367,7 +370,10 @@ export const CHOICE_SHAPE = {
     defiance: 'Don’t manage the room. {Choice} was the show. Leave the edit.',
     visitDefiance: 'Come for {choice}. It was the show. Don’t manage it.',
     slow: 'Slow is fine. Don’t unmake {choice} to prove you can.',
+    slowDefiance: 'Slow if you want. {Choice} was the show. Don’t manage the pace.',
     listen: 'The rest is {choice}. I already said the public part.',
+    listenDefiance: 'The rest is {choice}. It was the show. Don’t manage the telling.',
+    encourageDefiance: 'Eat if you are hungry. {Choice} was the show. Don’t manage the plate.',
   },
   june: {
     encourage: 'Eat. {Choice} is done, and food isn’t a speech.',
@@ -375,7 +381,10 @@ export const CHOICE_SHAPE = {
     defiance: 'Don’t manage it. {Choice} was mine. Leave it.',
     visitDefiance: 'Come for {choice}. It was mine. Don’t manage it on the way.',
     slow: 'Slow is fine. Don’t undo {choice}.',
+    slowDefiance: 'Slow if you want. {Choice} was mine. Don’t manage the pace.',
     listen: 'The rest is {choice}. I won’t say it twice if you show up.',
+    listenDefiance: 'The rest is {choice}. It was mine. Don’t manage the telling.',
+    encourageDefiance: 'Eat if you are hungry. {Choice} was mine. Don’t manage the plate.',
   },
   liora: {
     encourage: 'Then eat. {Choice} is not a result. Hunger can be ordinary.',
@@ -383,7 +392,10 @@ export const CHOICE_SHAPE = {
     defiance: 'Do not manage the record. {Choice} stands. I did not ask for a correction.',
     visitDefiance: 'Come for {choice}. It stands. Do not correct it on the way.',
     slow: 'A slower morning is acceptable. Do not rename {choice} a mistake.',
+    slowDefiance: 'Slow is acceptable. {Choice} stands. Do not manage the pace.',
     listen: 'The rest is {choice}. Come hear the unmeasured part.',
+    listenDefiance: 'The rest is {choice}. It stands. Do not manage the telling.',
+    encourageDefiance: 'Eat if you are hungry. {Choice} stands. Do not manage the plate.',
   },
   rosa: {
     encourage: 'Good. {Choice} happened, and I liked it. Sit down and mean the next plate.',
@@ -391,7 +403,10 @@ export const CHOICE_SHAPE = {
     defiance: 'Don’t manage me, honey. {Choice} already happened. The spoon stays mine.',
     visitDefiance: 'Come for {choice}, honey. It already happened. Don’t manage the spoon.',
     slow: 'We can go slower. {Choice} already counted. Don’t take it back.',
+    slowDefiance: 'Slower is fine, honey. {Choice} already happened. Don’t manage the pace.',
     listen: 'The rest is {choice}. Come taste what I didn’t put in the text.',
+    listenDefiance: 'The rest is {choice}. It already happened. Don’t manage the telling.',
+    encourageDefiance: 'Eat if you’re hungry, honey. {Choice} already happened. Don’t manage the plate.',
   },
 };
 
@@ -446,7 +461,10 @@ export const NIGHT_REPLY = {
     gentle: 'All right. {night} can stay a night. You don’t have to recap it.',
     defiance: 'Don’t manage it. {Night} stays. You don’t get to edit the night.',
     slow: 'Slow is fine. Don’t unmake {night} to prove you can.',
+    slowDefiance: 'Slow is fine. {Night} stays. Don’t manage the pace.',
     listen: 'The rest is {night}. Come hear the part I didn’t text.',
+    listenDefiance: 'The rest is {night}. It stays. Don’t manage the telling.',
+    encourageDefiance: 'Eat. {Night} stays. Food is not a way to manage it.',
   },
   sable: {
     visit: 'Come. Last night was {night}. I am not performing the wanting this morning.',
@@ -455,7 +473,10 @@ export const NIGHT_REPLY = {
     gentle: 'All right. {night} can stay a night. You don’t have to recap it.',
     defiance: 'Don’t manage the room. {Night} was the show. Leave the edit.',
     slow: 'Slow is fine. Don’t unmake {night} to prove you can.',
+    slowDefiance: 'Slow is fine. {Night} was the show. Don’t manage the pace.',
     listen: 'The rest is {night}. I already said the public part.',
+    listenDefiance: 'The rest is {night}. It was the show. Don’t manage the telling.',
+    encourageDefiance: 'Eat. {Night} was the show. Don’t manage the plate.',
   },
   june: {
     visit: 'Then come. Last night was {night}. That’s the whole invitation.',
@@ -464,7 +485,10 @@ export const NIGHT_REPLY = {
     gentle: 'Okay. {night} can stay what it was. No fuss.',
     defiance: 'Don’t manage the night. {Night} was mine. Leave the recap.',
     slow: 'Slow is fine. Don’t undo {night}.',
+    slowDefiance: 'Slow is fine. {Night} was mine. Don’t manage the pace.',
     listen: 'The rest is {night}. I won’t say it twice if you show up.',
+    listenDefiance: 'The rest is {night}. It was mine. I won’t be managed into saying it twice.',
+    encourageDefiance: 'Eat. {Night} was mine. Food isn’t a way to manage it.',
   },
   liora: {
     visit: 'Then come. Last night was {night}. I would like the fact repeated, not analyzed.',
@@ -473,7 +497,10 @@ export const NIGHT_REPLY = {
     gentle: 'Noted. {night} can remain a night. Thank you for not filing it.',
     defiance: 'Do not manage the record. {Night} stands. I did not ask for a correction.',
     slow: 'A slower morning is acceptable. Do not rename {night} a mistake.',
+    slowDefiance: 'Slow is acceptable. {Night} stands. Do not manage the pace.',
     listen: 'The rest is {night}. I already measured the sentence. Come hear the unmeasured part.',
+    listenDefiance: 'The rest is {night}. It stands. Do not manage the telling.',
+    encourageDefiance: 'Eat. {Night} stands. Food is not a correction.',
   },
   rosa: {
     visit: 'Then come hungry, honey. Last night was {night}. I’ll be the one with the spoon.',
@@ -482,6 +509,9 @@ export const NIGHT_REPLY = {
     gentle: 'Soft is fine. {night} doesn’t need a smaller retelling.',
     defiance: 'Don’t manage the night, honey. {Night} already happened. The spoon stays mine.',
     slow: 'We can go slower. {night} already counted. Don’t take it back.',
+    slowDefiance: 'Slower is fine, honey. {Night} already happened. Don’t manage the pace.',
     listen: 'The rest is {night}. Come taste what I didn’t put in the text.',
+    listenDefiance: 'The rest is {night}. It already happened. Don’t manage the telling.',
+    encourageDefiance: 'Eat, honey. {Night} already happened. Don’t manage the plate.',
   },
 };

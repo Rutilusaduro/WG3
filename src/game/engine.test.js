@@ -1941,6 +1941,12 @@ test('the morning after a date names the night', () => {
   assert.match(come.state.women.june.texts[0].answer, /Come for the food at the top/);
   assert.doesNotMatch(come.state.women.june.texts[0].answer, /Last night was the ridge/);
   assert.doesNotMatch(come.state.women.june.texts[0].answer, /You kept up and shared the food/);
+  const slowedJune = replyToText({ ...juneMorning, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'june', 'slow');
+  assert.match(slowedJune.state.women.june.texts[0].answer, /Don’t manage the pace/);
+  assert.match(slowedJune.state.women.june.texts[0].answer, /The food at the top was mine/);
+  assert.match(slowedJune.state.women.june.texts[0].answer, /The ridge was mine/);
+  assert.doesNotMatch(slowedJune.state.women.june.texts[0].answer, /Don’t undo the food at the top/);
+  assert.doesNotMatch(slowedJune.state.women.june.texts[0].answer, /Don’t undo the ridge/);
   assert.doesNotMatch(unmanaged.state.women.june.texts[0].answer, /The food at the top can stay what it was/);
   assert.doesNotMatch(unmanaged.state.women.june.texts[0].answer, /ridge can stay what it was/);
   const shyJune = {
@@ -1959,6 +1965,9 @@ test('the morning after a date names the night', () => {
   assert.match(shyCome.state.women.june.texts[0].answer, /You kept up and shared the food/);
   assert.doesNotMatch(shyCome.state.women.june.texts[0].answer, /Don’t manage the invitation/);
   assert.doesNotMatch(shyCome.state.women.june.texts[0].answer, /Come for the food at the top/);
+  const shySlow = replyToText({ ...shyJune, ui: { mode: 'phone', queue: [], scene: null, womanId: null } }, 'june', 'slow');
+  assert.match(shySlow.state.women.june.texts[0].answer, /Don’t undo the food at the top/);
+  assert.doesNotMatch(shySlow.state.women.june.texts[0].answer, /Don’t manage the pace/);
   assert.doesNotMatch(shyJuneReply.state.women.june.texts[0].answer, /The food at the top was mine/);
   assert.doesNotMatch(shyJuneReply.state.women.june.texts[0].answer, /The ridge was mine/);
 });

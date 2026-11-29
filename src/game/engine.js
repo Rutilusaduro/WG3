@@ -3622,16 +3622,19 @@ function fillChoice(shape, bit) {
     .replaceAll('{night}', bit);
 }
 
+function feelingKey(kind, tag) {
+  if (tag !== 'defiance') return kind;
+  if (kind === 'gentle') return 'defiance';
+  if (kind === 'visit' || kind === 'slow' || kind === 'listen' || kind === 'encourage') return `${kind}Defiance`;
+  return kind;
+}
+
 function choiceReplyLine(def, about, node, kind, tag) {
   const plain = about && node ? CHOICE_REPLY[def.id]?.[about]?.[node] || '' : '';
   if (!about || !node || kind === 'accept-date') return plain;
   if (kind === 'visit' && tag !== 'defiance') return plain;
   const bit = CHOICE_BIT[def.id]?.[about]?.[node];
-  const shapeKey = kind === 'visit' && tag === 'defiance'
-    ? 'visitDefiance'
-    : kind === 'gentle' && tag === 'defiance'
-      ? 'defiance'
-      : kind;
+  const shapeKey = feelingKey(kind, tag);
   const shape = CHOICE_SHAPE[def.id]?.[shapeKey] || CHOICE_SHAPE[def.id]?.[kind];
   if (!bit || !shape) return plain;
   return fillChoice(shape, bit);
@@ -3649,11 +3652,7 @@ function markReply(state, womanId, kind) {
     ? MORNING_REPLY[message.about]?.[rivalKind]?.[kind]
     : '';
   const nightName = message?.about ? NIGHT_NAME[def.id]?.[message.about] : '';
-  const nightKey = tag === 'defiance' && kind === 'gentle'
-    ? 'defiance'
-    : tag === 'defiance' && kind === 'visit'
-      ? 'visitDefiance'
-      : kind;
+  const nightKey = feelingKey(kind, tag);
   const nightShape = NIGHT_REPLY[def.id]?.[nightKey] || NIGHT_REPLY[def.id]?.[kind] || '';
   const nightReply = !readingReply && nightName ? fillChoice(nightShape, nightName) : '';
   const choiceReply = choiceReplyLine(def, message?.about, message?.node, kind, tag);
