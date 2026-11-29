@@ -620,7 +620,7 @@ export const june = {
           prose: ({ woman: w }) => `Fluorescent light, a cart. {worn} June drives it like a truck. ${w.stage >= 7 ? 'She leans on it more than she steers it, breath even, belly brushing the handle, daring the aisle to comment.' : w.stage >= 4 ? 'She keeps the cart close, a shield and a support.' : 'She moves fast, annoyed at displays, throwing in more food than the list.'} “If I want it, it’s on the list,” she says. “The list is oral.”`,
           choices: [
             { label: 'Follow the oral list without commentary.', next: 'b', effects: { weight: 8, trust: 2, affection: 2, dependency: 1 } },
-            { label: 'Add treats and take the lecture.', next: 'c', effects: { weight: 12, affection: 2, acceptance: 2, dependency: 2 } },
+            { label: 'Add treats and take the lecture.', next: 'c', effects: { weight: 12, affection: 2, acceptance: 2, dependency: 2, hunger: -8 } },
           ],
         },
         b: { end: true, prose: 'You don’t comment. In the truck she looks almost startled by the lack of a fight. “You’re learning,” she says, and puts a hand on your knee for three whole seconds.' },
