@@ -1,22 +1,42 @@
 export const MORNING_FEELING = {
   mira: {
     embarrassed: '{Night} can stay what it was. So can {bit}. Don’t make me rank either.',
+    denial: '{Night} was a night. {Bit} was what we did. I’m not a different size because I texted.',
+    pride: 'I want {night} seen. I want {bit} seen. Don’t make it a thesis.',
+    hunger: 'I’m hungry. {Night} is still with me, and so is {bit}. Food first.',
+    dependency: 'I waited to send this. {Night} was the night. {Bit} was the part I wanted.',
     defiance: '{Night} was mine. So was {bit}. Don’t manage the morning.',
   },
   sable: {
     embarrassed: '{Night} can stay a night. So can {bit}. Don’t recap it for the room.',
+    denial: '{Night} was a night. {Bit} was what we did. I didn’t change for a text.',
+    pride: 'I want {night} seen. I want {bit} seen. Come look.',
+    hunger: 'I’m hungry. {Night} is still in me, and so is {bit}. Bring the plate.',
+    dependency: 'I guessed the hour and waited. {Night} was the night. {Bit} was the part.',
     defiance: '{Night} was the show. So was {bit}. Don’t manage the morning.',
   },
   june: {
     embarrassed: '{Night} can stay what it was. So can {bit}. No fuss.',
+    denial: '{Night} was a night. {Bit} was what we did. Nothing about the size changed.',
+    pride: 'I wanted {night} seen. I wanted {bit} seen. No fuss, and no ranking.',
+    hunger: 'I’m hungry. {Night} is still in me, and so is {bit}. Food. Not a speech.',
+    dependency: 'I waited to hit send. {Night} was the night. {Bit} was the part.',
     defiance: '{Night} was mine. So was {bit}. Don’t manage the morning.',
   },
   liora: {
     embarrassed: '{Night} can remain what it was. So can {bit}. Please do not file it.',
+    denial: '{Night} was a night. {Bit} was what we did. I am unchanged.',
+    pride: 'I want the accurate version of {night} seen, and of {bit}. Come look.',
+    hunger: 'I’m hungry. {Night} is still with me, and so is {bit}. Food is the agenda.',
+    dependency: 'I estimated the hour and waited. {Night} was the night. {Bit} was the part.',
     defiance: '{Night} stands. So does {bit}. Do not manage the morning.',
   },
   rosa: {
     embarrassed: '{Night} doesn’t need a smaller retelling. Neither does {bit}.',
+    denial: '{Night} was a night. {Bit} was what we did. The pot is the same pot.',
+    pride: 'I want {night} seen. I want {bit} seen. Sit down and mean it.',
+    hunger: 'I’m starving. {Night} is still in me, and so is {bit}. Come fix that.',
+    dependency: 'I had it on, and then I waited. {Night} was the night. {Bit} was the part.',
     defiance: '{Night} already happened. So did {bit}. Don’t manage the morning, honey.',
   },
 };
