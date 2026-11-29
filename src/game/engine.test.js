@@ -1964,6 +1964,13 @@ test('the morning after a date names the night', () => {
   assert.match(hungryOpening, /I’m hungry, and the booth is already in me/);
   assert.doesNotMatch(hungryOpening, /I want the booth seen/);
   assert.doesNotMatch(hungryOpening, /I want the hungry booth seen/);
+  const hungryEnd = chooseScene(hungryBooth.state, 0);
+  const hungryEnding = resolveScene(hungryEnd.state).prose;
+  assert.ok(hungryEnd.state.women.sable.hunger < 75);
+  assert.match(hungryEnding, /I’m hungry/);
+  assert.match(hungryEnding, /The booth is still in me, and so is the hungry booth/);
+  assert.match(hungryEnding, /Bring the plate/);
+  assert.doesNotMatch(hungryEnding, /I want the hungry booth seen/);
   const deniedBooth = openDate({
     ...base,
     women: {

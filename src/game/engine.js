@@ -2749,7 +2749,7 @@ export function openDate(state, womanId, dateId) {
           resume: { mode: 'visit', womanId, scene: null },
           queue: [
             { type: 'stuck', womanId, siteId: stuck.id, placeId: date.place, dateId, cost: date.cost, nodeId: date.start },
-            { type: 'date', womanId, dateId, nodeId: date.start },
+            { type: 'date', womanId, dateId, nodeId: date.start, arrived: reactionTag(next.women[womanId], def) },
           ],
         },
       },
@@ -2758,7 +2758,7 @@ export function openDate(state, womanId, dateId) {
   return {
     state: {
       ...next,
-      ui: { ...next.ui, mode: 'scene', womanId, scene: { kind: 'date', womanId, dateId, nodeId: date.start } },
+      ui: { ...next.ui, mode: 'scene', womanId, scene: dateArrival(next, womanId, dateId, date.start) },
     },
   };
 }
@@ -2847,10 +2847,20 @@ function careChoices(def, woman) {
   ];
 }
 
-function dateFeeling(woman, def, dateId, nodeId, startId) {
+function dateArrival(state, womanId, dateId, nodeId) {
+  return {
+    kind: 'date',
+    womanId,
+    dateId,
+    nodeId,
+    arrived: reactionTag(state.women[womanId], byId[womanId]),
+  };
+}
+
+function dateFeeling(woman, def, dateId, nodeId, startId, arrived) {
   const night = NIGHT_NAME[def?.id]?.[dateId];
   if (!night) return '';
-  const tag = reactionTag(woman, def);
+  const tag = arrived || reactionTag(woman, def);
   if (nodeId === startId) return fillChoice(NIGHT_OPEN[def.id]?.[tag] || '', night);
   const bit = CHOICE_BIT[def.id]?.[dateId]?.[nodeId];
   const shape = MORNING_FEELING[def.id]?.[tag];
@@ -2859,17 +2869,17 @@ function dateFeeling(woman, def, dateId, nodeId, startId) {
   return fillChoice(shape, night).replaceAll('{Bit}', titled).replaceAll('{bit}', bit);
 }
 
-function readingFeelInScene(woman, dateId) {
+function readingFeelInScene(woman, dateId, arrived) {
   if (!(woman?.flags || []).includes('rival-told')) return '';
   const home = (dateId === 'couch' || dateId === 'platform-night') && (woman.stage || 1) >= 12;
   if (dateId !== 'shelf' && !home) return '';
-  return READING_FEELING[reactionTag(woman, byId.mira)] || '';
+  return READING_FEELING[arrived || reactionTag(woman, byId.mira)] || '';
 }
 
-function readingAside(woman, dateId, nodeId, startId) {
+function readingAside(woman, dateId, nodeId, startId, arrived) {
   if (!(woman?.flags || []).includes('rival-told')) return '';
   const kind = ['friend', 'go', 'ask'].find((key) => woman.flags.includes(`rival-${key}`)) || 'ask';
-  const tag = reactionTag(woman, byId.mira);
+  const tag = arrived || reactionTag(woman, byId.mira);
   if (dateId === 'shelf') {
     if (nodeId === startId) return SHELF_AFTER[kind]?.[tag] || '';
     return SHELF_END[nodeId]?.[kind] || '';
@@ -3185,12 +3195,13 @@ export function resolveScene(state) {
     const node = date.nodes[scene.nodeId];
     const clothes = scene.nodeId === date.start ? dateClothes(state, scene.womanId) : '';
     const room = scene.nodeId === date.start ? roomAside(state, scene.womanId, date) : '';
+    const arrived = scene.arrived || reactionTag(woman, def);
     const preface = scene.nodeId === date.start && (woman.phase === 'dating' || woman.phase === 'partner')
-      ? DATE_OPENERS[def.id]?.[woman.phase]?.[reactionTag(woman, def)]
+      ? DATE_OPENERS[def.id]?.[woman.phase]?.[arrived]
       : '';
-    const reading = readingAside(woman, date.id, scene.nodeId, date.start);
-    const readingFeel = readingFeelInScene(woman, date.id);
-    const feeling = readingFeel ? '' : dateFeeling(woman, def, date.id, scene.nodeId, date.start);
+    const reading = readingAside(woman, date.id, scene.nodeId, date.start, arrived);
+    const readingFeel = readingFeelInScene(woman, date.id, arrived);
+    const feeling = readingFeel ? '' : dateFeeling(woman, def, date.id, scene.nodeId, date.start, arrived);
     const prose = [clothes, preface ? dressSpeech(preface, woman, ctx) : '', dressSpeech(node.prose, woman, ctx), reading ? dressSpeech(reading, woman, ctx) : '', readingFeel, feeling, room].filter(Boolean).join('\n\n');
     const choices = (node.choices || []).map((choice) => ({
       ...choice,
@@ -3378,7 +3389,7 @@ function applyChoice(state, view, choice, scene) {
         ...next.ui,
         mode: 'scene',
         womanId: scene.womanId,
-        scene: { kind: 'date', womanId: scene.womanId, dateId: scene.dateId, nodeId: scene.nodeId || 'a' },
+        scene: dateArrival(next, scene.womanId, scene.dateId, scene.nodeId || 'a'),
         queue: [],
       },
     };
