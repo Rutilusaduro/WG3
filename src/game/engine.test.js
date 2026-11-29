@@ -502,6 +502,61 @@ test('clothes strain, burst, and stay the size you bought', () => {
   assert.equal(freed.state.ui.scene.kind, 'date');
 });
 
+test('buying a size is a fitting, and the failed clothes stay in the room', () => {
+  let state = newGame('Alex');
+  state.women.mira.phase = 'dating';
+  state.women.mira.residence = 'player';
+  state.women.mira.stage = 4;
+  state.women.mira.acceptance = 8;
+  state.women.mira.trust = 20;
+  state.women.mira.hunger = 10;
+  state.women.sable.phase = 'partner';
+  state.women.sable.residence = 'player';
+  state.women.sable.acceptance = 8;
+  state.women.sable.trust = 20;
+  state.women.sable.hunger = 10;
+  state.money = 200;
+  const before = state.women.mira.totalGained;
+  const bought = buyGarment(state, 'mira', 'mira-6');
+  assert.equal(bought.error, undefined);
+  assert.equal(bought.state.ui.scene.kind, 'fitting');
+  assert.equal(bought.state.money, 160);
+  const shy = resolveScene(bought.state);
+  assert.match(shy.prose, /Ivory cardigan and high-waisted jeans has already failed/);
+  assert.match(shy.prose, /Knit dress closes over her/);
+  assert.match(shy.prose, /extra second to stand/);
+  assert.match(shy.prose, /Don’t narrate the change/);
+  assert.match(shy.prose, /Sable Voss is in the doorway/);
+  assert.match(shy.prose, /second measurement/);
+  const preview = {
+    ...bought.state,
+    women: {
+      ...bought.state.women,
+      mira: { ...bought.state.women.mira, acceptance: 90, trust: 40, stage: 16 },
+    },
+  };
+  const later = resolveScene(preview).prose;
+  assert.match(later, /old one lost and I want you to see the new one close/);
+  assert.match(later, /does not stand/);
+  assert.doesNotMatch(later, /extra second to stand/);
+  const worn = chooseScene(bought.state, 0);
+  assert.equal(worn.error, undefined);
+  assert.equal(worn.state.women.mira.wardrobe.wearing, 'mira-6');
+  assert.equal(worn.state.women.mira.totalGained, before);
+  assert.equal(worn.state.women.mira.affection, state.women.mira.affection + 1);
+  assert.equal(worn.state.ui.resume.mode, 'wardrobe');
+  const small = buyGarment(
+    { ...state, women: { ...state.women, mira: { ...state.women.mira, stage: 6 } } },
+    'mira',
+    'mira-4',
+  );
+  const refused = resolveScene(small.state);
+  assert.match(refused.prose, /will not close over her/);
+  assert.equal(refused.choices.length, 1);
+  const left = chooseScene(small.state, 0);
+  assert.equal(left.state.women.mira.wardrobe.wearing, 'mira-2');
+});
+
 test('a shared morning follows how she feels about being seen', () => {
   let state = newGame('Alex');
   state.women.mira.residence = 'player';
