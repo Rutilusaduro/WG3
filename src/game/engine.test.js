@@ -203,6 +203,12 @@ test('two courtship gestures are enough to ask her out', () => {
   assert.equal(early.state.ui.scene.beat, 'reject');
   const first = openGesture(state, 'mira', 'tram');
   assert.equal(first.state.ui.scene.kind, 'gesture');
+  const dressed = equipGarment(buyGarment(state, 'mira', 'mira-6', { silent: true }).state, 'mira', 'mira-6', { silent: true });
+  const tram = resolveScene(openGesture(dressed.state, 'mira', 'tram').state);
+  assert.match(tram.prose, /Knit dress buttoned/);
+  assert.doesNotMatch(tram.prose, /cardigan buttoned/);
+  assert.match(tram.choices[0].reply, /Knit dress slips/);
+  assert.doesNotMatch(tram.choices[0].reply, /cardigan slips/);
   const chosen = chooseScene(first.state, 0);
   assert.equal(chosen.state.women.mira.gestures.includes('tram'), true);
   assert.equal(chosen.state.women.mira.totalGained, state.women.mira.totalGained);

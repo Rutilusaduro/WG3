@@ -2479,11 +2479,14 @@ export function resolveScene(state) {
   if (scene.kind === 'gesture') {
     const gesture = GESTURE_MAP[`${scene.womanId}:${scene.gestureId}`];
     if (!gesture) return { title: 'Courting', prose: '', choices: [], end: true, womanId: scene.womanId, kind: 'gesture' };
+    const woman = state.women[scene.womanId];
+    const name = garmentName(woman);
     return {
       title: gesture.title,
-      prose: gesture.prose,
+      prose: inTheseClothes(gesture.prose, name),
       choices: gesture.choices.map((choice) => ({
         ...choice,
+        reply: inTheseClothes(choice.reply, name),
         effects: { ...(choice.effects || {}), gesture: gesture.id, weight: 0 },
       })),
       end: false,
