@@ -1,27 +1,31 @@
-import { ADDED_MASS, THRESHOLDS, stageName, bandIndex } from '../data/meta.js';
+import { ADDED_MASS, STAGE_COUNT, THRESHOLDS, stageName, bandIndex } from '../data/meta.js';
 import { ITEM_MAP, priceOf } from '../data/items.js';
+import { GARMENT_MAP } from '../data/wardrobe.js';
+import { garmentFit, wornRecord } from './wardrobe.js';
 
 export function massOf(def, woman) {
   const stage = woman.stage;
   const added = ADDED_MASS[stage - 1] || 0;
   const next = ADDED_MASS[stage] ?? added + 48;
   const need = THRESHOLDS[stage - 1] || 80;
-  const frac = stage >= 12 ? Math.min(1, woman.points / 80) : woman.points / need;
-  const gain = stage >= 12 ? added + frac * 48 : added + (next - added) * frac;
+  const frac = stage >= STAGE_COUNT ? Math.min(1, woman.points / 80) : woman.points / need;
+  const gain = stage >= STAGE_COUNT ? added + frac * 48 : added + (next - added) * frac;
   return Math.round(def.baseWeight + gain);
 }
 
 export function fitOf(woman) {
-  if (woman.stage >= 12) return 'At capacity — the membrane is the only thing still trying.';
-  const need = THRESHOLDS[woman.stage - 1];
-  const ratio = woman.points / need;
-  if (ratio > 0.8) return 'Failing. She will need the next size.';
-  if (ratio > 0.4) return 'Tight. Seams and ties are negotiating.';
-  return 'Holding, for now.';
+  const record = wornRecord(woman);
+  if (!record) return 'Nothing is on her that can leave the room.';
+  const garment = GARMENT_MAP[record.id];
+  const name = garment?.name || 'What she has on';
+  const fit = garmentFit({ ...record, fitsThrough: record.fitsThrough ?? garment?.fitsThrough }, woman.stage);
+  if (record.ruined || fit === 'bursts') return `${name} is past holding.`;
+  if (fit === 'strains') return `${name} strains.`;
+  return `${name} holds.`;
 }
 
 export function progressToNext(woman) {
-  if (woman.stage >= 12) return 1;
+  if (woman.stage >= STAGE_COUNT) return 1;
   const need = THRESHOLDS[woman.stage - 1];
   return Math.max(0, Math.min(1, woman.points / need));
 }

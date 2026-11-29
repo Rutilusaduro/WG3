@@ -15,7 +15,7 @@ export const mira = {
   metabolism: 3,
   activity: () => 0.92,
   start: { affection: 20, trust: 16, dependency: 4, acceptance: 8 },
-  bio: 'Mira is halfway through a thesis on appetite in nineteenth-century novels, which she insists is not a confession. She is slight, ink-stained, and careful with chairs. She keeps the late shift at Second Shelf because the café is quiet after ten and the unsold pastry has to go somewhere. She already likes you more than she thinks is wise.',
+  bio: 'Mira is halfway through a thesis on appetite in nineteenth-century novels, which she insists is not a confession. She is slight, ink-stained, and careful with chairs. She keeps the late shift at Second Shelf because the café is quiet after ten and the unsold pastry has to go somewhere.',
   refuseStrong: 'Mira turns the vial in her fingers and gives it back. “I want dinner. I don’t want to be a trial. Not when you look at me like that and I can’t tell which one you’re offering.”',
   refuseExtreme: 'She laughs once, frightened. “That thing is for bodies in the brochures. I’m still trying to button my coat. Ask me when I trust you with the version of me that can’t run.”',
   reactions: {
@@ -551,24 +551,24 @@ export const mira = {
       id: 'shelf',
       title: 'After close at Second Shelf',
       cost: 10,
-      blurb: 'The café is hers after ten. So are the pastries no one paid for.',
+      blurb: 'After closing. Leftover pastries.',
       start: 'a',
-      locked: (w) => (w.stage > 9 ? 'The stairs and the half-door have retired her from closing. She does inventory from home now.' : null),
+      locked: (w) => (w.stage > 9 ? 'The stairs retired her from closing.' : null),
       nodes: {
         a: {
           prose: ({ woman }) => {
             const s = woman.stage;
-            const body = s >= 7
-              ? 'She meets you already in the stretch tee, apron abandoned, belly resting on the prep table when she leans to count cups. The lean is a commitment.'
+            const sit = s >= 7
+              ? 'She meets you at the prep table. Her belly rests on it when she leans to count cups. The lean is a commitment.'
               : s >= 4
-              ? 'The apron is pinned at her side and her dress creases under the belly when she hops up to sit on the prep table, which she does with a bounce and a wince.'
-              : 'She is a flick of cardigan and ink, locking the door with her hip, already sliding you the tray of what the day didn’t sell.';
-            return `Second Shelf after close smells like orange peel and warm metal. ${body} “Legally abandoned,” Mira says. “Morally a trap. Sit.”`;
+              ? 'She hops up to sit on the prep table, a bounce and a wince.'
+              : 'She locks the door with her hip and slides you the tray of what the day didn’t sell.';
+            return `Second Shelf after close smells like orange peel and warm metal. {worn} ${sit} “Legally abandoned,” Mira says. “Morally a trap. Sit.”`;
           },
           choices: [
-            { label: 'Eat the abandoned tray with her.', next: 'b', effects: { weight: 12, affection: 2, dependency: 2, hunger: -20 } },
-            { label: 'Help her close properly, food second.', next: 'c', effects: { trust: 2, affection: 2, weight: 4 } },
-            { label: 'Kiss her against the counter first.', next: 'd', effects: { affection: 3, acceptance: 1 } },
+            { label: 'Eat the leftovers', next: 'b', effects: { weight: 12, affection: 2, dependency: 2, hunger: -20 } },
+            { label: 'Close up, then eat', next: 'c', effects: { trust: 2, affection: 2, weight: 4, hunger: -8 } },
+            { label: 'Kiss her first', next: 'd', effects: { affection: 3, acceptance: 1 } },
           ],
         },
         b: {
@@ -587,17 +587,17 @@ export const mira = {
           end: true,
           prose: ({ woman }) => woman.stage >= 7
             ? 'The kiss becomes her pressed between you and the counter, the give of her belly and breasts overwhelming the space. She laughs into your mouth when a cup tips. “Take me home,” she says, flushed, “before I try to be impressive on a prep table that has opinions.”'
-            : 'She tastes like sugar and nerves. The kiss is brief and then not. She hops down, straightens a cardigan or a dress that is doing its best, and says, “Okay. That was data. I need more data. And possibly the last eclair.”',
+            : 'She tastes like sugar and nerves. The kiss is brief and then not. She hops down, straightens what she wore, and says, “Okay. That was data. I need more data. And possibly the last eclair.”',
         },
       },
     },
     {
       id: 'library',
-      title: 'The late carrel',
+      title: 'Library',
       cost: 8,
-      blurb: 'A library night that is supposed to be about her chapter.',
+      blurb: 'Library. She’s working on a chapter.',
       start: 'a',
-      locked: (w) => (w.stage > 7 ? 'The library chairs and the walks between them have become a kind of no.' : null),
+      locked: (w) => (w.stage > 7 ? 'The library chairs don’t work for her now.' : null),
       nodes: {
         a: {
           prose: ({ woman }) => {
@@ -605,13 +605,13 @@ export const mira = {
             const sit = s >= 5
               ? 'She lowers herself into the carrel chair with care and still overflows the sides a little, notebook balanced on the shelf of her stomach.'
               : s >= 3
-              ? 'She sits sideways so the button of her jeans doesn’t argue with the desk, one knee against yours.'
+              ? 'She sits sideways so the desk doesn’t argue with her, one knee against yours.'
               : 'She tucks into the carrel like a footnote, all elbows and whisper.';
-            return `The library at nine is a held breath. ${sit} “If we get caught,” she whispers, “I’m blaming your face.”`;
+            return `The library at nine is a held breath. {worn} ${sit} “If we get caught,” she whispers, “I’m blaming your face.”`;
           },
           choices: [
-            { label: 'Actually help with the chapter.', next: 'b', effects: { trust: 3, affection: 2 } },
-            { label: 'Sneak in sweets and a heavier kind of help.', next: 'c', effects: { weight: 10, dependency: 2, affection: 2, acceptance: 1, hunger: -12 } },
+            { label: 'Help with the chapter', next: 'b', effects: { trust: 3, affection: 2 } },
+            { label: 'Bring sweets', next: 'c', effects: { weight: 10, dependency: 2, affection: 2, acceptance: 1, hunger: -12 } },
           ],
         },
         b: {
@@ -630,9 +630,9 @@ export const mira = {
       id: 'bakery',
       title: 'The proofing room',
       cost: 16,
-      blurb: 'A baker she knows leaves the back door kind.',
+      blurb: 'Back room of a bakery. They throw out the extras.',
       start: 'a',
-      locked: (w) => (w.stage > 10 ? 'The back step and the heat are too much. She asks the baker to send a box instead.' : null),
+      locked: (w) => (w.stage > 10 ? 'The bakery step is too much. She’ll take a box.' : null),
       nodes: {
         a: {
           prose: ({ woman }) => {
@@ -640,13 +640,13 @@ export const mira = {
             const heat = s >= 8
               ? 'Heat finds every fold. She stands, then sits on a flour sack that complains, belly glistening, and fans herself with a tray liner.'
               : s >= 4
-              ? 'The warmth makes her dress cling. She is pink to the throat and visibly pleased about the trays.'
-              : 'She darts between racks, delighted, a slim thief in a good coat.';
-            return `The proofing room is yeast and butter and a secret. ${heat} “They’ll throw these out,” she says. “I refuse the waste. I’m a humanitarian.”`;
+              ? 'The warmth pinks her to the throat. She is visibly pleased about the trays.'
+              : 'She darts between racks, delighted, a thief with a purpose.';
+            return `The proofing room is yeast and butter and a secret. {worn} ${heat} “They’ll throw these out,” she says. “I refuse the waste. I’m a humanitarian.”`;
           },
           choices: [
-            { label: 'Be humanitarians together.', next: 'b', effects: { weight: 16, affection: 3, dependency: 2, hunger: -24, acceptance: 1 } },
-            { label: 'Steal one each and walk by the river.', next: 'c', effects: { weight: 6, affection: 3, trust: 2 } },
+            { label: 'Eat the leftovers', next: 'b', effects: { weight: 16, affection: 3, dependency: 2, hunger: -24, acceptance: 1 } },
+            { label: 'Take one and walk', next: 'c', effects: { weight: 6, affection: 3, trust: 2, hunger: -8 } },
           ],
         },
         b: {
@@ -663,21 +663,21 @@ export const mira = {
     },
     {
       id: 'fitting',
-      title: 'A room with mirrors',
+      title: 'Clothes shopping',
       cost: 22,
-      blurb: 'Clothes that tell the truth, and a mirror that does too.',
+      blurb: 'Buying clothes that fit.',
       start: 'a',
       locked: (w) => {
-        if (w.stage < 3) return 'Nothing she owns is fighting her yet. Give it time, or a few more tarts.';
-        if (w.stage > 10) return 'She fits at home now. The shop mirrors are a commute she won’t make.';
+        if (w.stage < 3) return 'Nothing is tight yet.';
+        if (w.stage > 10) return 'She shops from home now.';
         return null;
       },
       nodes: {
         a: {
-          prose: ({ woman }) => `The shop is all warm bulbs and curtains. Mira eyes the mirror like it owes her money. Stage sits on her whether she names it or not: ${woman.stage >= 8 ? 'she needs the wide bench and still overflows it, breathing, waiting for you to choose a drape that won’t lose.' : woman.stage >= 5 ? 'the plus rack is the honest rack, and she touches a knit with reluctant want.' : 'she is between sizes, a red mark at the waist, daring the mirror to blink first.'} “If you laugh I become a ghost,” she says. “A well-read ghost.”`,
+          prose: ({ woman }) => `The shop is all warm bulbs and curtains. {worn} Mira eyes the mirror like it owes her money. Stage sits on her whether she names it or not: ${woman.stage >= 8 ? 'she needs the wide bench and still overflows it, breathing, waiting for you to choose a drape that won’t lose.' : woman.stage >= 5 ? 'the plus rack is the honest rack, and she touches a knit with reluctant want.' : 'she is between sizes, a red mark at the waist, daring the mirror to blink first.'} “If you laugh I become a ghost,” she says. “A well-read ghost.”`,
           choices: [
-            { label: 'Choose the thing that fits the body she has.', next: 'b', effects: { acceptance: 6, affection: 3, trust: 2, money: -10 } },
-            { label: 'Choose the thing that almost fits, on purpose.', next: 'c', effects: { acceptance: 1, dependency: 3, affection: 1, weight: 4, trust: -1 } },
+            { label: 'Buy what fits', next: 'b', effects: { acceptance: 6, affection: 3, trust: 2, money: -10 } },
+            { label: 'Buy it small on purpose', next: 'c', effects: { acceptance: 1, dependency: 3, affection: 1, weight: 4, trust: -1 } },
           ],
         },
         b: {
@@ -692,9 +692,9 @@ export const mira = {
     },
     {
       id: 'couch',
-      title: 'A film and a blanket',
+      title: 'Movie night',
       cost: 0,
-      blurb: 'Her place, your lap, something with subtitles you will not finish.',
+      blurb: 'A movie at her place.',
       start: 'a',
       locked: () => null,
       nodes: {
@@ -708,11 +708,11 @@ export const mira = {
               : s >= 4
               ? 'She claims the middle cushion and then some. The blanket does heroic work over a belly that insists on being in the scene.'
               : 'She tucks under your arm with room to spare, cold feet, a bowl of something sweet balanced on a stomach that barely makes a hill.';
-            return `Her apartment smells like paper and orange cleaner. ${room} “If it’s bad we’ll talk,” she says. “If it’s good we’ll also talk. I’m a problem.”`;
+            return `Her apartment smells like paper and orange cleaner. {worn} ${room} “If it’s bad we’ll talk,” she says. “If it’s good we’ll also talk. I’m a problem.”`;
           },
           choices: [
-            { label: 'Ignore the film and feed her bites.', next: 'b', effects: { weight: 8, affection: 3, dependency: 2, hunger: -10 } },
-            { label: 'Actually watch, and rub the place she aches.', next: 'c', effects: { trust: 3, affection: 3, acceptance: 2 } },
+            { label: 'Skip the movie and eat', next: 'b', effects: { weight: 8, affection: 3, dependency: 2, hunger: -10 } },
+            { label: 'Watch the movie', next: 'c', effects: { trust: 3, affection: 3, acceptance: 2 } },
           ],
         },
         b: {
@@ -731,17 +731,17 @@ export const mira = {
     },
     {
       id: 'platform-night',
-      title: 'Night on the platform',
+      title: 'Night in',
       cost: 0,
-      blurb: 'A late-stage evening that does not ask her to be portable.',
+      blurb: 'She stays in. You come to her.',
       start: 'a',
-      locked: (w) => (w.stage < 10 ? 'She is not housebound. Ask her out into the city while she still wants the city.' : null),
+      locked: (w) => (w.stage < 10 ? 'She can still go out.' : null),
       nodes: {
         a: {
           prose: 'You bring the city to her in pieces: a flower she can smell, a story from the stairwell you widened, food in containers that fit the tray across her. The platform holds. The membrane is open at her request. She watches you move around the room with an affection so bare it is almost hard to look at. “Report,” she says. “Then feed your report.”',
           choices: [
-            { label: 'Feed her the whole report.', next: 'b', effects: { weight: 18, dependency: 3, affection: 4, acceptance: 3, hunger: -25 } },
-            { label: 'Wash her, change the membrane, stay close.', next: 'c', effects: { trust: 4, affection: 4, acceptance: 3, dependency: 2 } },
+            { label: 'Feed her', next: 'b', effects: { weight: 18, dependency: 3, affection: 4, acceptance: 3, hunger: -25 } },
+            { label: 'Wash her and stay', next: 'c', effects: { trust: 4, affection: 4, acceptance: 3, dependency: 2 } },
           ],
         },
         b: {

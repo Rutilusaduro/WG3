@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { WOMEN } from '../data/index.js';
 import { ITEM_MAP } from '../data/items.js';
+import { feedCap } from '../game/engine.js';
 
 export function Inventory({ state, onUse }) {
   const [picked, setPicked] = useState(null);
@@ -9,8 +10,8 @@ export function Inventory({ state, onUse }) {
   return (
     <main className="panel-page">
       <p className="kicker">Supplies</p>
-      <h2>What you are holding</h2>
-      {entries.length === 0 && <p>Your pockets are a theory. The market and the dispensary are not.</p>}
+      <h2>Supplies</h2>
+      {entries.length === 0 && <p>Nothing on you. Buy from the market or the dispensary.</p>}
       <div className="shop-list">
         {entries.map(([id, qty]) => {
           const known = ITEM_MAP[id];
@@ -33,10 +34,11 @@ export function Inventory({ state, onUse }) {
             </button>
           ) : (
             <div className="date-list">
-              {WOMEN.map((def) => {
+              {WOMEN.filter((def) => !['unknown', 'estranged'].includes(state.women[def.id].phase)).map((def) => {
                 const woman = state.women[def.id];
                 const feeds = state.daily.feeds[def.id] || 0;
-                const blocked = item.countsAsFeed && feeds >= 3;
+                const cap = feedCap(woman);
+                const blocked = item.countsAsFeed && feeds >= cap;
                 return (
                   <button
                     type="button"
@@ -46,7 +48,7 @@ export function Inventory({ state, onUse }) {
                   >
                     <strong>{def.name}</strong>
                     <span>
-                      {blocked ? 'She is done being handed things today.' : `Stage ${woman.stage} · fed ${feeds}/3`}
+                      {blocked ? 'She is done being handed things today.' : `Fed ${feeds}/${cap}`}
                     </span>
                   </button>
                 );

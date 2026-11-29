@@ -15,7 +15,7 @@ export const sable = {
   metabolism: 4,
   activity: (stage) => (stage < 6 ? 1 : 1.12),
   start: { affection: 24, trust: 20, dependency: 12, acceptance: 42 },
-  bio: 'Sable built Low Orbit out of a bankrupt lounge and a talent for making people feel chosen. She is already curvy on purpose: hips she dresses for, a laugh that fills a booth, gold at her throat. She treats appetite as hospitality and her own growing body as a long performance she intends to enjoy. She likes you because you don’t ask her to be less, and because you look like you might help her become more.',
+  bio: 'Sable built Low Orbit out of a bankrupt lounge and a talent for making people feel chosen. She is already curvy on purpose: hips she dresses for, a laugh that fills a booth, gold at her throat. She treats appetite as hospitality and her own growing body as a long performance she intends to enjoy. She will not be a secret, and she decides who is allowed past the rope.',
   refuseStrong: 'She flicks the vial back into your palm, smiling. “Darling, I don’t refuse the destination. I refuse a cheap door. Buy me dinner first or bring me the real thing.”',
   refuseExtreme: '“Not yet,” she says, and the yet is a velvet rope. “I want the room watching when I cross that line. Earn the spectacle.”',
   reactions: {
@@ -551,15 +551,15 @@ export const sable = {
       id: 'vip',
       title: 'VIP booth',
       cost: 30,
-      blurb: 'A public seat at her right, if the room can still hold the two of you.',
+      blurb: 'A seat next to her at the club.',
       start: 'a',
-      locked: (w) => (w.stage >= 12 ? 'She receives in the back room. The booth has been retired with honors.' : null),
+      locked: (w) => (w.stage >= 12 ? 'The booth is retired. She stays in the back.' : null),
       nodes: {
         a: {
-          prose: ({ woman: w }) => `Low Orbit is all bass and amber. Sable installs you at her right. ${w.stage >= 9 ? 'She overflows the reinforced booth, gold hardware ticking when she breathes, and the table has been cut into a crescent so her belly has a bay.' : w.stage >= 5 ? 'Satin is losing a polite war with her stomach and hips, and she looks thrilled about the casualties.' : 'The black dress still reads as a weapon, and her knee finds yours like a signature.'} “Be interesting,” she says. “Or be hungry. Ideally both.”`,
+          prose: ({ woman: w }) => `Low Orbit is all bass and amber. {worn} Sable installs you at her right. ${w.stage >= 9 ? 'She overflows the reinforced booth, and the table has been cut into a crescent so her belly has a bay.' : w.stage >= 5 ? 'She looks thrilled about the room she is taking.' : 'Her knee finds yours like a signature.'} “Be interesting,” she says. “Or be hungry. Ideally both.”`,
           choices: [
-            { label: 'Be hungry with her.', next: 'b', effects: { weight: 14, affection: 2, dependency: 2, hunger: -18 } },
-            { label: 'Be interesting: tell the truth about her.', next: 'c', effects: { affection: 3, acceptance: 3, trust: 1 } },
+            { label: 'Eat with her', next: 'b', effects: { weight: 14, affection: 2, dependency: 2, hunger: -18 } },
+            { label: 'Tell her what you see', next: 'c', effects: { affection: 3, acceptance: 3, trust: 1 } },
           ],
         },
         b: { end: true, prose: ({ woman: w }) => w.stage >= 7 ? 'Courses arrive and vanish. She loosens whatever can be loosened and leans the warm mass of her side into you, public and unbothered. “This is my favorite sport,” she says, licking salt off a thumb. “Stay for the trophy.”' : 'She feeds you one perfect bite and keeps the rest with a pirate’s cheer. Under the table her foot strokes your ankle. You leave with her perfume and a promise of after-hours.' },
@@ -570,15 +570,15 @@ export const sable = {
       id: 'dance',
       title: 'One song',
       cost: 18,
-      blurb: 'The floor, while the floor is still a place she enters.',
+      blurb: 'One song on the floor.',
       start: 'a',
-      locked: (w) => (w.stage > 6 ? 'She retired the fast floor. Ask her for a grind in private or a seat in public.' : null),
+      locked: (w) => (w.stage > 6 ? 'She doesn’t do the fast floor anymore.' : null),
       nodes: {
         a: {
           prose: ({ woman: w }) => `The floor is hot and close. Sable pulls you in. ${w.stage >= 4 ? 'There is more of her against you than the song was built for, belly and breasts a lush collision, her smile sharp about it.' : 'She moves like the club owes her rent, precise, a hand at the back of your neck.'} “Keep up,” she says, already sure you might not.`,
           choices: [
-            { label: 'Keep up.', next: 'b', effects: { affection: 3, acceptance: 2, weight: 4 } },
-            { label: 'Pull her off the floor for air and food.', next: 'c', effects: { trust: 2, weight: 8, dependency: 1, affection: 2 } },
+            { label: 'Keep up', next: 'b', effects: { affection: 3, acceptance: 2, weight: 4 } },
+            { label: 'Get food', next: 'c', effects: { trust: 2, weight: 8, dependency: 1, affection: 2 } },
           ],
         },
         b: { end: true, prose: 'You last the song. She is flushed, heavier in your hands than the first verse, and delighted. In the booth she drinks water and then orders something fried “for the cardio.” The cardio does not resume.' },
@@ -589,7 +589,7 @@ export const sable = {
       id: 'penthouse',
       title: 'Room service',
       cost: 36,
-      blurb: 'Upstairs while upstairs lasts. Later, the room service comes to her.',
+      blurb: 'Room service upstairs.',
       start: 'a',
       locked: () => null,
       nodes: {
@@ -598,8 +598,8 @@ export const sable = {
             ? 'There is no upstairs anymore. Room service is a parade into the back room. Sable, immense on the platform’s cousin chair, waves a hand. “Open everything. I want the lids off and you within reach. In that order.”'
             : 'The penthouse is a dark window and a bed she still claims with ease or with effort. She kicks off her shoes and points at the menu like a queen pointing at a map. “Order as if you intend to ruin me. I’ll correct you if you’re timid.”',
           choices: [
-            { label: 'Order as if you intend to ruin her.', next: 'b', effects: { weight: 18, affection: 3, dependency: 2, hunger: -22, acceptance: 2 } },
-            { label: 'Order modestly and undress her first.', next: 'c', effects: { affection: 3, trust: 2, acceptance: 2, weight: 6 } },
+            { label: 'Order a lot', next: 'b', effects: { weight: 18, affection: 3, dependency: 2, hunger: -22, acceptance: 2 } },
+            { label: 'Undress her first', next: 'c', effects: { affection: 3, trust: 2, acceptance: 2, weight: 6 } },
           ],
         },
         b: { end: true, prose: ({ woman: w }) => w.stage >= 8 ? 'Ruin is a process. She eats until her breath goes thick and her hand, small against the rest of her, pats the high curve in benediction. “Timid men don’t get this view,” she says. “Come here and share the damage.”' : 'Carts empty. She laughs, loose, silk abandoned, a softer line at her waist than the menu planned. You share the last spoon and the window and a kiss that tastes like sauce.' },
@@ -610,15 +610,15 @@ export const sable = {
       id: 'shoot',
       title: 'A private shoot',
       cost: 26,
-      blurb: 'A photographer she trusts. A body she wants on record.',
+      blurb: 'A private photo shoot.',
       start: 'a',
-      locked: (w) => (w.stage < 4 ? 'She says the body isn’t bragging enough yet. Give it a month of dinners.' : null),
+      locked: (w) => (w.stage < 4 ? 'Not yet. She wants to be bigger first.' : null),
       nodes: {
         a: {
           prose: ({ woman: w }) => `The studio is hot bulbs and a seamless sweep. Sable arranges herself — ${w.stage >= 10 ? 'in the reinforced seat, a landscape in black and gold, directing the lens like staff' : w.stage >= 7 ? 'on a wide bench, belly and breasts unapologetic, one hand in her own softness' : 'standing, then sitting, dress honest about every new curve'}. “If you look away I’ll fire you both,” she tells you and the camera.`,
           choices: [
-            { label: 'Fund the rush prints.', next: 'b', effects: { money: -20, affection: 3, acceptance: 4, flag: 'funded' } },
-            { label: 'Get in the frame when she crooks a finger.', next: 'c', effects: { affection: 3, acceptance: 3, trust: 2, dependency: 1 } },
+            { label: 'Pay for the prints', next: 'b', effects: { money: -20, affection: 3, acceptance: 4, flag: 'funded' } },
+            { label: 'Get in the photo', next: 'c', effects: { affection: 3, acceptance: 3, trust: 2, dependency: 1 } },
           ],
         },
         b: { end: true, prose: 'The prints are indecent and exact. She makes you look at each one. In the last, her eyes are on you, not the lens. “Frame that one,” she says. “So you remember this wasn’t a phase. It was a direction.”' },
@@ -629,15 +629,15 @@ export const sable = {
       id: 'immersion',
       title: 'The immersion table',
       cost: 42,
-      blurb: 'A Helix-built table that feeds a reclining body. She booked it.',
+      blurb: 'She booked the immersion table.',
       start: 'a',
-      locked: (w) => (w.stage < 6 ? 'She wants the immersion table once chairs start to argue. Not before. She has standards for her own myth.' : null),
+      locked: (w) => (w.stage < 6 ? 'Not yet. Wait until chairs get tight.' : null),
       nodes: {
         a: {
           prose: 'The immersion table is a glossy black cradle with a caloric line and a ridiculous amount of privacy. Sable has already tipped the tech to leave. “Don’t make it clinical,” she says, settling — a production — into the contour. “Make it a date. The machine can count. You can talk.”',
           choices: [
-            { label: 'Make it a date. Start the line.', next: 'b', effects: { weight: 22, dependency: 3, affection: 3, acceptance: 3, hunger: -20 } },
-            { label: 'Sit with her and go slowly.', next: 'c', effects: { weight: 12, trust: 3, affection: 3, acceptance: 2 } },
+            { label: 'Start feeding her', next: 'b', effects: { weight: 22, dependency: 3, affection: 3, acceptance: 3, hunger: -20 } },
+            { label: 'Go slow', next: 'c', effects: { weight: 12, trust: 3, affection: 3, acceptance: 2 } },
           ],
         },
         b: { end: true, prose: 'The line runs. She eats and drinks what it offers and what you offer, eyes on you, body filling the cradle more honestly by the minute. At the end she is flushed, huge, and hoarse. “Book it again,” she says. “And kiss me before the tech comes back and ruins the myth.”' },
@@ -646,17 +646,17 @@ export const sable = {
     },
     {
       id: 'court',
-      title: 'Holding court',
+      title: 'At her table',
       cost: 12,
-      blurb: 'Late-stage receiving hours. You are not a guest. You are the constant.',
+      blurb: 'You come to her. She doesn’t cross the room.',
       start: 'a',
-      locked: (w) => (w.stage < 9 ? 'She is still mobile enough to come to you. Let her. Court is for later.' : null),
+      locked: (w) => (w.stage < 9 ? 'Not yet. She can still come to you.' : null),
       nodes: {
         a: {
           prose: 'Receiving hours. Two regulars have already paid their compliments and fled to the bar. Sable keeps you when the door shuts, immense, gold ticking with her breath. “Tell me I look like a problem worth having,” she says. “Then choose your service.”',
           choices: [
-            { label: 'Problem worth having. Then a long feeding.', next: 'b', effects: { weight: 16, affection: 3, dependency: 3, acceptance: 3 } },
-            { label: 'Problem worth having. Then quiet care.', next: 'c', effects: { trust: 4, affection: 4, acceptance: 3, dependency: 2 } },
+            { label: 'Feed her', next: 'b', effects: { weight: 16, affection: 3, dependency: 3, acceptance: 3 } },
+            { label: 'Sit with her', next: 'c', effects: { trust: 4, affection: 4, acceptance: 3, dependency: 2 } },
           ],
         },
         b: { end: true, prose: 'You feed her until the compliments are irrelevant. She is glossy and enormous and looking at you like the only guest list that matters. “Dismiss yourself to my bed,” she says. “That’s the whole promotion.”' },

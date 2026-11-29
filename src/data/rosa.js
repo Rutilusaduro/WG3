@@ -15,7 +15,7 @@ export const rosa = {
   metabolism: 6,
   activity: () => 1.2,
   start: { affection: 26, trust: 18, dependency: 16, acceptance: 30 },
-  bio: 'Rosa runs Cazuela, a supper club that smells like chile and orange and the kind of butter people write home about. She is warm, curly, already soft from a life of tasting, and incapable of feeding anyone without feeding herself. She calls you honey when she forgets to be careful. She remembers her mother’s mole by heart and will teach it to you with her hands over yours, which is how she says stay.',
+  bio: 'Rosa runs Cazuela, a supper club that smells like chile and orange and the kind of butter people write home about. She is warm, curly, already soft from a life of tasting, and incapable of feeding anyone without feeding herself. She calls people honey when she forgets to be careful. She remembers her mother’s mole by heart, and teaching it is how she says stay.',
   refuseStrong: 'She puts the vial back in your palm and kisses the knuckle to soften it. “I want the pot, not the needle. If you can’t say it with food, it’s not for my kitchen.”',
   refuseExtreme: '“That thing is for a different kind of hunger.” She shakes her head, curls bouncing. “Ask me when I’ve already said yes with my mouth full. Not before. I’m generous, not careless.”',
   reactions: {
@@ -551,15 +551,15 @@ export const rosa = {
       id: 'market',
       title: 'Market run',
       cost: 14,
-      blurb: 'She shops like a campaign. You carry.',
+      blurb: 'Market run. You carry the bags.',
       start: 'a',
-      locked: (w) => (w.stage > 8 ? 'The aisles are a young woman’s game. She’ll send a list and cook through you.' : null),
+      locked: (w) => (w.stage > 8 ? 'The aisles are too much. She’ll send a list.' : null),
       nodes: {
         a: {
           prose: ({ woman: w }) => `The market is bright and loud. Rosa drives the cart like a captain. ${w.stage >= 6 ? 'She leans into it, belly against the handle, and the aisle makes room or it doesn’t; she comments either way.' : 'She is already soft at the hip and completely sure about cheese.'} “If I pick it up, it’s coming home,” she says. “If you pick it up, it better be good.”`,
           choices: [
-            { label: 'Carry what she picks. Add something rich.', next: 'b', effects: { weight: 10, affection: 3, dependency: 1, acceptance: 1 } },
-            { label: 'Carry, and steal a kiss by the citrus.', next: 'c', effects: { affection: 3, trust: 1, weight: 4 } },
+            { label: 'Add something rich', next: 'b', effects: { weight: 10, affection: 3, dependency: 1, acceptance: 1, hunger: -12 } },
+            { label: 'Kiss her', next: 'c', effects: { affection: 3, trust: 1, weight: 4 } },
           ],
         },
         b: { end: true, prose: 'Home becomes a small feast of things that “needed using.” She eats while she cooks, which is the tell. “You shop like you want to be invited back,” she says. “You’re invited back.”' },
@@ -568,17 +568,17 @@ export const rosa = {
     },
     {
       id: 'lesson',
-      title: 'A lesson with the spoon',
+      title: 'Cooking lesson',
       cost: 0,
-      blurb: 'Her hands over yours. The recipe is not the only thing being taught.',
+      blurb: 'She teaches you a recipe.',
       start: 'a',
-      locked: (w) => (w.stage > 9 ? 'She teaches from the chair now. Same lesson. Less standing. Ask for Sunday at home.' : null),
+      locked: (w) => (w.stage > 9 ? 'She teaches from the chair now. Ask for Sunday.' : null),
       nodes: {
         a: {
           prose: ({ woman: w }) => `The kitchen is hers even when it’s yours. ${w.stage >= 5 ? 'She stands close, then sits on the stool and pulls the bowl to the new reach of her arms, belly a warm wall against your back if you let her crowd you.' : 'She stands behind you, soft front against your back, hands over yours on the spoon.'} “Stir like you mean to feed someone you want alive,” she says.`,
           choices: [
-            { label: 'Learn. Taste every time she tells you.', next: 'b', effects: { weight: 8, trust: 3, affection: 3, flag: 'recipe' } },
-            { label: 'Turn around and kiss the teacher.', next: 'c', effects: { affection: 3, acceptance: 1, weight: 4 } },
+            { label: 'Taste when she says', next: 'b', effects: { weight: 8, trust: 3, affection: 3, flag: 'recipe', hunger: -8 } },
+            { label: 'Kiss her', next: 'c', effects: { affection: 3, acceptance: 1, weight: 4 } },
           ],
         },
         b: { end: true, prose: 'The sauce comes right. She makes you eat a bowl before you get proud. “You can feed me,” she decides. “That’s rarer than people think. Don’t waste it on modesty.”' },
@@ -587,9 +587,9 @@ export const rosa = {
     },
     {
       id: 'tasting',
-      title: 'Tasting menu, her rules',
+      title: 'Tasting menu',
       cost: 30,
-      blurb: 'Either at Cazuela after close or wherever she points.',
+      blurb: 'Tasting after close.',
       start: 'a',
       locked: () => null,
       nodes: {
@@ -598,8 +598,8 @@ export const rosa = {
             ? 'The tasting comes to her. Small plates are a joke she refuses; she has the cooks send the real sizes. “If it’s called a taste it should still count,” Rosa says, immense in the chair. “Sit where I can feed you and see your face.”'
             : 'After close, the dining room is yours. Rosa sets a flight of plates and a larger one for herself without comment, already rounding the table. “Tell the truth,” she says. “I can survive the truth. I cannot survive polite.”',
           choices: [
-            { label: 'Tell the truth. Eat until she is proud.', next: 'b', effects: { weight: 16, affection: 3, dependency: 2, acceptance: 2, hunger: -20 } },
-            { label: 'Tell the truth, and feed her the best bite yourself.', next: 'c', effects: { weight: 12, affection: 4, acceptance: 2, trust: 1 } },
+            { label: 'Eat until she’s proud', next: 'b', effects: { weight: 16, affection: 3, dependency: 2, acceptance: 2, hunger: -20 } },
+            { label: 'Feed her the best bite', next: 'c', effects: { weight: 12, affection: 4, acceptance: 2, trust: 1, hunger: -8 } },
           ],
         },
         b: { end: true, prose: 'She glows when you know what’s missing and when you know what’s perfect. Somewhere in the third plate her foot, or her knee, or the warm press of her leg finds you. “You can come to every close,” she says. “That’s a dangerous offer. Take it.”' },
@@ -610,15 +610,15 @@ export const rosa = {
       id: 'sunday',
       title: 'Sunday pot',
       cost: 8,
-      blurb: 'The family recipe. You stir. She decides what family means.',
+      blurb: 'Sunday dinner. Family recipe.',
       start: 'a',
       locked: () => null,
       nodes: {
         a: {
           prose: ({ woman: w }) => `Sunday, no service. ${w.stage >= 9 ? 'The pot is on a low burner she can reach from the chair, and you are the legs and the long stir.' : w.stage >= 5 ? 'She sits more than she used to and still runs the spoon, belly against the counter when she leans in to smell.' : 'She stands hip to hip with you, already tasting, already smiling.'} “This is my mother’s,” Rosa says. “Don’t rush it. Don’t leave.”`,
           choices: [
-            { label: 'Stay and eat until the pot is a memory.', next: 'b', effects: { weight: 14, affection: 3, dependency: 2, flag: 'recipe', trust: 2 } },
-            { label: 'Stay, and ask for the story more than the seconds.', next: 'c', effects: { trust: 4, affection: 3, weight: 6, flag: 'recipe' } },
+            { label: 'Eat the pot', next: 'b', effects: { weight: 14, affection: 3, dependency: 2, flag: 'recipe', trust: 2, hunger: -16 } },
+            { label: 'Ask for the story', next: 'c', effects: { trust: 4, affection: 3, weight: 6, flag: 'recipe' } },
           ],
         },
         b: { end: true, prose: 'The pot becomes a memory in the best way. She is full and soft against you and a little hoarse from talking. “You’re in the recipe now,” she says. “Don’t make me write it down. Just show up next Sunday.”' },
@@ -627,17 +627,17 @@ export const rosa = {
     },
     {
       id: 'catering',
-      title: 'A catering that gets away',
+      title: 'Catering job',
       cost: 16,
-      blurb: 'A job, a van, and the way she eats when no diner is watching.',
+      blurb: 'A catering job in the van.',
       start: 'a',
-      locked: (w) => (w.stage > 7 ? 'She sends the crew. Her body stays with the restaurant, and with you.' : null),
+      locked: (w) => (w.stage > 7 ? 'She sends the crew. She stays put.' : null),
       nodes: {
         a: {
-          prose: ({ woman: w }) => `The catering kitchen is hot and temporary. Rosa is in charge and also, between trays, a woman with a fork. ${w.stage >= 5 ? 'She sits on a cooler that complains and eats the end of the meat like a secret she’s done keeping.' : 'She moves fast, softer than the apron, stealing a bite and your attention.'} “Don’t look at the client,” she says. “Look at me. I’m the one who needs a partner in crime.”`,
+          prose: ({ woman: w }) => `The catering kitchen is hot and temporary. {worn} Rosa is in charge and also, between trays, a woman with a fork. ${w.stage >= 5 ? 'She sits on a cooler that complains and eats the end of the meat like a secret she’s done keeping.' : 'She moves fast, stealing a bite and your attention.'} “Don’t look at the client,” she says. “Look at me. I’m the one who needs a partner in crime.”`,
           choices: [
-            { label: 'Be the partner. Eat the evidence.', next: 'b', effects: { weight: 12, affection: 3, dependency: 2, acceptance: 1 } },
-            { label: 'Run the trays so she can sit.', next: 'c', effects: { trust: 3, affection: 3, weight: 6 } },
+            { label: 'Eat with her', next: 'b', effects: { weight: 12, affection: 3, dependency: 2, acceptance: 1, hunger: -12 } },
+            { label: 'Run the trays', next: 'c', effects: { trust: 3, affection: 3, weight: 6 } },
           ],
         },
         b: { end: true, prose: 'The client gets a perfect tray. You get sauce on your mouth and her laugh in the van. “Crime,” she says, pleased, thigh against yours. “We’ll do it again. Bring a bigger cooler. For sitting, not for ice.”' },
@@ -646,19 +646,19 @@ export const rosa = {
     },
     {
       id: 'throne',
-      title: 'Kitchen throne',
+      title: 'She stays in the chair',
       cost: 0,
-      blurb: 'Late: the chair, the tray, her voice, your hands.',
+      blurb: 'She stays seated. You bring the food.',
       start: 'a',
-      locked: (w) => (w.stage < 6 ? 'She is still on her feet. Let her run the line before you build her a throne.' : null),
+      locked: (w) => (w.stage < 6 ? 'She’s still on her feet.' : null),
       nodes: {
         a: {
           prose: ({ woman: w }) => w.stage >= 11
             ? 'The throne is the bed and she is radiant in it, directing you with a spoon like a scepter. “Prep, then you sit,” Rosa says. “I didn’t reorganize a life so you could hover in the door like a waiter.”'
             : 'Her chair is set where the pass used to be. She is massive or getting there, terracotta, utterly at home. “Bring the bowl,” she says. “Then bring yourself. The chair has a side for you if we believe in physics.”',
           choices: [
-            { label: 'Believe in physics. Feed her.', next: 'b', effects: { weight: 16, affection: 3, dependency: 3, acceptance: 3 } },
-            { label: 'Believe in her. Do the care, then the meal.', next: 'c', effects: { trust: 4, affection: 4, acceptance: 3, dependency: 2, weight: 6 } },
+            { label: 'Feed her', next: 'b', effects: { weight: 16, affection: 3, dependency: 3, acceptance: 3, hunger: -18 } },
+            { label: 'Take care of her, then eat', next: 'c', effects: { trust: 4, affection: 4, acceptance: 3, dependency: 2, weight: 6 } },
           ],
         },
         b: { end: true, prose: 'Physics holds. She eats, you fit yourself against her side, and the kitchen goes quiet in the good way. “Throne’s a joke,” she says, softer. “The staying isn’t. Stay.”' },

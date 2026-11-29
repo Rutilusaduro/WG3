@@ -1,35 +1,60 @@
 import { WOMEN } from '../data/index.js';
-import { computeGain } from '../game/engine.js';
-import { fitOf, rateNames } from '../game/selectors.js';
+import { PHASE_LABEL } from '../game/constants.js';
+import { computeGain, districtView, nightLine } from '../game/engine.js';
 import { tableLock } from '../data/table.js';
 import { Portrait } from './Portrait.jsx';
 import { MassLine, StageTrack } from './Bars.jsx';
 
-export function Home({ state, onGo, onShift, onTable, onNewGame, onImport, onExport }) {
+export function Home({ state, onGo, onWork, onTable, onNewGame, onImport, onExport }) {
   const lock = tableLock(state);
+  const district = districtView(state);
   return (
     <main className="home">
       <section className="lede-block">
         <p className="kicker">River district</p>
-        <h2>The day is yours. The night is everybody’s.</h2>
+        <h2>Today</h2>
         <p>
-          Ending the day feeds no one by hand. It still moves all five — hunger, habit, whatever Helix left in the air. Drift tonight is only a forecast.
+          Go to Places to meet someone. This list is only people you already know. Ending the day does not feed a stranger.
         </p>
+        <div className="slot-row">
+          {['morning', 'afternoon', 'evening'].map((slot) => {
+            const payload = state.daily.slots?.[slot];
+            const text = !payload
+              ? 'Open'
+              : payload.kind === 'work'
+                ? `Work · ${payload.track || 'shift'}`
+                : payload.womanId
+                  ? `${payload.kind} · ${payload.womanId}`
+                  : payload.kind;
+            return (
+              <p key={slot} className="slot-label" data-testid={`slot-${slot}`}>
+                <strong>{slot}</strong>
+                {text}
+              </p>
+            );
+          })}
+        </div>
         <div className="row wrap">
-          <button type="button" onClick={onShift} disabled={state.daily.shift}>
-            {state.daily.shift ? 'Shift done' : 'Remote shift +§28'}
-          </button>
+          <button type="button" data-testid="work" onClick={onWork}>Work</button>
           <button type="button" onClick={onTable} disabled={!!lock} data-testid="long-table">
-            The long table · §25
+            Cook dinner · §25
           </button>
         </div>
         {lock && <p className="reason">{lock}</p>}
       </section>
+      {district.level > 0 && (
+        <article className="paper slim" data-testid="district">
+          <p className="kicker">The district</p>
+          <h3>Nessa Quill, 34 · {district.town.anchor.stage} of 16</h3>
+          {district.accommodations.map((row) => (
+            <p key={row.id}>{row.text}</p>
+          ))}
+        </article>
+      )}
       <div className="roster">
-        {WOMEN.map((def) => {
+        {WOMEN.filter((def) => state.women[def.id].phase !== 'unknown').map((def) => {
           const woman = state.women[def.id];
-          const drift = computeGain(state, def.id).gain;
-          const rates = rateNames(state, woman);
+          const line = nightLine(computeGain(state, def.id));
           return (
             <button
               type="button"
@@ -43,15 +68,22 @@ export function Home({ state, onGo, onShift, onTable, onNewGame, onImport, onExp
               <div>
                 <p className="kicker">{def.role}</p>
                 <h3>{def.name}, {def.age}</h3>
+                <p className="phase">{PHASE_LABEL[woman.phase] || woman.phase}</p>
                 <MassLine def={def} woman={woman} />
                 <StageTrack stage={woman.stage} />
-                <p className="fit">{fitOf(woman)}</p>
-                <p className="drift">If you do nothing else: about +{drift} tonight.{rates.length ? ` ${rates.join(' · ')}` : ''}</p>
+                <p className="drift">{line}</p>
               </div>
             </button>
           );
         })}
       </div>
+      {WOMEN.every((def) => state.women[def.id].phase === 'unknown') && (
+        <article className="paper slim">
+          <p className="kicker">Roster</p>
+          <h3>No one yet</h3>
+          <p>Nobody yet. Open Places and walk into where someone works.</p>
+        </article>
+      )}
       <section className="system">
         <p className="kicker">On this device</p>
         <div className="row wrap">

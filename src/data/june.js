@@ -15,7 +15,7 @@ export const june = {
   metabolism: 5,
   activity: (stage) => (stage <= 4 ? 0.55 : stage <= 7 ? 0.95 : stage <= 9 ? 1.25 : 1.5),
   start: { affection: 14, trust: 18, dependency: 3, acceptance: 6 },
-  bio: 'June Hale keeps the ridge trail and the river gate and a truck that smells like cedar. She is sun-browned, blunt, and built for distance, with a buzzed undercut she does herself and a flannel that has survived three winters. She likes you in the specific way of someone who shows up when the weather turns. She does not like being fussed over. The fuss is going to become necessary, and she will hate that, and then she will ask.',
+  bio: 'June Hale keeps the ridge trail and the river gate and a truck that smells like cedar. She is sun-browned, blunt, and built for distance, with a buzzed undercut she does herself and a flannel that has survived three winters. She does not like being fussed over. Help, if it ever happens, will have to sound like a work order.',
   refuseStrong: '“No.” She puts the vial back in your pocket like a piece of trash she is recycling politely. “I’m not a pen. Don’t write on me. Cook, if you want to be in my day.”',
   refuseExtreme: 'She looks at the rig the way she looks at a unsafe bridge. “That’s a fall. I’m not jumping because you’re curious. Earn it or drop it.”',
   reactions: {
@@ -549,17 +549,17 @@ export const june = {
   dates: [
     {
       id: 'ridge',
-      title: 'The ridge while it lasts',
+      title: 'Ridge hike',
       cost: 6,
-      blurb: 'Mud, a view, and the pace she sets.',
+      blurb: 'A hike. She sets the pace.',
       start: 'a',
-      locked: (w) => (w.stage > 5 ? 'The ridge is a closure she feels in her knees. Ask her for the flat path or the porch.' : null),
+      locked: (w) => (w.stage > 5 ? 'The ridge is too hard now. Try the porch.' : null),
       nodes: {
         a: {
-          prose: ({ woman: w }) => `The trailhead smells like wet cedar. June hands you the spare water. ${w.stage >= 4 ? 'She is thicker in the greens, a belly starting under the belt, and she sets a pace that admits it without comment.' : w.stage >= 2 ? 'The belt is on a newer notch and she walks like she can outrun the fact.' : 'She is all stride and sun, already ten feet ahead and pretending not to check that you followed.'} “Keep up,” she says. “Or don’t. The view doesn’t need you. I might.”`,
+          prose: ({ woman: w }) => `The trailhead smells like wet cedar. {worn} June hands you the spare water. ${w.stage >= 4 ? 'She sets a pace that admits the body she brought, without comment.' : w.stage >= 2 ? 'She walks like she can outrun the fact of the last month.' : 'She is all stride and sun, already ten feet ahead and pretending not to check that you followed.'} “Keep up,” she says. “Or don’t. The view doesn’t need you. I might.”`,
           choices: [
-            { label: 'Keep up and share your food at the top.', next: 'b', effects: { weight: 6, affection: 2, trust: 2 } },
-            { label: 'Ask to turn around when her breath goes.', next: 'c', effects: { trust: 3, affection: 2, acceptance: 1 } },
+            { label: 'Share your food', next: 'b', effects: W(6, { affection: 2, trust: 2 }) },
+            { label: 'Turn around', next: 'c', effects: { trust: 3, affection: 2, acceptance: 1 } },
           ],
         },
         b: { end: true, prose: 'At the top she eats more than she planned and looks angry about the view’s beauty and her own hunger, which means she is happy. The walk down is slower. She lets your hand bump hers and calls it balance.' },
@@ -572,13 +572,13 @@ export const june = {
       cost: 12,
       blurb: 'A flat shore, a cooler, no audience.',
       start: 'a',
-      locked: (w) => (w.stage > 8 ? 'The shore path is too much. She will sit with a picture of the lake and a real meal instead.' : null),
+      locked: (w) => (w.stage > 8 ? 'The shore path is too much now.' : null),
       nodes: {
         a: {
           prose: ({ woman: w }) => `The lake is gray-green and empty. ${w.stage >= 6 ? 'June takes the wide corner of the blanket and still overflows it, belly on her thighs, boots off, pretending the sit was casual.' : w.stage >= 3 ? 'She sits harder than she used to and the blanket shifts. She dares you to mention it.' : 'She skips a stone badly on purpose to make you laugh.'} “If you packed salads only, I’m leaving you for the geese.”`,
           choices: [
-            { label: 'Open a cooler that could offend a goose.', next: 'b', effects: { weight: 12, affection: 3, dependency: 1, hunger: -16 } },
-            { label: 'Swim, or wade, and don’t count anything.', next: 'c', effects: { trust: 2, affection: 3, acceptance: 1 } },
+            { label: 'Open the cooler', next: 'b', effects: { weight: 12, affection: 3, dependency: 1, hunger: -16 } },
+            { label: 'Get in the water', next: 'c', effects: { trust: 2, affection: 3, acceptance: 1 } },
           ],
         },
         b: { end: true, prose: ({ woman: w }) => w.stage >= 5 ? 'She eats until the waistband is a rumor and then lies back, one arm over her eyes, stomach rising. “Don’t talk,” she says, content. “Just sit where I can find you.”' : 'The cooler survives, barely. She gets drowsy and honest and puts her head on your pack. “This is a good use of a day off,” she mutters. “Don’t upgrade it to a brand.”' },
@@ -589,7 +589,7 @@ export const june = {
       id: 'cabin',
       title: 'Cabin night',
       cost: 0,
-      blurb: 'Her stove, your job to not narrate it.',
+      blurb: 'Dinner at her stove.',
       start: 'a',
       locked: () => null,
       nodes: {
@@ -600,8 +600,8 @@ export const june = {
             ? 'She takes the wide chair and lets you cook, which is trust. The greens are open. Her stomach eases out as the kitchen warms. “Don’t make it pretty,” she says. “Make it a lot.”'
             : 'She has the stove already going, competent, a little shy about wanting you in the room. “Sit. Or chop. Don’t hover.”',
           choices: [
-            { label: 'Make it a lot.', next: 'b', effects: { weight: 14, affection: 3, dependency: 2, acceptance: 1, hunger: -18 } },
-            { label: 'Cook and then rub whatever the day hurt.', next: 'c', effects: { trust: 3, affection: 3, acceptance: 2, weight: 4 } },
+            { label: 'Cook a lot', next: 'b', effects: { weight: 14, affection: 3, dependency: 2, acceptance: 1, hunger: -18 } },
+            { label: 'Cook, then rub her back', next: 'c', effects: { trust: 3, affection: 3, acceptance: 2, weight: 4 } },
           ],
         },
         b: { end: true, prose: 'A lot turns out to be the correct amount. She eats until her words get simple, which is how you know she’s safe. “Stay,” she says. “The door sticks. That’s the excuse. The reason is the other thing.”' },
@@ -612,15 +612,15 @@ export const june = {
       id: 'supply',
       title: 'Supply run',
       cost: 10,
-      blurb: 'The big store, a cart, her rules.',
+      blurb: 'Grocery run. She has a list.',
       start: 'a',
-      locked: (w) => (w.stage > 9 ? 'The store is aisles and standing. She sends a list. You can still cook it at her place.' : null),
+      locked: (w) => (w.stage > 9 ? 'Too much standing. She’ll send a list.' : null),
       nodes: {
         a: {
-          prose: ({ woman: w }) => `Fluorescent light, a cart. June drives it like a truck. ${w.stage >= 7 ? 'She leans on it more than she steers it, breath even, belly brushing the handle, daring the aisle to comment.' : w.stage >= 4 ? 'The greens are tight and she keeps the cart close, a shield and a support.' : 'She moves fast, annoyed at displays, throwing in more food than the list.'} “If I want it, it’s on the list,” she says. “The list is oral.”`,
+          prose: ({ woman: w }) => `Fluorescent light, a cart. {worn} June drives it like a truck. ${w.stage >= 7 ? 'She leans on it more than she steers it, breath even, belly brushing the handle, daring the aisle to comment.' : w.stage >= 4 ? 'She keeps the cart close, a shield and a support.' : 'She moves fast, annoyed at displays, throwing in more food than the list.'} “If I want it, it’s on the list,” she says. “The list is oral.”`,
           choices: [
-            { label: 'Follow the oral list without commentary.', next: 'b', effects: { weight: 8, trust: 2, affection: 2, dependency: 1 } },
-            { label: 'Add treats and take the lecture.', next: 'c', effects: { weight: 12, affection: 2, acceptance: 2, dependency: 2 } },
+            { label: 'Follow her list', next: 'b', effects: { weight: 8, trust: 2, affection: 2, dependency: 1 } },
+            { label: 'Add treats', next: 'c', effects: { weight: 12, affection: 2, acceptance: 2, dependency: 2, hunger: -8 } },
           ],
         },
         b: { end: true, prose: 'You don’t comment. In the truck she looks almost startled by the lack of a fight. “You’re learning,” she says, and puts a hand on your knee for three whole seconds.' },
@@ -631,17 +631,17 @@ export const june = {
       id: 'porch',
       title: 'Porch sitting',
       cost: 0,
-      blurb: 'A chair, weather, and no trail to fail.',
+      blurb: 'Sit on the porch.',
       start: 'a',
-      locked: (w) => (w.stage < 6 ? 'She’ll want a trail before she wants a porch. Walk with her first.' : null),
+      locked: (w) => (w.stage < 6 ? 'Walk with her first.' : null),
       nodes: {
         a: {
           prose: ({ woman: w }) => w.stage >= 9
             ? 'You help her out to the porch chair, a transfer with weather in it. She settles, massive, green fleece open, and looks at the trees like an equal. “Sit. The other chair’s for you. I checked.”'
             : 'The porch boards complain in a friendly way. June takes the wide chair, plump or fat or heading there, and nods at the empty one. “That’s yours. I don’t do balconies. I do this.”',
           choices: [
-            { label: 'Sit and share a heavy snack.', next: 'b', effects: { weight: 10, affection: 3, acceptance: 2, dependency: 1 } },
-            { label: 'Sit and let the quiet be the date.', next: 'c', effects: { trust: 3, affection: 3 } },
+            { label: 'Share a snack', next: 'b', effects: { weight: 10, affection: 3, acceptance: 2, dependency: 1, hunger: -14 } },
+            { label: 'Sit quietly', next: 'c', effects: { trust: 3, affection: 3 } },
           ],
         },
         b: { end: true, prose: 'The snack becomes dinner. She doesn’t apologize. The trees get darker and her shoulder, or the warm side of her, finds you. “This counts,” she says. “Write that nowhere.”' },
@@ -650,17 +650,17 @@ export const june = {
     },
     {
       id: 'transfer',
-      title: 'A cared-for day',
+      title: 'Day at the cabin',
       cost: 0,
-      blurb: 'Late-stage: the day is the cabin and your hands.',
+      blurb: 'You go to her. She doesn’t have to travel.',
       start: 'a',
-      locked: (w) => (w.stage < 9 ? 'She can still meet you in the world. Don’t put her in a care day early.' : null),
+      locked: (w) => (w.stage < 9 ? 'She can still meet you out.' : null),
       nodes: {
         a: {
           prose: 'No outing. June is in the chair or the bed, and the date is whether you can be in the room without making it a clinic. She watches you hang your coat. “Water, food, the left fold, and a story about outside, in whatever order you can do without fuss.”',
           choices: [
-            { label: 'All four, food heaviest.', next: 'b', effects: { weight: 16, affection: 3, dependency: 3, acceptance: 3, trust: 2 } },
-            { label: 'All four, care heaviest.', next: 'c', effects: { trust: 4, affection: 4, acceptance: 3, dependency: 2 } },
+            { label: 'Food first', next: 'b', effects: { weight: 16, affection: 3, dependency: 3, acceptance: 3, trust: 2, hunger: -18 } },
+            { label: 'Care first', next: 'c', effects: { trust: 4, affection: 4, acceptance: 3, dependency: 2 } },
           ],
         },
         b: { end: true, prose: 'You feed her until the story and the food get tangled. She is full, huge, and looking at you without armor. “That’s a day,” she says. “I’ll take another one. Not identical. Close.”' },

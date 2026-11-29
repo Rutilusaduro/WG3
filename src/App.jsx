@@ -2,33 +2,56 @@ import { useEffect, useState } from 'react';
 import { Chrome } from './components/Chrome.jsx';
 import { Clinic } from './components/Clinic.jsx';
 import { Home } from './components/Home.jsx';
+import { Household } from './components/Household.jsx';
 import { Inventory } from './components/Inventory.jsx';
 import { Phone } from './components/Phone.jsx';
 import { Queue } from './components/Queue.jsx';
+import { Rites } from './components/Rites.jsx';
 import { Scene } from './components/Scene.jsx';
 import { Status } from './components/Status.jsx';
+import { Map } from './components/Map.jsx';
+import { Wardrobe } from './components/Wardrobe.jsx';
+import { Work } from './components/Work.jsx';
 import { Intro, Title } from './components/Title.jsx';
 import { Visit } from './components/Visit.jsx';
 import {
   activateBadge,
   advanceDay,
   advanceQueue,
+  askOut,
+  breakUp,
+  buyGarment,
+  commissionGarment,
   buyItem,
   cancelProgram,
+  equipGarment,
   chooseScene,
   enroll,
   finishScene,
+  giveGift,
   go,
+  openMoveIn,
   newGame,
   normalize,
   openCare,
   openDate,
   openEvent,
+  openFair,
+  openGesture,
   openIntimacy,
+  openLook,
+  openPlace,
   openTable,
   openTalk,
+  proposeDating,
+  proposePartner,
   replyToText,
   resolveQueueChoice,
+  returnScene,
+  buyTech,
+  castRite,
+  openDeepPersistence,
+  takeGrant,
   takeShift,
   useItem,
 } from './game/engine.js';
@@ -95,11 +118,19 @@ export default function App() {
         <p className="banner" role="status">{error || warning}</p>
       )}
       {mode === 'intro' && <Intro name={state.playerName} onBegin={() => commit(go(state, 'home'))} />}
+      {mode === 'map' && (
+        <Map
+          state={state}
+          onPlace={(placeId, nodeId) => commit(openPlace(state, placeId, nodeId || null))}
+          onReturn={(id) => commit(returnScene(state, id))}
+          onFair={() => commit(openFair(state))}
+        />
+      )}
       {mode === 'home' && (
         <Home
           state={state}
           onGo={(next, womanId) => commit(go(state, next, womanId))}
-          onShift={() => commit(takeShift(state))}
+          onWork={() => commit(go(state, 'work'))}
           onTable={() => commit(openTable(state))}
           onExport={() => {
             const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -128,6 +159,14 @@ export default function App() {
           }}
         />
       )}
+      {mode === 'work' && (
+        <Work
+          state={state}
+          onBack={() => commit(go(state, 'home'))}
+          onShift={(track, slot, variant) => commit(takeShift(state, track, slot, variant))}
+          onGrant={() => commit(takeGrant(state))}
+        />
+      )}
       {mode === 'visit' && (
         <Visit
           state={state}
@@ -138,6 +177,24 @@ export default function App() {
           onEvent={(id) => commit(openEvent(state, id))}
           onDate={(id, dateId) => commit(openDate(state, id, dateId))}
           onFeed={(id) => commit(go(state, 'supplies', id))}
+          onAsk={(id) => commit(askOut(state, id))}
+          onGesture={(id, gestureId) => commit(openGesture(state, id, gestureId))}
+          onDating={(id) => commit(proposeDating(state, id))}
+          onPartner={(id) => commit(proposePartner(state, id))}
+          onBreak={(id) => commit(breakUp(state, id))}
+          onGift={(id) => commit(giveGift(state, id))}
+          onWardrobe={(id) => commit(go({ ...state, ui: { ...state.ui, womanId: id } }, 'wardrobe', id))}
+          onLook={(id) => commit(openLook(state, id))}
+          onMoveIn={(id) => commit(openMoveIn(state, id))}
+        />
+      )}
+      {mode === 'wardrobe' && (
+        <Wardrobe
+          state={state}
+          onBack={() => commit(go(state, state.ui.womanId ? 'visit' : 'clinic', state.ui.womanId))}
+          onBuy={(womanId, garmentId) => commit(buyGarment(state, womanId, garmentId))}
+          onEquip={(womanId, garmentId) => commit(equipGarment(state, womanId, garmentId))}
+          onCommission={(womanId) => commit(commissionGarment(state, womanId))}
         />
       )}
       {mode === 'scene' && (
@@ -154,6 +211,13 @@ export default function App() {
           onChoose={(index) => commit(resolveQueueChoice(state, index))}
         />
       )}
+      {mode === 'rites' && (
+        <Rites
+          state={state}
+          onBack={() => commit(go(state, 'home'))}
+          onCast={(riteId, womanId) => commit(castRite(state, riteId, womanId))}
+        />
+      )}
       {mode === 'clinic' && (
         <Clinic
           state={state}
@@ -161,10 +225,14 @@ export default function App() {
           onTour={() => commit(activateBadge(state))}
           onEnroll={(id) => commit(enroll(state, id))}
           onCancel={(id) => commit(cancelProgram(state, id))}
+          onTech={(id) => commit(buyTech(state, id))}
+          onDeep={(id) => commit(openDeepPersistence(state, id))}
+          onWardrobe={() => commit(go(state, 'wardrobe'))}
         />
       )}
       {mode === 'supplies' && <Inventory state={state} onUse={(womanId, itemId) => commit(useItem(state, womanId, itemId))} />}
       {mode === 'phone' && <Phone state={state} onReply={(id, kind) => commit(replyToText(state, id, kind))} />}
+      {mode === 'household' && <Household state={state} />}
       {mode === 'status' && <Status state={state} />}
     </div>
   );

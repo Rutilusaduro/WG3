@@ -46,7 +46,7 @@ export const ITEMS = [
       hunger: -8,
       trust: 2,
       dependency: -4,
-      rate: { name: 'Stillpoint', mult: 0.55, days: 4 },
+      rate: { name: 'Stillpoint', suppress: true, days: 4 },
     },
   },
   {
@@ -74,7 +74,7 @@ export const ITEMS = [
       weight: 8,
       hunger: 24,
       dependency: 3,
-      rate: { name: 'Spike', mult: 1.55, days: 3 },
+      rate: { name: 'Spike', mult: 1.55, flat: 3, days: 3 },
     },
   },
   {
@@ -92,7 +92,7 @@ export const ITEMS = [
       hunger: 12,
       dependency: 4,
       acceptance: 1,
-      rate: { name: 'Keel', mult: 1.85, days: 3 },
+      rate: { name: 'Keel', mult: 1.5, flat: 4, days: 3 },
     },
   },
   {
@@ -128,7 +128,7 @@ export const ITEMS = [
     intensity: 'mild',
     countsAsFeed: false,
     blurb: 'A fitting with Helix’s garment loft. They measure what no longer fits and build something that does.',
-    effects: { acceptance: 14, affection: 3, trust: 2, flag: 'refitted' },
+    effects: {},
   },
   {
     id: 'sling',
@@ -154,7 +154,7 @@ export const ITEMS = [
     cooldownDays: 4,
     blurb: 'A diffuser for the apartment. For four days everyone who sleeps in your orbit keeps a little more of what they eat.',
     effects: {
-      globalRate: { name: 'Room bloom', mult: 1.22, days: 4 },
+      globalRate: { name: 'Room bloom', flat: 2, days: 4 },
     },
   },
 ];

@@ -1,6 +1,8 @@
+import { STAGE_COUNT } from '../data/meta.js';
+
 export function Portrait({ def, stage = 1, size = 'lg' }) {
-  const safe = Math.min(12, Math.max(1, stage));
-  const t = (safe - 1) / 11;
+  const safe = Math.min(STAGE_COUNT, Math.max(1, stage));
+  const t = (safe - 1) / (STAGE_COUNT - 1);
   const seated = safe >= 8;
   const bed = safe >= 11;
   const width = size === 'sm' ? 86 : 176;
@@ -15,7 +17,7 @@ export function Portrait({ def, stage = 1, size = 'lg' }) {
   return (
     <figure className={`portrait portrait-${size}`} style={{ '--accent': def.accent }} aria-hidden="true">
       <svg viewBox="0 0 220 300" width={width} role="img">
-        <title>{`${def.name}, ${safe} of 12`}</title>
+        <title>{`${def.name}, ${safe} of ${STAGE_COUNT}`}</title>
         <rect x="8" y="8" width="204" height="284" rx="28" fill="#3a2c28" />
         <rect x="18" y="18" width="184" height="264" rx="22" fill={def.accent} opacity="0.28" />
         {bed && <rect x="28" y="168" width="164" height="92" rx="18" fill="#3a2c28" />}

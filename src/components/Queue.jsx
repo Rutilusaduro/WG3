@@ -13,8 +13,11 @@ export function Queue({ state, onContinue, onChoose }) {
       <main className="scene-screen">
         <article className="paper">
           <p className="kicker">Morning · Day {report.day}</p>
-          <h2>While you slept, the city kept eating.</h2>
-          <p className="lede">Stipend §{report.income}. You hold §{report.money}.</p>
+          <h2>{report.lines.some((line) => line.gain > 0) ? 'Someone gained weight overnight.' : 'Morning. No weight change.'}</h2>
+          {report.income > 0 && <p className="lede">Stipend §{report.income}. You hold §{report.money}.</p>}
+          {!report.income && <p className="lede">You hold §{report.money}.</p>}
+          {report.weather && <p>{report.weather}</p>}
+          {report.town && <p data-testid="morning-ticker">{report.town}</p>}
           <ul className="report">
             {report.lines.map((line) => {
               const def = byId[line.womanId];
@@ -23,7 +26,8 @@ export function Queue({ state, onContinue, onChoose }) {
                   <Portrait def={def} stage={line.stage} size="sm" />
                   <div>
                     <strong>{line.name}</strong>
-                    <span> +{line.gain} · {stageName(line.stage)}</span>
+                    <span> {line.sentence || `+${line.gain}`} · {stageName(line.stage)}</span>
+                    {line.sensor && <p>{line.sensor}</p>}
                     {line.crossed?.length > 0 && <em> Crossed into {line.crossed.map(stageName).join(', ')}.</em>}
                     {line.meal && <em> She kept the meal you promised.</em>}
                     {line.absence && <em> Your absence nicked her affection.</em>}
@@ -34,7 +38,7 @@ export function Queue({ state, onContinue, onChoose }) {
             })}
           </ul>
           <button type="button" className="primary" data-testid="morning-continue" onClick={onContinue}>
-            Continue the morning
+            Continue
           </button>
         </article>
       </main>
@@ -48,7 +52,7 @@ export function Queue({ state, onContinue, onChoose }) {
         <div className="scene-head">
           {def && <Portrait def={def} stage={stage} size="sm" />}
           <div>
-            <p className="kicker">{def ? def.name : 'The apartment'}</p>
+            <p className="kicker">{view.kicker || (def ? def.name : 'The apartment')}</p>
             <h2>{view.title}</h2>
           </div>
         </div>
