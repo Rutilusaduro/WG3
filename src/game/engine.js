@@ -638,7 +638,11 @@ function applyGlobal(state, effects = {}, womanId = null) {
   if (effects.polyDecline) bonds = { ...bonds, polyDeclined: true };
   if (effects.exclusive && womanId) bonds = { ...bonds, exclusiveId: womanId };
   if (effects.clearExclusive && womanId && bonds.exclusiveId === womanId) bonds = { ...bonds, exclusiveId: null };
-  let next = { ...state, money, inventory, globalRates, clinicTier, spentAtClinic, journal, daily, bonds };
+  let town = state.town;
+  if (effects.townFace) {
+    town = { ...(town || defaultTown()), faces: { ...(town?.faces || {}), [effects.townFace]: state.day } };
+  }
+  let next = { ...state, money, inventory, globalRates, clinicTier, spentAtClinic, journal, daily, bonds, town };
   if (effects.grantBadge && (next.clinicTier || 0) < 1) next = applyBadge(next);
   return next;
 }
@@ -1868,9 +1872,20 @@ function openTram(state) {
   };
   const level = districtLevel(next.tech?.unlocked || []);
   const stage = next.town?.crowd || 1;
+  const faces = next.town?.faces || {};
   const stuck = stage >= 8;
-  const follow = { ...tramFollow(level, stage), effects: {} };
-  const companions = tramCompanions(level, stage).map((choice) => ({ ...choice, effects: {} }));
+  const remembered = (choice) => {
+    const again = faces[choice.who] == null
+      ? ''
+      : {
+          helen: 'Helen Cho does not ask who you are. ',
+          marisol: 'Marisol Peck does not offer a new refusal. The old one stands. ',
+          ruth: 'Ruth Adeyemi does not remeasure the distance. ',
+        }[choice.who] || '';
+    return { ...choice, effects: { townFace: choice.who }, reply: `${again}${choice.reply}` };
+  };
+  const follow = remembered(tramFollow(level, stage));
+  const companions = tramCompanions(level, stage).map(remembered);
   return {
     state: {
       ...next,
@@ -1881,7 +1896,7 @@ function openTram(state) {
         scene: {
           kind: 'town',
           title: 'The tram stop',
-          prose: tramView(level, stage),
+          prose: tramView(level, stage, faces),
           choices: stuck
             ? [
                 { label: 'Wait until she asks.', effects: {}, reply: 'You wait. Petra gets a hand from the woman behind her, who is the same width, and the bar finally gives. She does not thank the machine.' },

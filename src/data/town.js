@@ -37,7 +37,7 @@ export function stepTown(town, level, day, { tick = true } = {}) {
   if (tick && level > 0 && day % Math.max(2, 6 - level) === 0 && stage < cap) stage += 1;
   if (stage > 16) stage = 16;
   const crowd = Math.max(1, stage <= 2 ? 1 : stage - 1);
-  return { anchor: { ...ANCHOR, stage }, crowd };
+  return { anchor: { ...ANCHOR, stage }, crowd, faces: base.faces || {} };
 }
 
 const HEADLINES = [
@@ -81,7 +81,16 @@ export function crowdLine(stage) {
   return 'Every adult woman on the street is vast. The ordinance is no longer a rumor. The street was rebuilt around them.';
 }
 
-export function tramView(level, stage) {
+export function tramMemory(faces) {
+  if (!faces) return '';
+  const lines = [];
+  if (faces.helen != null) lines.push('Helen Cho has seen you past the platform. She does not restart the introduction.');
+  if (faces.marisol != null) lines.push('Marisol Peck clocks you and looks away, the way she did last time.');
+  if (faces.ruth != null) lines.push('Ruth Adeyemi knows the distance you keep. She does not teach it again.');
+  return lines.join(' ');
+}
+
+export function tramView(level, stage, faces) {
   const body = stage >= 14
     ? 'Petra Lang is 41 and the turnstile is a formality she no longer fits, ordinance or not. The coat is a drape. Her belly leads. Thighs meet the posts on both sides. She stops because the bar, even widened, meets her and stays. One hand braces the post. The other rests on the swell. The queue behind her is women of the same measure, waiting without pretending this is unusual.'
     : stage >= 8
@@ -101,12 +110,14 @@ export function tramView(level, stage) {
     : stage >= 8
       ? 'The bar is the old width. It catches her and does not apologize. Nobody has posted the ordinance on this platform yet.'
       : 'The bar is the old width, and this morning it does not have to prove it.';
-  return `${body}\n\n${queue}\n\n${gate}`;
+  const memory = tramMemory(faces);
+  return [body, queue, gate, memory].filter(Boolean).join('\n\n');
 }
 
 export function tramFollow(level, stage) {
   if (stage >= 14) {
     return {
+      who: 'ruth',
       label: 'Walk with Ruth as far as the bakery door.',
       reply: 'Ruth Adeyemi, 52, lets you walk behind her and no closer. The bakery door was widened with the ordinance, and it still meets her belly and both hips. She stops, one hand on the frame. “This is as far as the morning goes,” she says. “Don’t help unless I point.” Helen is still at the bar. Marisol has sat where Ruth sat.',
     };
@@ -114,21 +125,25 @@ export function tramFollow(level, stage) {
   if (stage >= 8) {
     return level >= 5
       ? {
+          who: 'ruth',
           label: 'Walk with Ruth as far as the bakery door.',
           reply: 'Ruth Adeyemi, 52, lets you walk behind her. The bakery door is the new width. She passes, coat open, one hand on the frame out of habit, and the bell rings. “Don’t make it a rescue,” she says. “The door did its job.” Helen is still at the bar. Marisol watches from the step.',
         }
       : {
+          who: 'ruth',
           label: 'Walk with Ruth as far as the bakery door.',
           reply: 'Ruth Adeyemi, 52, says you can walk behind her. The bakery door is the old width. Her open coat and her belly meet the frame together, and she sticks the way Petra stuck at the bar. “Don’t shove,” she says, to the door. “And don’t you lift.” She backs out. The bell never rings. Helen is still on the platform. Marisol watches from the tram step.',
         };
   }
   if (stage >= 4) {
     return {
+      who: 'ruth',
       label: 'Walk with Ruth as far as the bakery.',
       reply: 'Ruth Adeyemi, 52, lets you come as far as the door and no farther. She turns sideways. The frame takes the coat and the new width of her thighs, and then she is in, already at the counter. “That’s the whole acquaintance,” she says. Helen and Marisol are on the tram without you.',
     };
   }
   return {
+    who: 'helen',
     label: 'Follow Helen onto the car.',
     reply: 'Helen Cho, 36, is already seated, work coat buttoned, a lap that does not yet argue with the seat. She sees you and gives you nothing to continue. Marisol Peck is standing. Ruth Adeyemi has the window. The car is still the old car.',
   };
@@ -138,40 +153,48 @@ export function tramCompanions(level, stage) {
   const wide = level >= 5;
   const helen = stage >= 14
     ? {
+        who: 'helen',
         label: 'Walk Helen as far as the office door.',
         reply: 'The bar gives, eventually. Helen Cho, 36, lets you walk behind her to a plain office two streets up and no farther. The door was widened and it still meets her belly and the open coat. She stops with one hand on the frame. “I have a shift. Don’t help unless I point. And don’t come inside.”',
       }
     : stage >= 8
       ? wide
         ? {
+            who: 'helen',
             label: 'Walk Helen as far as the office door.',
             reply: 'The bar gives. Helen Cho, 36, walks to the office with you behind her. The door is the new width. She passes, coat open, and turns on the threshold. “Don’t come to my work. The door did its job.”',
           }
         : {
+            who: 'helen',
             label: 'Walk Helen as far as the office door.',
             reply: 'The bar gives. Helen Cho, 36, walks two streets to a plain office, and the old door catches the open coat and her belly the way the bar did. She sticks. “Don’t lift. I have a shift. The door can have one minute. You can’t.” She backs out and tries sideways, furious and quiet, until the frame allows her.',
           }
       : stage >= 4
         ? {
+            who: 'helen',
             label: 'Walk Helen as far as the office door.',
             reply: 'Helen Cho, 36, lets you come as far as a plain office door. She turns sideways. The frame takes the gapped work coat and the new width of her, and then she is in. “That’s the building. This is where you stop.”',
           }
         : {
+            who: 'marisol',
             label: 'Stand with Marisol.',
             reply: 'Marisol Peck, 44, is standing in the aisle, coat still closed, a hand on the pole and nothing to confess. She sees you looking and looks at the window instead. There is no story in her yet. The seat would still take her.',
           };
   const marisol = stage >= 14
     ? {
+        who: 'marisol',
         label: 'Follow Marisol onto the car.',
         reply: 'Marisol Peck, 44, is already through the bar and filling the aisle. The pole disappears into her hand and the side of her belly. The widened door let her on. The aisle did not grow. People go around her. “Don’t offer a seat,” she says. “I tried the seat. The seat lost.”',
       }
     : stage >= 8
       ? {
+          who: 'marisol',
           label: 'Follow Marisol onto the car.',
           reply: 'Marisol Peck, 44, is on the far side of the bar, sweater rucked above the swell. She boards. The seat will not take her hips. She stands at the pole, one hand high, breath still loud from the bar. “Don’t offer. I tried. I’m standing.”',
         }
       : stage >= 4
         ? {
+            who: 'marisol',
             label: 'Follow Marisol onto the car.',
             reply: 'Marisol Peck, 44, tugs the sweater down and sits. The seat takes her thighs to the edge and complains. She stays anyway. “Don’t narrate the hip. The hip knows.” Helen and Ruth are still on the platform.',
           }

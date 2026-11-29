@@ -1418,6 +1418,19 @@ test('the tram stop can catch a woman who is not yours', () => {
   const followed = chooseScene(early.state, 2);
   assert.match(presentQueue(followed.state).prose, /Helen Cho, 36, is already seated/);
   assert.match(presentQueue(followed.state).prose, /work coat buttoned/);
+  assert.equal(followed.state.town.faces.helen, 1);
+  const nextMorning = openPlace({
+    ...followed.state,
+    day: 2,
+    daily: {
+      ...followed.state.daily,
+      places: {},
+      slots: { morning: null, afternoon: null, evening: null },
+    },
+  }, 'tram');
+  assert.match(resolveScene(nextMorning.state).prose, /does not restart the introduction/);
+  const known = chooseScene(nextMorning.state, 2);
+  assert.match(presentQueue(known.state).prose, /does not ask who you are/);
   assert.equal(openPlace(early.state, 'tram').error, 'You already took the morning bar.');
   const caught = openPlace({
     ...state,
