@@ -2790,8 +2790,10 @@ function courtView(state, scene) {
     const ids = Object.entries(state.women)
       .filter(([, woman]) => CLOSE.has(woman.phase))
       .map(([id]) => id);
-    const prose = [copy.POLY.prose, ...ids.map((id) => copy.POLY.lines[id])].filter(Boolean).join('\n\n');
-    return { title: 'An open question', prose, choices: copy.POLY.choices, end: false, womanId: null, kind: 'court' };
+    const worn = ids.length > 1 ? `\n\n${breakfastTable(state.women, ids)}\n\n${quietExchange(state.women, ids)}` : '';
+    const prose = [copy.POLY.prose, ...ids.map((id) => copy.POLY.lines[id]), worn.trim()].filter(Boolean).join('\n\n');
+    const choices = copy.POLY.choices.map((choice) => ({ ...choice, reply: `${choice.reply || ''}${worn}` }));
+    return { title: 'An open question', prose, choices, end: false, womanId: null, kind: 'court' };
   }
   const def = byId[scene.womanId];
   const beat = def?.courtScenes?.[scene.beat];

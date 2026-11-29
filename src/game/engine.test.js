@@ -1354,6 +1354,21 @@ test('breakfast names the clothes they actually put on', () => {
   assert.match(presentQueue(dinner.state).prose, /Mira Chen turns toward Sable Voss/);
   assert.match(presentQueue(dinner.state).prose, /Satin that is losing/);
   assert.match(presentQueue(dinner.state).prose, /Mira Chen in Knit dress is the room/);
+  const openLife = {
+    ...dressed.state,
+    ui: { ...dressed.state.ui, mode: 'scene', scene: { kind: 'court', beat: 'poly' } },
+  };
+  const question = resolveScene(openLife);
+  assert.match(question.prose, /second chair/);
+  assert.match(question.prose, /Knit dress/);
+  assert.match(question.prose, /It still closes/);
+  assert.match(question.prose, /Satin that is losing/);
+  assert.match(question.prose, /It will not close/);
+  const opened = chooseScene(openLife, 0);
+  assert.equal(opened.state.bonds.open, true);
+  assert.match(presentQueue(opened.state).prose, /room has to live with a true thing/);
+  assert.match(presentQueue(opened.state).prose, /Mira Chen turns toward Sable Voss/);
+  assert.match(presentQueue(opened.state).prose, /Satin that is losing/);
   const scaled = { ...scene, tech: { ...scene.tech, unlocked: [...(scene.tech?.unlocked || []), 'kitchen-scale'] } };
   const pot = chooseScene(scaled, 2);
   assert.match(presentQueue(pot.state).prose, /large pot/);
